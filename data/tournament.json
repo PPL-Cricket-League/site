@@ -1,0 +1,240 @@
+{
+  "name": "Pratistha Premiere leaugue",
+  "edition": 5,
+  "stage": "Tournament preparation",
+  "organisers": [
+    "Organizing committee"
+  ],
+  "announcements": [],
+  "timeZone": null,
+  "teams": [
+    { "id": "team-1", "name": "Team 1", "players": [] },
+    { "id": "team-2", "name": "Team 2", "players": [] },
+    { "id": "team-3", "name": "Team 3", "players": [] },
+    { "id": "team-4", "name": "Team 4", "players": [] }
+  ],
+  "matches": [
+    {
+      "id": "match-01",
+      "round": "League",
+      "home": { "teamId": "team-1" },
+      "away": { "teamId": "team-2" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-02",
+      "round": "League",
+      "home": { "teamId": "team-3" },
+      "away": { "teamId": "team-4" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-03",
+      "round": "League",
+      "home": { "teamId": "team-1" },
+      "away": { "teamId": "team-3" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-04",
+      "round": "League",
+      "home": { "teamId": "team-2" },
+      "away": { "teamId": "team-4" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-05",
+      "round": "League",
+      "home": { "teamId": "team-1" },
+      "away": { "teamId": "team-4" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-06",
+      "round": "League",
+      "home": { "teamId": "team-2" },
+      "away": { "teamId": "team-3" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-07",
+      "round": "League",
+      "home": { "teamId": "team-2" },
+      "away": { "teamId": "team-1" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-08",
+      "round": "League",
+      "home": { "teamId": "team-4" },
+      "away": { "teamId": "team-3" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-09",
+      "round": "League",
+      "home": { "teamId": "team-3" },
+      "away": { "teamId": "team-1" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-10",
+      "round": "League",
+      "home": { "teamId": "team-4" },
+      "away": { "teamId": "team-2" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-11",
+      "round": "League",
+      "home": { "teamId": "team-4" },
+      "away": { "teamId": "team-1" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-12",
+      "round": "League",
+      "home": { "teamId": "team-3" },
+      "away": { "teamId": "team-2" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-13",
+      "round": "Semifinal 1",
+      "home": { "qualifier": "League rank 1" },
+      "away": { "qualifier": "League rank 2" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-14",
+      "round": "Eliminator",
+      "home": { "qualifier": "League rank 3" },
+      "away": { "qualifier": "League rank 4" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-15",
+      "round": "Semifinal 2",
+      "home": { "qualifier": "Eliminator winner" },
+      "away": { "qualifier": "Semifinal 1 loser" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    },
+    {
+      "id": "match-16",
+      "round": "Final",
+      "home": { "qualifier": "Semifinal 1 winner" },
+      "away": { "qualifier": "Semifinal 2 winner" },
+      "date": null,
+      "time": null,
+      "venue": null,
+      "status": "tbd",
+      "result": null
+    }
+  ],
+  "standings": [
+    { "teamId": "team-1", "played": 0, "won": 0, "lost": 0, "points": 0, "nrr": null },
+    { "teamId": "team-2", "played": 0, "won": 0, "lost": 0, "points": 0, "nrr": null },
+    { "teamId": "team-3", "played": 0, "won": 0, "lost": 0, "points": 0, "nrr": null },
+    { "teamId": "team-4", "played": 0, "won": 0, "lost": 0, "points": 0, "nrr": null }
+  ],
+  "rules": [
+    {
+      "title": "League format",
+      "text": "Four teams play each other twice. The league consists of 12 matches. Four knockout matches take the tournament total to 16.",
+      "status": "confirmed"
+    },
+    {
+      "id": "knockout",
+      "title": "Semifinal 1",
+      "text": "The teams ranked first and second in the league play each other. The winner advances to the Final. The loser plays in Semifinal 2.",
+      "status": "confirmed"
+    },
+    {
+      "title": "Eliminator",
+      "text": "The teams ranked third and fourth in the league play each other. The winner advances to Semifinal 2.",
+      "status": "confirmed"
+    },
+    {
+      "title": "Semifinal 2",
+      "text": "The Eliminator winner plays the Semifinal 1 loser. The winner advances to the Final.",
+      "status": "confirmed"
+    },
+    {
+      "title": "Final",
+      "text": "The winners of Semifinals 1 and 2 play the Final.",
+      "status": "confirmed"
+    },
+    {
+      "id": "scoring",
+      "title": "Points and tie-breakers",
+      "text": "Points for wins, losses, ties and no-results, and the ranking tie-breakers, are pending confirmation.",
+      "status": "pending"
+    },
+    {
+      "title": "Playing and eligibility conditions",
+      "text": "Any additional playing and player eligibility conditions will be published once confirmed.",
+      "status": "pending"
+    }
+  ],
+  "gallery": []
+}

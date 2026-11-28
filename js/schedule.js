@@ -1,0 +1,77 @@
+import { element, formatDate, formatTime, loadTournament, matchTitle, statusLabel } from "./site.js";
+
+const scheduleContent = document.querySelector("#schedule-content");
+
+function detail(label, value, dateTime) {
+  const item = element("div");
+  const description = element("dd");
+
+  if (dateTime) {
+    description.append(element("time", { text: value, attrs: { datetime: dateTime } }));
+  } else {
+    description.textContent = value || "TBD";
+  }
+
+  item.append(element("dt", { text: label }), description);
+  return item;
+}
+
+function fixtureCard(match, number, teams) {
+  const card = element("li", { className: "card", attrs: { id: match.id } });
+  const state = element("p", { className: "status", text: statusLabel(match.status) });
+  const details = element("dl", { className: "match-details" });
+
+  state.classList.add(`status-${match.status}`);
+  details.append(
+    detail("Date", match.date ? formatDate(match.date) : null, match.date),
+    detail("Time", match.time ? formatTime(match.time) : null, match.time),
+    detail("Venue", match.venue),
+  );
+
+  card.append(
+    element("p", { className: "muted", text: `Match ${number} · ${match.round}` }),
+    element("h3", { text: matchTitle(teams, match) }),
+    state,
+    details,
+  );
+
+  if (match.result?.summary) {
+    card.append(element("p", { text: match.result.summary }));
+  }
+
+  return card;
+}
+
+function fixtureSection(title, matches, teams) {
+  const section = element("section", { className: "section" });
+  const list = element("ol", { className: "card-grid", attrs: { role: "list" } });
+
+  section.append(element("h2", { text: title }), list);
+  matches.forEach(({ match, number }) => list.append(fixtureCard(match, number, teams)));
+  return section;
+}
+
+try {
+  const { matches, teams, timeZone } = await loadTournament();
+  const fixtures = matches.map((match, index) => ({ match, number: index + 1 }));
+  const league = fixtures.filter(({ match }) => match.round === "League");
+  const knockouts = fixtures.filter(({ match }) => match.round !== "League");
+
+  scheduleContent.replaceChildren();
+  if (timeZone && fixtures.some(({ match }) => match.time)) {
+    scheduleContent.append(element("p", { className: "muted", text: `Match times are shown in ${timeZone}.` }));
+  }
+  if (league.length) scheduleContent.append(fixtureSection("League matches", league, teams));
+  if (knockouts.length) scheduleContent.append(fixtureSection("Knockouts", knockouts, teams));
+  if (!fixtures.length) {
+    scheduleContent.append(element("p", { className: "empty-state", text: "Fixtures will appear when announced." }));
+  }
+  document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+} catch (error) {
+  console.error(error);
+  scheduleContent.replaceChildren(element("p", {
+    className: "empty-state",
+    text: "The match schedule could not load. Refresh the page to try again.",
+    attrs: { role: "status" },
+  }));
+}

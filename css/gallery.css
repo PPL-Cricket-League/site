@@ -1,0 +1,47 @@
+.gallery-groups {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.gallery-group h3 {
+  margin-block: 0 0.75rem;
+}
+
+.gallery-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.gallery-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.gallery-card-body {
+  padding: 1.125rem;
+}
+
+.gallery-card-body h4 {
+  margin-block: 0 0.5rem;
+}
+
+.gallery-photo-link {
+  display: block;
+}
+
+.gallery-photo-link:focus-visible {
+  outline-offset: -4px;
+}
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.gallery-photo-action {
+  display: block;
+  padding: 0.75rem 1.125rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
