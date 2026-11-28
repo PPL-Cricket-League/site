@@ -1,6 +1,6 @@
 # Pratistha Premiere leaugue
 
-The fifth-edition site has six pages and one editable data file. It runs on a static host with plain HTML, CSS and JavaScript. The launch content uses **Tournament preparation**, **Organizing committee**, four placeholder teams, and 16 fixtures whose dates and venues are pending.
+The fifth-edition site has six pages and one editable data file. It runs on a static host with plain HTML, CSS and JavaScript. The launch content uses **Tournament preparation**, **Organizing committee**, four placeholder teams, and 14 fixtures whose dates and venues are pending.
 
 ## Preview locally
 
@@ -89,7 +89,7 @@ Open the image in Squoosh. Choose WebP and preview the result at full size. Use 
 1. Create a public GitHub repository under the chosen account or organisation, or use an existing one with the appropriate permissions. GitHub Free supports Pages for public repositories. Review what is included before pushing. Public repositories and pages are available to anyone. [Create a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 2. Push the site to `main`, with `index.html` and `.nojekyll` at the repository root. Include the HTML, `css/`, `js/`, `data/`, and `images/` files. If uploading through the browser, preserve the directory structure and confirm `.nojekyll` appears in the repository. [Create a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 3. In **Settings → Pages**, select **Deploy from a branch**. Choose `main` and `/(root)`, then select **Save**. [Configure a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all six pages while signed out, including the 16 fixtures, points table, Rules links, and any shared media. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
+4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all six pages while signed out, including the 14 fixtures, points table, Rules links, and any shared media. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
 
 To push this local repository to a new, empty GitHub repository, copy its HTTPS URL and replace the example URL below. Run `git remote -v` first. If `origin` already exists, confirm it points to the intended repository and skip the first command.
 

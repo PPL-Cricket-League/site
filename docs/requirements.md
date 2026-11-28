@@ -14,11 +14,11 @@ Build a free public website for the fifth edition of Pratistha Premiere leaugue.
 | Stage | Matches | Teams |
 | --- | ---: | --- |
 | League | 12 | Four teams. Each pair plays twice. |
-| Semifinal 1 | 1 | League rank 1 vs. rank 2 |
-| Eliminator | 1 | League rank 3 vs. rank 4 |
-| Semifinal 2 | 1 | Eliminator winner vs. Semifinal 1 loser |
-| Final | 1 | Semifinal 1 winner vs. Semifinal 2 winner |
-| **Total** | **16** | |
+| Semifinal | 1 | League rank 2 vs. rank 3 |
+| Final | 1 | League rank 1 vs. semifinal winner |
+| **Total** | **14** | |
+
+The team ranked fourth is eliminated after the league stage.
 
 This format applies throughout the fifth edition. The Rules page explains the league and knockout progression, and the Schedule uses the same rounds and qualification paths as knockout teams are confirmed.
 
@@ -28,7 +28,7 @@ This format applies throughout the fifth edition. The Rules page explains the le
 | --- | --- |
 | Home | Show the tournament name and banner, stage, organisers, announcements, next match, latest result, and a direct link to the points table. |
 | Teams and Players | Show one section per team, using placeholders until names are announced. Each player card includes a CricHeroes profile screenshot, name caption, and appropriate alt text. Adding a player takes one image upload and one data entry. Publish any approved eligibility rules on Rules. |
-| Schedule | List all 16 fixtures with date, time, venue, teams, status, and a result summary for completed matches. Keep unannounced details and undecided knockout participants as TBD. Link to Rules for the knockout qualification and progression. |
+| Schedule | List all 14 fixtures with date, time, venue, teams, status, and a result summary for completed matches. Keep unannounced details and undecided knockout participants as TBD. Link to Rules for the knockout qualification and progression. |
 | Results and Points Table | Show a text result card for each completed match. An optional scorecard screenshot opens at full size. Show team, played, won, lost, points, and net run rate in an accessible HTML table. Link to Rules for points and tie-breakers. |
 | Rules | Make the edition’s official rules easy to find from the main navigation. Publish them as readable HTML using the scope and update workflow below. |
 | Gallery | Group current-edition media by match and past-edition photos by edition. Past editions have photos or photo album links only. See the gallery workflow below. |
@@ -37,7 +37,7 @@ This format applies throughout the fifth edition. The Rules page explains the le
 
 | Topic | What Rules shows |
 | --- | --- |
-| Tournament structure | Four teams, two league meetings per pair, and 16 matches across the league, two semifinals, eliminator, and final. |
+| Tournament structure | Four teams, two league meetings per pair, and 14 matches across the league, semifinal, and final. |
 | Knockout qualification | Which league positions enter each knockout round and how winners and losers advance, as defined in the tournament format above. |
 | Scoring and ranking | Points for wins, losses, ties, and no-results, plus the order of tie-breakers, once organisers confirm them. See [Open decisions](open-decisions.md#inputs-as-the-edition-progresses). |
 | Playing and eligibility conditions | Other conditions that organisers confirm for this edition, including any match or player eligibility rules they want to publish. |
@@ -87,8 +87,8 @@ README.md
 
 ## Deliverables and acceptance
 
-- Deliver a working placeholder site that renders on a static host, with all six pages, four teams, and 16 fixtures. Test the early-launch state with the stage and organisers visible, while team names and fixture details are pending.
-- At launch, verify that Rules is reachable from the navigation, Schedule, and Results. Check that the confirmed 16-match format and knockout paths match Schedule, and that unconfirmed points and tie-breakers are labelled pending. Test updating an approved rule through the data file.
+- Deliver a working placeholder site that renders on a static host, with all six pages, four teams, and 14 fixtures. Test the early-launch state with the stage and organisers visible, while team names and fixture details are pending.
+- At launch, verify that Rules is reachable from the navigation, Schedule, and Results. Check that the confirmed 14-match format and knockout paths match Schedule, and that unconfirmed points and tie-breakers are labelled pending. Test updating an approved rule through the data file.
 - With sample data, check next-match and latest-result display, a completed match with a scorecard, a current-match album, a past-edition album, and a YouTube link. Check galleries with and without covers, missing optional media, an empty results list, and no upcoming match. Verify real links using the intended sharing settings before publication.
 - Check all six pages at phone and desktop widths. Verify touch and keyboard navigation, access to every standings column on a narrow screen, and the ability to open screenshots at full size.
 - A beginner-friendly README explains how to update the current stage, organisers, announcements, and approved rules, add a player, record a result, update standings, bulk-upload photos to a shared folder or album, add a gallery link or cover in GitHub, compress local images with Squoosh, and deploy to GitHub Pages step by step.

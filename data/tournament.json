@@ -148,31 +148,9 @@
     },
     {
       "id": "match-13",
-      "round": "Semifinal 1",
-      "home": { "qualifier": "League rank 1" },
-      "away": { "qualifier": "League rank 2" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
-      "result": null
-    },
-    {
-      "id": "match-14",
-      "round": "Eliminator",
-      "home": { "qualifier": "League rank 3" },
-      "away": { "qualifier": "League rank 4" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
-      "result": null
-    },
-    {
-      "id": "match-15",
-      "round": "Semifinal 2",
-      "home": { "qualifier": "Eliminator winner" },
-      "away": { "qualifier": "Semifinal 1 loser" },
+      "round": "Semifinal",
+      "home": { "qualifier": "League rank 2" },
+      "away": { "qualifier": "League rank 3" },
       "date": null,
       "time": null,
       "venue": null,
@@ -182,8 +160,8 @@
     {
       "id": "match-16",
       "round": "Final",
-      "home": { "qualifier": "Semifinal 1 winner" },
-      "away": { "qualifier": "Semifinal 2 winner" },
+      "home": { "qualifier": "League rank 1" },
+      "away": { "qualifier": "Semifinal winner" },
       "date": null,
       "time": null,
       "venue": null,
@@ -200,28 +178,23 @@
   "rules": [
     {
       "title": "League format",
-      "text": "Four teams play each other twice. The league consists of 12 matches. Four knockout matches take the tournament total to 16.",
+      "text": "Each of the four teams plays every other team twice. The tournament has 12 league matches, one semifinal, and one final, for a total of 14 matches.",
       "status": "confirmed"
     },
     {
       "id": "knockout",
-      "title": "Semifinal 1",
-      "text": "The teams ranked first and second in the league play each other. The winner advances to the Final. The loser plays in Semifinal 2.",
+      "title": "Playoff qualification",
+      "text": "The first-place team advances directly to the final. The second- and third-place teams qualify for the semifinal. The fourth-place team is eliminated after the league stage.",
       "status": "confirmed"
     },
     {
-      "title": "Eliminator",
-      "text": "The teams ranked third and fourth in the league play each other. The winner advances to Semifinal 2.",
-      "status": "confirmed"
-    },
-    {
-      "title": "Semifinal 2",
-      "text": "The Eliminator winner plays the Semifinal 1 loser. The winner advances to the Final.",
+      "title": "Semifinal",
+      "text": "The second- and third-place teams play each other. The winner advances to the final.",
       "status": "confirmed"
     },
     {
       "title": "Final",
-      "text": "The winners of Semifinals 1 and 2 play the Final.",
+      "text": "The first-place team plays the semifinal winner.",
       "status": "confirmed"
     },
     {

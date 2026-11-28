@@ -1,11 +1,11 @@
 # Pratistha Premiere leaugue decisions and dependencies
 
-The fifth edition will have four teams, 16 matches, approximately 60–70 viewers and players, and two to three site admins. The public site should launch as soon as possible during tournament preparation. The [requirements](requirements.md) capture the agreed format, launch scope, and update workflow.
+The fifth edition will have four teams, 14 matches, approximately 60–70 viewers and players, and two to three site admins. The public site should launch as soon as possible during tournament preparation. The [requirements](requirements.md) capture the agreed format, launch scope, and update workflow.
 
-## Inputs for the first publication
+## Publishing and launch content
 
 - Home uses **Organizing committee** and the draft stage label **Tournament preparation**. Publish the first auction or team announcement when it is ready. A banner image is optional.
-- The current build is local. When publication is requested, identify the GitHub repository and the admin who can configure GitHub Pages. Give the other admins permission to update content. Confirm the fallback hosting arrangement if GitHub Pages is unavailable for the intended setup.
+- The site is live on GitHub Pages from the `PPL-Cricket-League/site` repository. Give the other admins permission to update content. Confirm the fallback hosting arrangement if GitHub Pages is unavailable for the intended setup.
 
 ## Inputs as the edition progresses
 
