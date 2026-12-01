@@ -4,7 +4,7 @@ The fifth edition will have four teams, 14 matches, approximately 60–70 viewer
 
 ## Publishing and launch content
 
-- Home uses **Organizing committee** and the draft stage label **Tournament preparation**. Publish the first auction or team announcement when it is ready. A banner image is optional.
+- Home lists the organising committee and shows the draft stage label **Tournament preparation**. Publish the first auction or team announcement when it is ready. A banner image is optional.
 - The site is live on GitHub Pages from the `PPL-Cricket-League/site` repository. Give the other admins permission to update content. Confirm the fallback hosting arrangement if GitHub Pages is unavailable for the intended setup.
 
 ## Inputs as the edition progresses
@@ -12,7 +12,7 @@ The fifth edition will have four teams, 14 matches, approximately 60–70 viewer
 | Topic | Details to supply | Handling until ready |
 | --- | --- | --- |
 | Team formation | Four official team names, player rosters, and CricHeroes profile screenshots. | Show four team placeholders. |
-| Fixtures | Confirmed start date, match dates and times, venues, and display time zone. | Show TBD for unannounced details and playoff participants. |
+| Fixtures | Confirm dates, ground booking, and team assignments. | The tentative draft starts 16 January 2027, with one match at 10:00 AM IST each Saturday and Sunday at HowZzatt Sports Cricket Ground -2. Show TBD for unresolved team assignments. |
 | Standings and results | Points for wins, losses, ties, and no-results. Confirm tie-breakers and whether the site should sort the standings. Supply result summaries and optional scorecard screenshots as matches finish. | Enter standings and net run rate manually. Preserve the entered order until a ranking rule is agreed. |
 | Photos and video | Shared folder or album links for previous editions and current matches, optional covers, and any current-edition YouTube links. | Add older photo collections by edition. Confirm the sharing settings for each destination before adding the link. |
 

@@ -1,26 +1,28 @@
 # Pratistha Premiere leaugue
 
-The fifth-edition site has six pages and one editable data file. It runs on a static host with plain HTML, CSS and JavaScript. The launch content uses **Tournament preparation**, **Organizing committee**, four placeholder teams, and 14 fixtures whose dates and venues are pending.
+The fifth-edition site runs on a static host with plain HTML, CSS and JavaScript. It uses `data/tournament.json` for tournament updates and `data/players.json` for player profiles. Home shows the organising committee. The schedule lists 14 tentative fixtures with dates, times, and the proposed venue.
 
 ## Preview locally
 
-From this folder, run the following in PowerShell with Python installed. Open `http://127.0.0.1:8000/` in a browser. Press `Ctrl+C` in PowerShell to stop the preview.
+In VS Code with the Python Debugger extension, select **Run PPL5 locally** under **Run and Debug**. Press **F5** to start the preview server in the integrated terminal with the Python debugger attached. Open `http://127.0.0.1:8000/` in your browser when you want to see the site. Use **Shift+F5** to stop the session. Use your browser’s developer tools for the site’s JavaScript. [VS Code Python debugging](https://code.visualstudio.com/docs/python/debugging)
+
+You can also run the following in PowerShell from this folder and open `http://127.0.0.1:8000/` in a browser. Press `Ctrl+C` in PowerShell to stop the preview.
 
 ```powershell
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Use the preview URL so the pages can request `data/tournament.json` over HTTP.
+Use the preview URL so the pages can request the tournament and player data over HTTP.
 
 ## Make an update in GitHub
 
-1. Open `data/tournament.json` and select the pencil icon to edit. Use a local Git commit if you prefer.
+1. Open `data/tournament.json` for tournament updates or `data/players.json` for player updates and select the pencil icon to edit. Use a local Git commit if you prefer.
 2. Replace existing values or copy an entry from below. Keep double quotes around text and put a comma between entries. Use `null` for an unknown date, time, venue, or net run rate. Keep team and match IDs stable when changing names.
 3. In the browser, choose **Commit changes** and enter a short description. Commit to `main` if you have direct access, or commit to a new branch and merge the pull request. Once GitHub Pages is enabled, updates to `main` republish the site.
 
 ### Stage, organisers and announcements
 
-Edit `stage` to update Home and `organisers` to change the display names. Add entries under `announcements` in the order you want them shown. Links and dates are optional. Use the format `YYYY-MM-DD` for dates.
+Edit `stage` to update Home and `organisers` to change the display names. Keep the organiser list alphabetical by first name. Add entries under `announcements` in the order you want them shown. Links and dates are optional. Use the format `YYYY-MM-DD` for dates.
 
 ```json
 {
@@ -33,19 +35,34 @@ Edit `stage` to update Home and `organisers` to change the display names. Add en
 
 ### Teams and players
 
-Replace a placeholder team’s `name` when it is announced. Upload a compressed profile screenshot to `images/players/` using **Add file → Upload files** in GitHub, then add an entry to the team’s `players` list. Use the exact image filename, including capitalisation. Describe any important visual context in `alt` and enter the player’s name as text.
+For a batch of registrations, use the [approved Google Sheets import workflow](docs/player-intake-plan.md#set-up-the-first-import). Edit individual players directly for a one-off change.
+
+Rename placeholder teams in `data/tournament.json`. Add or edit each player in the list in `data/players.json`. Teams and Players groups entries by `teamId` and links each name to a profile, such as `player.html?id=player-01`.
+
+- Give each player a unique `id` such as `player-01` and keep it when their name or team changes. Set `teamId` to `team-1` through `team-4`, or `null` while the player awaits team assignment.
+- Upload a compressed photo or profile screenshot to `images/players/` using **Add file → Upload files** in GitHub. Use its exact path in `image` and describe the image in `alt`. Use photos and screenshots cleared for the public site.
+- Role, strengths, playing styles, photo, link, and stats are optional. Paste the player’s shared `https://cricheroes.com/…` link into `cricHeroesUrl`. The `stats` fields `matches`, `runs`, and `wickets` count matches played, runs scored, and wickets taken in the fifth edition. Enter whole numbers when known. Use `null` for pending values and `0` when the recorded count is zero.
+- To move an older record from a team’s nested `players` list, copy it into `data/players.json`, give it an `id` and `teamId`, then remove the old entry.
 
 ```json
 {
+  "id": "player-01",
   "name": "Player display name",
-  "image": "images/players/player-profile.webp",
-  "alt": "CricHeroes profile for Player display name"
+  "teamId": "team-1",
+  "image": "images/players/player-01.webp",
+  "alt": "Portrait of Player display name",
+  "role": "All-rounder",
+  "proficiency": "Opening batting",
+  "battingStyle": "Right-hand bat",
+  "bowlingStyle": "Right-arm medium",
+  "cricHeroesUrl": null,
+  "stats": { "matches": 2, "runs": 40, "wickets": 0 }
 }
 ```
 
 ### Fixtures and results
 
-- Find the matching entry by `id` in `matches`. Use `YYYY-MM-DD` for `date`, `HH:mm` in 24-hour time for `time`, and set the top-level `timeZone` to the agreed IANA time zone, such as `Asia/Kolkata`. Change `status` to `scheduled` once the match is scheduled. Use `postponed` or `abandoned` when appropriate.
+- Find the matching entry by `id` in `matches`. Use `YYYY-MM-DD` for `date`, `HH:mm` in 24-hour time for `time`, and set the top-level `timeZone` to the agreed IANA time zone, such as `Asia/Kolkata`. Use `tentative` for proposed slots and `scheduled` once confirmed. Use `postponed` or `abandoned` when appropriate. Update `venueMapUrl` if the main ground changes.
 - When a knockout team is known, set `teamId` on that side, for example `"home": { "teamId": "team-1" }`. The corresponding rules still describe the qualification path.
 - To record a result, set the match’s `status` to `completed` and replace `result: null` with an object like the one below. The scorecard is optional. If matches finished out of fixture order, add `completedAt` to each affected match as an ISO timestamp with an offset, for example `"2030-01-20T16:15:00+05:30"`. Home uses completion times when available.
 
@@ -89,7 +106,7 @@ Open the image in Squoosh. Choose WebP and preview the result at full size. Use 
 1. Create a public GitHub repository under the chosen account or organisation, or use an existing one with the appropriate permissions. GitHub Free supports Pages for public repositories. Review what is included before pushing. Public repositories and pages are available to anyone. [Create a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 2. Push the site to `main`, with `index.html` and `.nojekyll` at the repository root. Include the HTML, `css/`, `js/`, `data/`, and `images/` files. If uploading through the browser, preserve the directory structure and confirm `.nojekyll` appears in the repository. [Create a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 3. In **Settings → Pages**, select **Deploy from a branch**. Choose `main` and `/(root)`, then select **Save**. [Configure a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all six pages while signed out, including the 14 fixtures, points table, Rules links, and any shared media. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
+4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all six main pages while signed out, including the 14 fixtures, points table, Rules links, and any shared media. If players have been added, open a profile from Teams and Players. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
 
 To push this local repository to a new, empty GitHub repository, copy its HTTPS URL and replace the example URL below. Run `git remote -v` first. If `origin` already exists, confirm it points to the intended repository and skip the first command.
 
@@ -101,5 +118,6 @@ git push -u origin main
 ## Known limitations
 
 - Admins enter standings and net run rate manually. Knockout participants are filled in as teams qualify.
+- Admins enter player stats manually. The CricHeroes link opens the player’s profile on CricHeroes.
 - Text inside screenshots cannot be searched or read by assistive technology. Player names, result summaries, and standings are displayed as text on the site.
 - External media follows the sharing settings at the destination. A restricted album may ask viewers to sign in.

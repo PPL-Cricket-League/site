@@ -125,7 +125,7 @@ a { color: inherit; text-underline-offset: .22em; }
   font-weight: 700;
 }
 .status-completed, .status-confirmed { color: #214c33; background: #deeddb; }
-.status-pending, .status-postponed { color: #6b451d; background: #f3e8d0; }
+.status-pending, .status-postponed, .status-tentative { color: #6b451d; background: #f3e8d0; }
 .status-abandoned { color: #782e2a; background: #f6dfdb; }
 
 .button {
@@ -221,6 +221,21 @@ a { color: inherit; text-underline-offset: .22em; }
 }
 .image-placeholder { display: grid; place-items: center; text-align: center; font-size: .86rem; }
 .player-card figcaption { padding: .5rem .6rem; font-size: .92rem; font-weight: 680; }
+
+.profile-content, .profile-summary, .profile-overview { display: grid; gap: 1rem; }
+.profile-portrait { width: min(100%, 14rem); }
+.profile-portrait > * { width: 100%; border-radius: .65rem; aspect-ratio: 3 / 4; }
+.profile-portrait img { object-fit: contain; background: var(--soft-green); }
+.profile-overview { align-content: start; justify-items: start; }
+.profile-facts { display: grid; gap: .65rem 1.25rem; margin: 0; }
+.profile-facts dt { color: var(--muted); font-size: .9rem; }
+.profile-facts dd { margin: 0; font-weight: 680; }
+.profile-stats h2 { margin-bottom: .85rem; }
+.profile-stats .profile-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+
+@media (min-width: 36rem) {
+  .profile-summary { grid-template-columns: minmax(10rem, 14rem) 1fr; gap: 1.75rem; }
+}
 
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; padding-block: 1.1rem; font-size: .91rem; }

@@ -44,6 +44,7 @@ export function formatTime(time) {
 export function statusLabel(status) {
   const labels = {
     tbd: 'To be announced',
+    tentative: 'Tentative',
     scheduled: 'Scheduled',
     completed: 'Completed',
     postponed: 'Postponed',

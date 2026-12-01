@@ -16,8 +16,8 @@ After agreeing on the data shape, the two implementation agents can work in para
 ## Implementation sequence
 
 1. **Set up the local project.** Check for an existing repository before initialising Git with `main`. Preserve the project documents. Follow the proposed root layout in the requirements, with `.nojekyll` for Pages and `docs/` for project documents. Work locally while the GitHub owner and repository name are being confirmed.
-2. **Define the data.** Use one hand-editable JSON file. Include the current stage, organiser display names, announcements, rules, teams and players, fixtures, manual standings, and gallery entries. Link results and media to stable fixture IDs. Represent missing dates, times, venues, players, and knockout teams explicitly. Use the confirmed format and leave unconfirmed scoring and tie-break rules pending. Agree how the next match and latest result are selected before building Home.
-3. **Build the six pages.** Use semantic HTML, shared responsive CSS, and minimal vanilla JavaScript. Use repository-relative URLs for navigation, assets, and JSON so the site works under the GitHub Pages repository path. Use compressed local images for screenshots and optional covers. For bulk media, link to Google Drive or Google Photos and use YouTube links for current-edition videos. Past editions contain photo collections only. Media access follows the destination service’s sharing settings.
+2. **Define the data.** Use `data/tournament.json` for the stage, organiser display names, announcements, rules, teams, fixtures, manual standings, and gallery entries. Keep player records in `data/players.json` and link them to teams by ID. Link results and media to stable fixture IDs. Use the confirmed format and leave unconfirmed scoring and tie-break rules pending. Agree how the next match and latest result are selected before building Home.
+3. **Build the site.** Use semantic HTML, shared responsive CSS, and minimal vanilla JavaScript. Link roster cards to one reusable player profile page. Use repository-relative URLs for navigation, assets, and JSON so the site works under the GitHub Pages repository path. Use compressed local images for screenshots and optional covers. For bulk media, link to Google Drive or Google Photos and use YouTube links for current-edition videos. Past editions contain photo collections only. Media access follows the destination service’s sharing settings.
 4. **Prepare launch content and the README.** Use the draft stage label **Tournament preparation** unless a more specific label is supplied. Add approved public organiser display names and any ready announcements. Leave fixture details and team names TBD. Use simulated results and gallery links for local checks, then restore the early-launch data before publishing. The README should walk admins through editing announcements and rules, adding players and results, maintaining standings, compressing images with Squoosh, bulk-uploading media, and adding an album link. Include copyable JSON examples, deployment steps, and known limitations.
 
 ## GitHub repository and Pages setup
@@ -29,7 +29,7 @@ After agreeing on the data shape, the two implementation agents can work in para
 
 ## Release checks
 
-- Preview the site over a local static HTTP server. Open all six pages at phone and desktop widths. Check keyboard and touch navigation, links, image alt text, contrast, and readability of the standings and screenshots.
+- Preview the site over a local static HTTP server. Open the six main pages and a player profile at phone and desktop widths. Check keyboard and touch navigation, links, image alt text, contrast, and readability of the standings and screenshots. Verify roster links, missing optional player details, and unknown player IDs with sample data.
 - Verify four teams and exactly 14 fixtures. Check Rules against the Schedule. Confirm unannounced fixture details and knockout teams show TBD, and unconfirmed points and tie-break rules show as pending.
 - Test both launch and in-season states. Check Home with no scheduled match or result, then use sample data to verify that the correct next match and latest result appear. Check that one result entry appears consistently on Home, Schedule, and Results.
 - Test the current-match album, past-edition photo collection, optional cover, and YouTube link. On the public release, verify each real link behaves according to its intended sharing settings. Check that the Pages URL serves the JSON and assets and that direct links to each page work.
@@ -37,7 +37,7 @@ After agreeing on the data shape, the two implementation agents can work in para
 
 ## Inputs that can arrive later
 
-Home uses **Organizing committee** as the public organiser label. The GitHub repository is `PPL-Cricket-League/site`. Team names, the match start date, venues, time zone, standings rules, and real media links can be filled in when ready. If GitHub Pages becomes unavailable, verify that the fallback still meets the same hosting and access needs.
+Home lists the organising committee alphabetically by first name. The GitHub repository is `PPL-Cricket-League/site`. Team names, the match start date, venues, time zone, standings rules, and real media links can be filled in when ready. If GitHub Pages becomes unavailable, verify that the fallback still meets the same hosting and access needs.
 
 ## Implementation status
 

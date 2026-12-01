@@ -3,15 +3,33 @@
   "edition": 5,
   "stage": "Tournament preparation",
   "organisers": [
-    "Organizing committee"
+    "Hitender Ahlawat",
+    "Nishant Bansal",
+    "Pawan Nariyal",
+    "Ramesh Singh",
+    "Tushar Choubisa"
   ],
-  "announcements": [],
-  "timeZone": null,
+  "announcements": [
+    {
+      "title": "Player registration",
+      "text": "All Players must register for the tournament by 19th December 2026.",
+      "link": {
+        "label": "Register for PPL5",
+        "url": "https://forms.gle/fmRkyuhgXRZMa4qDA"
+      }
+    },
+    {
+      "title": "Player auction",
+      "text": "Auctions for the 5th edition of Pratistha Premiere League will be held on 20th December 2026."
+    }
+  ],
+  "timeZone": "Asia/Kolkata",
+  "venueMapUrl": "https://www.google.com/maps/place/HowZzatt+Sports+Cricket+Ground+-2/@28.5784122,77.4230421,769m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390cef0045458d9b:0x5a4fcb5424031557!8m2!3d28.5784122!4d77.4230421!16s%2Fg%2F11n9ycmxgr?entry=ttu",
   "teams": [
-    { "id": "team-1", "name": "Team 1", "players": [] },
-    { "id": "team-2", "name": "Team 2", "players": [] },
-    { "id": "team-3", "name": "Team 3", "players": [] },
-    { "id": "team-4", "name": "Team 4", "players": [] }
+    { "id": "team-1", "name": "Team 1" },
+    { "id": "team-2", "name": "Team 2" },
+    { "id": "team-3", "name": "Team 3" },
+    { "id": "team-4", "name": "Team 4" }
   ],
   "matches": [
     {
@@ -19,10 +37,10 @@
       "round": "League",
       "home": { "teamId": "team-1" },
       "away": { "teamId": "team-2" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-01-16",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -30,10 +48,10 @@
       "round": "League",
       "home": { "teamId": "team-3" },
       "away": { "teamId": "team-4" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-01-17",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -41,10 +59,10 @@
       "round": "League",
       "home": { "teamId": "team-1" },
       "away": { "teamId": "team-3" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-01-23",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -52,10 +70,10 @@
       "round": "League",
       "home": { "teamId": "team-2" },
       "away": { "teamId": "team-4" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-01-24",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -63,10 +81,10 @@
       "round": "League",
       "home": { "teamId": "team-1" },
       "away": { "teamId": "team-4" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-01-30",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -74,10 +92,10 @@
       "round": "League",
       "home": { "teamId": "team-2" },
       "away": { "teamId": "team-3" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-01-31",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -85,10 +103,10 @@
       "round": "League",
       "home": { "teamId": "team-2" },
       "away": { "teamId": "team-1" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-02-06",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -96,10 +114,10 @@
       "round": "League",
       "home": { "teamId": "team-4" },
       "away": { "teamId": "team-3" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-02-07",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -107,10 +125,10 @@
       "round": "League",
       "home": { "teamId": "team-3" },
       "away": { "teamId": "team-1" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-02-13",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -118,10 +136,10 @@
       "round": "League",
       "home": { "teamId": "team-4" },
       "away": { "teamId": "team-2" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-02-14",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -129,10 +147,10 @@
       "round": "League",
       "home": { "teamId": "team-4" },
       "away": { "teamId": "team-1" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-02-20",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -140,10 +158,10 @@
       "round": "League",
       "home": { "teamId": "team-3" },
       "away": { "teamId": "team-2" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-02-21",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -151,10 +169,10 @@
       "round": "Semifinal",
       "home": { "qualifier": "League rank 2" },
       "away": { "qualifier": "League rank 3" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-02-27",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     },
     {
@@ -162,10 +180,10 @@
       "round": "Final",
       "home": { "qualifier": "League rank 1" },
       "away": { "qualifier": "Semifinal winner" },
-      "date": null,
-      "time": null,
-      "venue": null,
-      "status": "tbd",
+      "date": "2027-02-28",
+      "time": "10:00",
+      "venue": "HowZzatt Sports Cricket Ground -2",
+      "status": "tentative",
       "result": null
     }
   ],

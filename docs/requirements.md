@@ -6,7 +6,7 @@ Build a free public website for the fifth edition of Pratistha Premiere leaugue.
 
 - Launch as soon as possible during tournament preparation. Home shows the current stage and public organiser display names from launch. Admins can post confirmed auction, team formation, and other tournament announcements on Home as they become available.
 - Include Rules at launch. Publish the confirmed tournament format and mark any outstanding rules, such as points and tie-breakers, as pending. Organisers can publish those decisions as they are finalised.
-- Team names, the start date, fixture times, venues, and time zone can be filled in later. Before fixtures are confirmed, visitors see TBD where appropriate and a clear message that the next match is yet to be announced. Show a separate message while results are pending.
+- Mark proposed fixture dates, times, and grounds as tentative. Home can show the next tentative fixture with its status. Use TBD for details that are still unknown and show a separate message while results are pending.
 - As play begins, Home shows the next scheduled match and the latest completed result from the same data used by the Schedule and Results pages. Admins can update the tournament stage throughout the edition.
 
 ## Tournament format
@@ -27,7 +27,8 @@ This format applies throughout the fifth edition. The Rules page explains the le
 | Page | Requirements |
 | --- | --- |
 | Home | Show the tournament name and banner, stage, organisers, announcements, next match, latest result, and a direct link to the points table. |
-| Teams and Players | Show one section per team, using placeholders until names are announced. Each player card includes a CricHeroes profile screenshot, name caption, and appropriate alt text. Adding a player takes one image upload and one data entry. Publish any approved eligibility rules on Rules. |
+| Teams and Players | Show one section per team, using placeholders until names are announced. Show players awaiting team assignment when applicable. Each player card has a name that links to the player’s profile and an optional photo or CricHeroes screenshot with alt text. Publish any approved eligibility rules on Rules. |
+| Player profile | Use one reusable page reached from Teams and Players. Show the name, team or pending assignment, and any available photo, role, strengths, batting and bowling styles, fifth-edition stats, and CricHeroes profile link. Display a helpful message for missing or unknown player IDs. |
 | Schedule | List all 14 fixtures with date, time, venue, teams, status, and a result summary for completed matches. Keep unannounced details and undecided knockout participants as TBD. Link to Rules for the knockout qualification and progression. |
 | Results and Points Table | Show a text result card for each completed match. An optional scorecard screenshot opens at full size. Show team, played, won, lost, points, and net run rate in an accessible HTML table. Link to Rules for points and tie-breakers. |
 | Rules | Make the edition’s official rules easy to find from the main navigation. Publish them as readable HTML using the scope and update workflow below. |
@@ -46,7 +47,8 @@ Label decisions that are still open as pending. Keep routine changes such as fix
 
 ## GitHub updates and tournament data
 
-- Use one file, `data/tournament.json`, for tournament details, stage, organisers, announcements, teams, players, schedule, results, standings, rules, and gallery entries. Use stable match IDs to connect fixtures, results, scorecards, and current-edition media.
+- Use `data/tournament.json` for tournament details, stage, organisers, announcements, teams, schedule, results, standings, rules, and gallery entries. Use stable match IDs to connect fixtures, results, scorecards, and current-edition media.
+- Keep the 60-plus player records in `data/players.json`, with one entry per player and a unique, stable ID. Assign or move a player by changing their team ID. Admins enter fifth-edition player stats manually and may add a CricHeroes link for more details.
 - Enter each result once. Home, Schedule, and Results read the same data. Admins enter standings, including net run rate, by hand. Render the schedule, summaries, and standings as readable HTML text.
 - Admins edit rules as text in `data/tournament.json` after organisers confirm them. When the change affects fixtures or standings, update the affected entries in the same commit so Rules, Schedule, and Results agree. Admins continue to enter standings manually.
 - Admins can edit the data file and drag compressed player screenshots, scorecards, or covers into GitHub in the browser. Git commits support the same workflow. Put editing instructions and copyable examples in the README because standard JSON does not support comments.
@@ -71,6 +73,7 @@ The site loads the link cards and optional covers. The full collection or video 
 ```text
 index.html
 teams.html
+player.html
 schedule.html
 results.html
 rules.html
@@ -78,6 +81,7 @@ gallery.html
 css/
 js/
 data/tournament.json
+data/players.json
 images/
   players/
   scorecards/
@@ -87,9 +91,9 @@ README.md
 
 ## Deliverables and acceptance
 
-- Deliver a working placeholder site that renders on a static host, with all six pages, four teams, and 14 fixtures. Test the early-launch state with the stage and organisers visible, while team names and fixture details are pending.
+- Deliver a working placeholder site that renders on a static host, with six main pages, a reusable player profile, four teams, and 14 fixtures. Test the early-launch state with the stage and organisers visible, while team names and fixture details are pending.
 - At launch, verify that Rules is reachable from the navigation, Schedule, and Results. Check that the confirmed 14-match format and knockout paths match Schedule, and that unconfirmed points and tie-breakers are labelled pending. Test updating an approved rule through the data file.
 - With sample data, check next-match and latest-result display, a completed match with a scorecard, a current-match album, a past-edition album, and a YouTube link. Check galleries with and without covers, missing optional media, an empty results list, and no upcoming match. Verify real links using the intended sharing settings before publication.
-- Check all six pages at phone and desktop widths. Verify touch and keyboard navigation, access to every standings column on a narrow screen, and the ability to open screenshots at full size.
+- Check the six main pages and player profile at phone and desktop widths. Verify touch and keyboard navigation, access to every standings column on a narrow screen, and the ability to open screenshots at full size. Check a roster with over 60 sample players, a profile with and without optional details, and an unknown player ID.
 - A beginner-friendly README explains how to update the current stage, organisers, announcements, and approved rules, add a player, record a result, update standings, bulk-upload photos to a shared folder or album, add a gallery link or cover in GitHub, compress local images with Squoosh, and deploy to GitHub Pages step by step.
 - The README lists known limitations, including manual standings, screenshot text unavailable to search and assistive technology, and external media access depending on the destination's sharing settings. Visible names and match summaries provide the corresponding text where required.

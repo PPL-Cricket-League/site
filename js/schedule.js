@@ -52,14 +52,26 @@ function fixtureSection(title, matches, teams) {
 }
 
 try {
-  const { matches, teams, timeZone } = await loadTournament();
+  const { matches, teams, timeZone, venueMapUrl } = await loadTournament();
   const fixtures = matches.map((match, index) => ({ match, number: index + 1 }));
   const league = fixtures.filter(({ match }) => match.round === "League");
   const knockouts = fixtures.filter(({ match }) => match.round !== "League");
 
   scheduleContent.replaceChildren();
+  if (matches.some(({ status }) => status === "tentative")) {
+    scheduleContent.append(element("p", { className: "muted", text: "Fixtures marked tentative may change." }));
+  }
   if (timeZone && fixtures.some(({ match }) => match.time)) {
     scheduleContent.append(element("p", { className: "muted", text: `Match times are shown in ${timeZone}.` }));
+  }
+  if (/^https:\/\/www\.google\.com\/maps\//.test(venueMapUrl)) {
+    const venueLink = element("p", { className: "section" });
+    venueLink.append(element("a", {
+      text: "Open the ground in Google Maps",
+      className: "text-link",
+      attrs: { href: venueMapUrl },
+    }));
+    scheduleContent.append(venueLink);
   }
   if (league.length) scheduleContent.append(fixtureSection("League matches", league, teams));
   if (knockouts.length) scheduleContent.append(fixtureSection("Knockouts", knockouts, teams));

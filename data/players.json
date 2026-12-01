@@ -1,0 +1,54 @@
+[
+  {
+    "id": "player-01",
+    "name": "Ajay Rawat",
+    "teamId": "team-1",
+    "role": "Captain",
+    "proficiency": null,
+    "battingStyle": null,
+    "bowlingStyle": null,
+    "image": null,
+    "alt": null,
+    "cricHeroesUrl": null,
+    "stats": { "matches": null, "runs": null, "wickets": null }
+  },
+  {
+    "id": "player-02",
+    "name": "Rahul Chaudhary",
+    "teamId": "team-2",
+    "role": "Captain",
+    "proficiency": null,
+    "battingStyle": null,
+    "bowlingStyle": null,
+    "image": null,
+    "alt": null,
+    "cricHeroesUrl": null,
+    "stats": { "matches": null, "runs": null, "wickets": null }
+  },
+  {
+    "id": "player-03",
+    "name": "Shailendra Arya",
+    "teamId": "team-3",
+    "role": "Captain",
+    "proficiency": null,
+    "battingStyle": null,
+    "bowlingStyle": null,
+    "image": null,
+    "alt": null,
+    "cricHeroesUrl": null,
+    "stats": { "matches": null, "runs": null, "wickets": null }
+  },
+  {
+    "id": "player-04",
+    "name": "Varun",
+    "teamId": "team-4",
+    "role": "Captain",
+    "proficiency": null,
+    "battingStyle": null,
+    "bowlingStyle": null,
+    "image": null,
+    "alt": null,
+    "cricHeroesUrl": null,
+    "stats": { "matches": null, "runs": null, "wickets": null }
+  }
+]

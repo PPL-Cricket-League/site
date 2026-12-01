@@ -3,7 +3,7 @@ import { completedMatches, element, formatDate, formatTime, loadTournament, matc
 function nextMatch(matches, timeZone) {
   const now = tournamentClock(timeZone);
   return matches
-    .filter(({ status, date, time }) => status === 'scheduled' && formatDate(date) !== 'TBD'
+    .filter(({ status, date, time }) => ['tentative', 'scheduled'].includes(status) && formatDate(date) !== 'TBD'
       && (date > now.date || (date === now.date && (!time || time >= now.time))))
     .sort((first, second) => `${first.date}T${first.time || '24:00'}`
       .localeCompare(`${second.date}T${second.time || '24:00'}`))[0];
@@ -66,7 +66,7 @@ try {
   const next = nextMatch(matches, tournament.timeZone);
   if (next) {
     const time = next.time && [formatTime(next.time), tournament.timeZone].filter(Boolean).join(' ');
-    const details = [formatDate(next.date), time, next.venue].filter(Boolean);
+    const details = [next.status === 'tentative' ? 'Tentative' : null, formatDate(next.date), time, next.venue].filter(Boolean);
     renderMatch('next-match', 'next-match-detail', matchTitle(tournament.teams, next), details.join(' · '));
   } else if (matches.some(({ date }) => date)) {
     document.getElementById('next-match').textContent = 'No upcoming match is listed.';

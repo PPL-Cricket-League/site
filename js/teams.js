@@ -1,34 +1,32 @@
-import { element, loadTournament, safeLocalImage } from './site.js';
+import { element } from './site.js';
+import { loadRoster, playerPhoto } from './roster.js';
 
 function playerCard(player) {
   const figure = element('figure', { className: 'player-card' });
-  const unavailable = element('p', { text: 'Screenshot unavailable', className: 'image-placeholder' });
-  const image = safeLocalImage(player.image);
-  if (image) {
-    const img = element('img', {
-      attrs: { alt: player.alt || `${player.name}’s CricHeroes profile`, loading: 'lazy', decoding: 'async' },
-    });
-    img.addEventListener('error', () => img.replaceWith(unavailable), { once: true });
-    img.src = image;
-    figure.append(img);
+  const caption = element('figcaption');
+  if (player.id) {
+    caption.append(element('a', {
+      text: player.name,
+      className: 'text-link',
+      attrs: { href: `player.html?${new URLSearchParams({ id: player.id })}` },
+    }));
   } else {
-    figure.append(unavailable);
+    caption.textContent = player.name;
   }
-  figure.append(element('figcaption', { text: player.name }));
+  figure.append(playerPhoto(player, 'lazy'), caption);
   return figure;
 }
 
-function teamSection(team) {
-  const headingId = `team-${team.id}`;
+function teamSection(headingId, name, players) {
   const section = element('section', { className: 'card team-section', attrs: { 'aria-labelledby': headingId } });
-  section.append(element('h2', { text: team.name, attrs: { id: headingId } }));
-  if (!team.players.length) {
+  section.append(element('h2', { text: name, attrs: { id: headingId } }));
+  if (!players.length) {
     section.append(element('p', { text: 'Roster to be announced.', className: 'muted' }));
     return section;
   }
 
-  const list = element('ul', { className: 'player-grid' });
-  for (const player of team.players) {
+  const list = element('ul', { className: 'player-grid', attrs: { role: 'list' } });
+  for (const player of players) {
     const item = element('li');
     item.append(playerCard(player));
     list.append(item);
@@ -38,8 +36,13 @@ function teamSection(team) {
 }
 
 try {
-  const { teams } = await loadTournament();
-  if (teams.length) document.getElementById('teams').replaceChildren(...teams.map(teamSection));
+  const { teams, players } = await loadRoster();
+  const teamIds = new Set(teams.map(({ id }) => id));
+  const sections = teams.map(({ id, name }) =>
+    teamSection(`team-${id}`, name, players.filter((player) => player.teamId === id)));
+  const unassigned = players.filter((player) => !teamIds.has(player.teamId));
+  if (unassigned.length) sections.push(teamSection('unassigned-players', 'Players awaiting team assignment', unassigned));
+  if (sections.length) document.getElementById('teams').replaceChildren(...sections);
 } catch (error) {
   console.error(error);
   document.getElementById('data-notice').hidden = false;
