@@ -1,4 +1,4 @@
-import { element, formatDate, formatTime, formatWeekday, loadTournament, matchTitle, statusLabel } from "./site.js";
+import { element, formatDate, formatTime, formatWeekday, loadTournament, matchTitle, statusLabel } from "./site.js?v=20261208-2";
 
 const scheduleContent = document.querySelector("#schedule-content");
 

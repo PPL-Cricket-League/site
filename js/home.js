@@ -1,4 +1,4 @@
-import { completedMatches, element, formatDate, formatTime, loadTournament, matchTitle, tournamentClock } from './site.js';
+import { completedMatches, element, formatDate, formatTime, loadTournament, matchTitle, tournamentClock } from './site.js?v=20261208-2';
 
 function nextMatch(matches, timeZone) {
   const now = tournamentClock(timeZone);

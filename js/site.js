@@ -15,7 +15,8 @@ const timeFormat = new Intl.DateTimeFormat('en-IN', {
 });
 
 export async function loadTournament() {
-  const response = await fetch(tournamentUrl);
+  // Fixture times can change between page visits.
+  const response = await fetch(tournamentUrl, { cache: 'no-cache' });
   if (!response.ok) {
     throw new Error(`Tournament data returned HTTP ${response.status}`);
   }
