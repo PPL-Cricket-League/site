@@ -3,6 +3,10 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', {
   dateStyle: 'medium',
   timeZone: 'UTC',
 });
+const weekdayFormat = new Intl.DateTimeFormat('en-IN', {
+  weekday: 'long',
+  timeZone: 'UTC',
+});
 const timeFormat = new Intl.DateTimeFormat('en-IN', {
   hour: 'numeric',
   minute: '2-digit',
@@ -29,11 +33,21 @@ export function element(tag, { text, className, attrs = {} } = {}) {
   return node;
 }
 
-export function formatDate(date) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'TBD';
+function parseCalendarDate(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const value = new Date(`${date}T00:00:00Z`);
-  if (Number.isNaN(value.getTime()) || value.toISOString().slice(0, 10) !== date) return 'TBD';
-  return dateFormat.format(value);
+  if (Number.isNaN(value.getTime()) || value.toISOString().slice(0, 10) !== date) return null;
+  return value;
+}
+
+export function formatDate(date) {
+  const value = parseCalendarDate(date);
+  return value ? dateFormat.format(value) : 'TBD';
+}
+
+export function formatWeekday(date) {
+  const value = parseCalendarDate(date);
+  return value ? weekdayFormat.format(value) : 'TBD';
 }
 
 export function formatTime(time) {

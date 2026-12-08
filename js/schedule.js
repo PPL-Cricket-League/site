@@ -1,4 +1,4 @@
-import { element, formatDate, formatTime, loadTournament, matchTitle, statusLabel } from "./site.js";
+import { element, formatDate, formatTime, formatWeekday, loadTournament, matchTitle, statusLabel } from "./site.js";
 
 const scheduleContent = document.querySelector("#schedule-content");
 
@@ -24,6 +24,7 @@ function fixtureCard(match, number, teams) {
   state.classList.add(`status-${match.status}`);
   details.append(
     detail("Date", match.date ? formatDate(match.date) : null, match.date),
+    detail("Day", formatWeekday(match.date)),
     detail("Time", match.time ? formatTime(match.time) : null, match.time),
     detail("Venue", match.venue),
   );
