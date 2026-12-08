@@ -25,7 +25,8 @@ function fixtureCard(match, number, teams) {
   details.append(
     detail("Date", match.date ? formatDate(match.date) : null, match.date),
     detail("Day", formatWeekday(match.date)),
-    detail("Time", match.time ? formatTime(match.time) : null, match.time),
+    detail("Reporting time", match.reportingTime ? formatTime(match.reportingTime) : null, match.reportingTime),
+    detail("Start time", match.time ? formatTime(match.time) : null, match.time),
     detail("Venue", match.venue),
   );
 
