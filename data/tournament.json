@@ -38,7 +38,7 @@
       "home": { "teamId": "team-1" },
       "away": { "teamId": "team-2" },
       "date": "2027-01-16",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -49,7 +49,7 @@
       "home": { "teamId": "team-3" },
       "away": { "teamId": "team-4" },
       "date": "2027-01-17",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -60,7 +60,7 @@
       "home": { "teamId": "team-1" },
       "away": { "teamId": "team-3" },
       "date": "2027-01-23",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -71,7 +71,7 @@
       "home": { "teamId": "team-2" },
       "away": { "teamId": "team-4" },
       "date": "2027-01-24",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -82,7 +82,7 @@
       "home": { "teamId": "team-1" },
       "away": { "teamId": "team-4" },
       "date": "2027-01-30",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -93,7 +93,7 @@
       "home": { "teamId": "team-2" },
       "away": { "teamId": "team-3" },
       "date": "2027-01-31",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -104,7 +104,7 @@
       "home": { "teamId": "team-2" },
       "away": { "teamId": "team-1" },
       "date": "2027-02-06",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -115,7 +115,7 @@
       "home": { "teamId": "team-4" },
       "away": { "teamId": "team-3" },
       "date": "2027-02-07",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -126,7 +126,7 @@
       "home": { "teamId": "team-3" },
       "away": { "teamId": "team-1" },
       "date": "2027-02-13",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -137,7 +137,7 @@
       "home": { "teamId": "team-4" },
       "away": { "teamId": "team-2" },
       "date": "2027-02-14",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -148,7 +148,7 @@
       "home": { "teamId": "team-4" },
       "away": { "teamId": "team-1" },
       "date": "2027-02-20",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -159,7 +159,7 @@
       "home": { "teamId": "team-3" },
       "away": { "teamId": "team-2" },
       "date": "2027-02-21",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -170,7 +170,7 @@
       "home": { "qualifier": "League rank 2" },
       "away": { "qualifier": "League rank 3" },
       "date": "2027-02-27",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
@@ -181,7 +181,7 @@
       "home": { "qualifier": "League rank 1" },
       "away": { "qualifier": "Semifinal winner" },
       "date": "2027-02-28",
-      "time": "10:00",
+      "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
       "status": "tentative",
       "result": null
