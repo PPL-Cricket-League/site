@@ -124,7 +124,15 @@ python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-respo
 python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-responses.csv" --form-responses --apply
 ```
 
-The raw export has no player ID column. The importer uses a unique display-name match to refresh existing player IDs. Use the reviewed import to add a new player or reconcile a changed or ambiguous name. The original form’s public-display answer controls this import. **Yes** permits an update. **No** keeps an auction placeholder with the player ID and registration status. Missing or unfamiliar answers are skipped for review. An older approved CSV cannot replace an auction placeholder. If a player later opts in, verify the new permission against the organiser’s private ID mapping before replacing their placeholder.
+The raw export has no player ID column. Legacy exports use the original public-display answer. **Yes** permits an update to a uniquely matched player. **No** keeps a matched player as an auction placeholder with their ID and registration status.
+
+For a newer export with the permission column missing or blank, record verified public-display permission in the private **Approved profiles** tab. Export that tab and pass both CSVs to the importer.
+
+```powershell
+python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-responses.csv" --form-responses --approved-csv "$env:USERPROFILE\Downloads\approved-profiles.csv"
+```
+
+Only a uniquely matched `Yes` entry in the approved file supplies approval for a missing or blank answer. It also supplies the ID for a new player. Add `--apply` after reviewing the preview. Unapproved or ambiguous rows stay pending, and an explicit **No** in the form remains in effect. If a player already has an auction placeholder and later opts in, verify the new permission against the organiser’s private ID mapping before replacing their placeholder.
 
 The raw import accepts the `Availability` percentage, playing role, cricket strengths, and supported CricHeroes profile links. The website displays the aggregate percentage on the individual player profile. Contact details, **Your suggestions or concerns**, individual availability answers, and private uploaded photo references stay in the response sheet.
 

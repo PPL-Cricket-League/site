@@ -93,12 +93,12 @@ def reviewed_photo(player_id):
     return f"images/players/{files[0].name}" if len(files) == 1 else None
 
 
-def form_updates(csv_path, roster):
+def form_updates(csv_path, roster, approvals=()):
     with csv_path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source, strict=True)
         headers = reader.fieldnames or []
-        if len(headers) != len(set(headers)) or not {"Timestamp", "Name", FORM_PERMISSION} <= set(headers):
-            raise ValueError("Use the raw Form Responses export with the original name and permission headers.")
+        if len(headers) != len(set(headers)) or not {"Timestamp", "Name"} <= set(headers):
+            raise ValueError("Use the raw Form Responses export with the Timestamp and Name headers.")
 
         rows = []
         for row in reader:
@@ -110,20 +110,35 @@ def form_updates(csv_path, roster):
     names = Counter(name_key(row["Name"]) for _, row in rows)
     roster_names = Counter(name_key(player["name"]) for player in roster)
     roster_by_name = {name_key(player["name"]): player for player in roster}
+    roster_ids = {player["id"] for player in roster}
+    approvals = list(approvals)
+    approved_names = Counter(name_key(profile["name"]) for profile in approvals)
+    approved_ids = {name_key(profile["name"]): profile["id"] for profile in approvals}
     profiles, placeholders = [], []
     for line, row in rows:
         key = name_key(row["Name"])
-        if not key or names[key] != 1 or roster_names[key] != 1:
-            print(f"CSV line {line}: skipped a response without a unique existing player match.")
+        if not key or names[key] != 1 or roster_names[key] > 1:
+            print(f"CSV line {line}: skipped a response without a unique name match.")
             continue
-        current = roster_by_name[key]
-        player_id = current["id"]
-        permission = row[FORM_PERMISSION].strip().casefold()
+        current = roster_by_name.get(key, {})
+        permission = row.get(FORM_PERMISSION, "").strip().casefold()
         if permission == "no":
-            placeholders.append(player_id)
+            if current:
+                placeholders.append(current["id"])
             continue
-        if permission != "yes":
-            print(f"CSV line {line}: skipped a response without an explicit Yes to public display.")
+        if approved_names[key] > 1:
+            print(f"CSV line {line}: skipped a response with multiple approved player IDs.")
+            continue
+        approved_id = approved_ids.get(key)
+        player_id = current.get("id") or approved_id
+        if not player_id:
+            print(f"CSV line {line}: pending a verified player ID and publication approval.")
+            continue
+        if approved_id and (approved_id != player_id or (not current and approved_id in roster_ids)):
+            print(f"CSV line {line}: skipped a conflicting approved player ID.")
+            continue
+        if permission != "yes" and (permission or not approved_id):
+            print(f"CSV line {line}: pending verified public-display approval.")
             continue
 
         profile = {"id": player_id, "name": row["Name"].strip()}
@@ -201,14 +216,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roster_csv", type=Path, help="CSV downloaded from Google Sheets")
     parser.add_argument("--form-responses", action="store_true", help="Use the raw Form Responses export and its display permissions")
+    parser.add_argument("--approved-csv", type=Path, help="Use verified IDs and publication approvals from the Approved profiles CSV")
     parser.add_argument("--apply", action="store_true", help="Write the verified updates to data/players.json")
     args = parser.parse_args()
+    if args.approved_csv and not args.form_responses:
+        parser.error("--approved-csv requires --form-responses")
 
     try:
         original = ROSTER_PATH.read_text(encoding="utf-8")
         roster = json.loads(original)
         if args.form_responses:
-            profiles, placeholders = form_updates(args.roster_csv, roster)
+            approvals = approved_profiles(args.approved_csv) if args.approved_csv else ()
+            profiles, placeholders = form_updates(args.roster_csv, roster, approvals)
             roster, changes = merge_profiles(roster, profiles, placeholders)
         else:
             roster, changes = merge_profiles(roster, approved_profiles(args.roster_csv))
