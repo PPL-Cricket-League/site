@@ -166,13 +166,22 @@
   },
   {
     "id": "player-14",
-    "name": "Auction entry",
-    "auctionOnly": true
+    "name": "Ramesh Singh",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator",
+    "image": "images/players/player-14.jpg",
+    "alt": "Portrait of Ramesh Singh",
+    "availabilityPercent": 71.43
   },
   {
     "id": "player-15",
-    "name": "Auction entry",
-    "auctionOnly": true
+    "name": "Rahul Sharma",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/orKXiD",
+    "image": "images/players/player-15.jpg",
+    "alt": "Portrait of Rahul Sharma",
+    "availabilityPercent": 85.71
   },
   {
     "id": "player-16",
@@ -289,8 +298,11 @@
   },
   {
     "id": "player-30",
-    "name": "Auction entry",
-    "auctionOnly": true
+    "name": "Puneet Singh",
+    "role": "Allrounder",
+    "proficiency": "Opening-bowler",
+    "cricHeroesUrl": "https://chshare.link/player/cg79yi",
+    "availabilityPercent": 14.29
   },
   {
     "id": "player-31",
