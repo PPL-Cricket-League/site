@@ -14,7 +14,8 @@
       "matches": null,
       "runs": null,
       "wickets": null
-    }
+    },
+    "availabilityPercent": 85.71
   },
   {
     "id": "player-captain-team-2",
@@ -65,214 +66,223 @@
       "matches": null,
       "runs": null,
       "wickets": null
-    }
+    },
+    "availabilityPercent": 85.71
   },
   {
     "id": "player-01",
     "name": "Amit Kumar",
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/r8XWNj"
+    "cricHeroesUrl": "https://chshare.link/player/r8XWNj",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-02",
     "name": "Karan khosla",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/r2ILeD"
+    "cricHeroesUrl": "https://chshare.link/player/r2ILeD",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-03",
     "name": "Sumeet Verma",
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
-    "cricHeroesUrl": "https://chshare.link/player/cZ2XPA"
+    "cricHeroesUrl": "https://chshare.link/player/cZ2XPA",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-04",
     "name": "Akhil Garg",
     "role": "Wicket-Keeper",
     "proficiency": "Inning-accumulator",
-    "cricHeroesUrl": "https://chshare.link/player/chnazD"
+    "cricHeroesUrl": "https://chshare.link/player/chnazD",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-06",
     "name": "Vivek Tripathi",
     "role": "Batsman",
-    "proficiency": "Inning-accumulator"
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-07",
     "name": "Vipul Jain",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/e5Aj1N"
+    "cricHeroesUrl": "https://chshare.link/player/e5Aj1N",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-09",
     "name": "Prashant Srivastava",
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
-    "cricHeroesUrl": "https://chshare.link/player/gGNV2v"
+    "cricHeroesUrl": "https://chshare.link/player/gGNV2v",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-10",
     "name": "Neelesh Gupta",
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/tfxjuq"
+    "cricHeroesUrl": "https://chshare.link/player/tfxjuq",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-11",
     "name": "Nishant bansal",
     "role": "Allrounder",
-    "proficiency": "Opening-bowler"
+    "proficiency": "Opening-bowler",
+    "availabilityPercent": 57.14
   },
   {
     "id": "player-12",
     "name": "Abhinav Sharma",
     "role": "Bowler",
     "proficiency": "Opening-bowler",
-    "cricHeroesUrl": "https://chshare.link/player/l7KCzJ"
+    "cricHeroesUrl": "https://chshare.link/player/l7KCzJ",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-13",
     "name": "Ankit Kamboj",
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
-    "cricHeroesUrl": "https://chshare.link/player/lH0jGt"
-  },
-  {
-    "id": "player-14",
-    "name": "Ramesh Singh",
-    "role": "Allrounder",
-    "proficiency": "Inning-accumulator"
-  },
-  {
-    "id": "player-15",
-    "name": "Rahul Sharma",
-    "role": "Allrounder",
-    "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/orKXiD"
+    "cricHeroesUrl": "https://chshare.link/player/lH0jGt",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-16",
     "name": "Vishal Chaudhary",
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
-    "cricHeroesUrl": "https://cricheroes.com/player-profile/4839527/vishal-chaudhary/stats"
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/4839527/vishal-chaudhary/stats",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-17",
     "name": "Indranil Das Roy",
     "role": "Team-player",
     "proficiency": "Opening-bowler",
-    "cricHeroesUrl": "https://chshare.link/player/gX5FmG"
+    "cricHeroesUrl": "https://chshare.link/player/gX5FmG",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-18",
     "name": "Nitin Singh",
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
-    "cricHeroesUrl": "https://chshare.link/player/mw1nm2"
+    "cricHeroesUrl": "https://chshare.link/player/mw1nm2",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-19",
     "name": "Sidharth Gupta",
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/fKgPcm"
+    "cricHeroesUrl": "https://chshare.link/player/fKgPcm",
+    "availabilityPercent": 42.86
   },
   {
     "id": "player-20",
     "name": "Nikku Nishant",
     "role": "Batsman",
-    "proficiency": "Inning-accumulator"
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 85.71
   },
   {
     "id": "player-21",
     "name": "Kuber Adhikari",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/dEzHb8"
+    "cricHeroesUrl": "https://chshare.link/player/dEzHb8",
+    "availabilityPercent": 71.43
   },
   {
     "id": "player-22",
     "name": "Vicky chauhan",
     "role": "Allrounder",
-    "proficiency": "Powerplay-destroyer"
+    "proficiency": "Powerplay-destroyer",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-23",
     "name": "Vijay Vardhan Shastri",
     "role": "Allrounder",
-    "proficiency": "Inning-accumulator"
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 57.14
   },
   {
     "id": "player-24",
     "name": "Vishal Saxena",
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
-    "cricHeroesUrl": "https://chshare.link/player/fO9pAl"
+    "cricHeroesUrl": "https://chshare.link/player/fO9pAl",
+    "availabilityPercent": 71.43
   },
   {
     "id": "player-25",
     "name": "Nikhil Bhatia",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/h6nMp1"
+    "cricHeroesUrl": "https://chshare.link/player/h6nMp1",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-26",
     "name": "Pankaj Gupta",
     "role": "Allrounder",
-    "cricHeroesUrl": "https://cricheroes.com/player-profile/39746114/pankaj-gupta/matches"
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/39746114/pankaj-gupta/matches",
+    "availabilityPercent": 85.71
   },
   {
     "id": "player-27",
     "name": "Pawan Naryal",
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://cricheroes.com/player-profile/4839528/pawan-naryal/matches"
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/4839528/pawan-naryal/matches",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-28",
     "name": "Rahul Verma",
     "role": "Bowler",
-    "cricHeroesUrl": "https://chshare.link/player/jFHDqb"
+    "cricHeroesUrl": "https://chshare.link/player/jFHDqb",
+    "availabilityPercent": 57.14
   },
   {
     "id": "player-29",
     "name": "Raman Kinger",
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/qg43y9"
-  },
-  {
-    "id": "player-30",
-    "name": "Puneet Singh",
-    "role": "Allrounder",
-    "proficiency": "Opening-bowler",
-    "cricHeroesUrl": "https://chshare.link/player/cg79yi"
+    "cricHeroesUrl": "https://chshare.link/player/qg43y9",
+    "availabilityPercent": 85.71
   },
   {
     "id": "player-31",
     "name": "Lokesh tiwari",
     "role": "Team-player",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/gf8bwR"
+    "cricHeroesUrl": "https://chshare.link/player/gf8bwR",
+    "availabilityPercent": 57.14
   },
   {
     "id": "player-32",
     "name": "Chandan Singh Bangari",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "cricHeroesUrl": "https://chshare.link/player/bTYq7U"
+    "cricHeroesUrl": "https://chshare.link/player/bTYq7U",
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-33",
     "name": "Kamal Nijhara",
     "role": "Team-player",
-    "proficiency": "Inning-accumulator"
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 100.0
   }
 ]

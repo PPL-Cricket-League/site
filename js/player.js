@@ -26,6 +26,10 @@ function renderPlayer(player, teamName) {
     ['Team', teamName], ['Role', player.role], ['Strengths', player.proficiency],
     ['Batting style', player.battingStyle], ['Bowling style', player.bowlingStyle],
   ];
+  if (Number.isFinite(player.availabilityPercent)) {
+    const rate = new Intl.NumberFormat('en-IN', { style: 'percent', maximumFractionDigits: 2 });
+    details.push(['Availability', rate.format(player.availabilityPercent / 100)]);
+  }
   overview.append(facts(details.filter(([, value]) => value)));
   const href = cricHeroesLink(player.cricHeroesUrl);
   if (href) overview.append(element('a', { text: 'View CricHeroes profile', className: 'text-link', attrs: { href } }));

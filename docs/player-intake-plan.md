@@ -46,7 +46,7 @@ Google Forms file uploads require a Google sign-in and store uploads in the form
 
 Record **Unsure** separately in the private Sheet when reviewing counts, so organisers can follow up. If a match date or start time changes after responses come in, update the form and ask affected players to reconfirm their availability. Preview the form on a phone and test one submission and edit before sharing the responder link.
 
-Keep **Availability probability (%)** in the private review sheet. If the form asks players for a percentage, record it as a self-reported estimate and leave missing answers blank. If you calculate a figure from the date grid, label it **Available dates (%)** and use the number marked **Available** divided by 14 for a complete response. For example, 10 available dates out of 14 is about 71%. Keep the individual date answers for scheduling.
+The public player profile can display the single percentage from the `Availability` column when the player permits public display. Keep individual answers and scheduling notes in the private review sheet. If you calculate the figure from the date grid, the number marked **Available** divided by 14 gives the share of available dates for a complete response. For example, 10 available dates out of 14 is about 71%.
 
 ## Registration IDs and captains
 
@@ -65,7 +65,7 @@ Ajay and Varun use their confirmed form IDs. The other two captains have separat
 
 1. Create the form under the chosen organiser's Google account, add the questions above, and link **Responses** to a Google Sheet. Give Sheet access to the organising admins and leave **View results summary** off. Share the responder link with the player group. Manage Form and Sheet access separately if the admin list changes. [Link responses to Sheets](https://support.google.com/docs/answer/2917686) · [Google Forms responder settings](https://support.google.com/docs/answer/2839588)
 2. Keep the linked response tab as the private intake record. Use an **Approved profiles** tab with one row per player cleared for public display. Verify permissions, profile link, any photo, and possible duplicates. Copy the form-assigned ID and use the captain reconciliation above before applying an import. Confirm ambiguous matches with the player before merging entries that have similar names.
-3. Prepare a roster update using the publishing method below. Publish only the approved display name, cricket fields, profile URL, and the site path of any separately approved photo. Keep contact details, availability, comments, permission records, and private Drive links in the admin workflow. GitHub branches and pull requests in the public repository also contain publicly visible data.
+3. Prepare a roster update using a method below. Publish the approved display name, cricket fields, profile URL, availability percentage, and local path of any separately approved photo. Keep contact details, day-by-day availability, comments, permission records, and private Drive links in the admin workflow. GitHub branches and pull requests in the public repository also contain publicly visible data.
 4. After team selection, set memberships in `data/team-players.json`. Change membership or captaincy there when the organisers announce an update. A public player profile can exist before an assignment is available.
 
 ## Registration announcement on Home
@@ -114,6 +114,19 @@ The import preserves existing team assignments, captaincy, image paths, alt text
 As registrations arrive, review new submissions in batches and import approved profiles when ready. Use the private review sheet to track submissions, availability, and the number of players assigned to each team. Keep pending submissions there until reviewed, and use the same registration ID when a player is later assigned to a team.
 
 Review `data/players.json` and preview Teams and at least one player profile. For the first batch, include the Teams and profile implementation in the same reviewed release if it has yet to reach GitHub. Use a pull request to review the public roster and approved image assets, then merge to `main`. GitHub Pages will publish that branch. [GitHub Pages publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+### Refresh existing profiles from Form Responses
+
+Download the raw **Form Responses** tab as CSV. Keep the file in a private location, or under the repository’s Git-ignored `data/players/` folder. Preview the import before using `--apply`.
+
+```powershell
+python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-responses.csv" --form-responses
+python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-responses.csv" --form-responses --apply
+```
+
+The raw export has no player ID column. The importer uses a unique display-name match to refresh existing player IDs. Use the reviewed import to add a new player or reconcile a changed or ambiguous name. The original form’s public-display answer controls this import. **Yes** permits an update. **No** removes an existing public profile. Missing or unfamiliar answers are skipped for review.
+
+The raw import accepts the `Availability` percentage, playing role, cricket strengths, and supported CricHeroes profile links. The website displays the aggregate percentage on the individual player profile. Contact details, **Your suggestions or concerns**, individual availability answers, and private uploaded photo references stay in the response sheet. Publish photos separately using reviewed local copies.
 
 **Photos.** Start by having an organiser crop and compress the approved photo and upload it under `images/players/`. The JSON uses that local path. A later version can copy approved image files during roster preparation. Keep the source Drive folder private.
 

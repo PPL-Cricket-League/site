@@ -1,9 +1,10 @@
-"""Preview or apply approved player profile updates from a Google Sheets CSV."""
+"""Preview or apply public roster updates from an approved or raw Google Forms CSV."""
 
 import argparse
 import csv
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
@@ -14,6 +15,11 @@ REQUIRED_COLUMNS = {"id", "name", "approved"}
 PROFILE_FIELDS = ("role", "proficiency", "battingStyle", "bowlingStyle", "cricHeroesUrl")
 ACCEPTED_COLUMNS = REQUIRED_COLUMNS.union(PROFILE_FIELDS, {"Availability"})
 PLAYER_ID = re.compile(r"player-[a-z0-9]+(?:-[a-z0-9]+)*")
+FORM_PERMISSION = (
+    "You allow to collect the information in this form, may be used for planning the said "
+    "tournament and displayed on relevant channels such as WhatsApp, web etc. Thanks"
+)
+FORM_FIELDS = {"Playing Role": "role", "Cricket Strength": "proficiency"}
 
 
 def profile_url(value):
@@ -70,7 +76,58 @@ def approved_profiles(csv_path):
             yield {"id": player_id, "name": name, **profile}
 
 
-def merge_profiles(roster, profiles):
+def name_key(name):
+    return " ".join(name.casefold().split())
+
+
+def form_updates(csv_path, roster):
+    with csv_path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source, strict=True)
+        headers = reader.fieldnames or []
+        if len(headers) != len(set(headers)) or not {"Timestamp", "Name", FORM_PERMISSION} <= set(headers):
+            raise ValueError("Use the raw Form Responses export with the original name and permission headers.")
+
+        rows = []
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"CSV line {reader.line_num}: the number of cells does not match the headings.")
+            if row["Timestamp"].strip():
+                rows.append((reader.line_num, row))
+
+    names = Counter(name_key(row["Name"]) for _, row in rows)
+    roster_names = Counter(name_key(player["name"]) for player in roster)
+    roster_ids = {name_key(player["name"]): player["id"] for player in roster}
+    profiles, removals = [], []
+    for line, row in rows:
+        key = name_key(row["Name"])
+        if not key or names[key] != 1 or roster_names[key] != 1:
+            print(f"CSV line {line}: skipped a response without a unique existing player match.")
+            continue
+        player_id = roster_ids[key]
+        permission = row[FORM_PERMISSION].strip().casefold()
+        if permission == "no":
+            removals.append(player_id)
+            continue
+        if permission != "yes":
+            print(f"CSV line {line}: skipped a response without an explicit Yes to public display.")
+            continue
+
+        profile = {"id": player_id, "name": row["Name"].strip()}
+        profile.update({target: row[heading].strip() for heading, target in FORM_FIELDS.items() if row.get(heading, "").strip()})
+        link = profile_url(row.get("Cricheros profile link", ""))
+        if link:
+            profile["cricHeroesUrl"] = link
+        availability = row.get("Availability", "").strip()
+        if re.fullmatch(r"\d{1,3}(?:\.\d{1,2})?%", availability) and float(availability[:-1]) <= 100:
+            profile["availabilityPercent"] = float(availability[:-1])
+        elif availability:
+            print(f"CSV line {line}: skipped an invalid availability percentage.")
+        profiles.append(profile)
+
+    return profiles, removals
+
+
+def merge_profiles(roster, profiles, removals=()):
     if not isinstance(roster, list) or any(
         not isinstance(player, dict) or not isinstance(player.get("id"), str) for player in roster
     ):
@@ -81,6 +138,9 @@ def merge_profiles(roster, profiles):
         raise ValueError("players.json contains duplicate player IDs.")
 
     changes = []
+    for player_id in removals:
+        del updated[player_id]
+        changes.append(f"Remove {player_id} (public display permission declined)")
     for profile in profiles:
         player_id = profile["id"]
         existing = updated.get(player_id, {})
@@ -111,13 +171,19 @@ def save_roster(path, players):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("approved_csv", type=Path, help="CSV downloaded from the Approved profiles tab")
+    parser.add_argument("roster_csv", type=Path, help="CSV downloaded from Google Sheets")
+    parser.add_argument("--form-responses", action="store_true", help="Use the raw Form Responses export and its display permissions")
     parser.add_argument("--apply", action="store_true", help="Write the verified updates to data/players.json")
     args = parser.parse_args()
 
     try:
         original = ROSTER_PATH.read_text(encoding="utf-8")
-        roster, changes = merge_profiles(json.loads(original), approved_profiles(args.approved_csv))
+        roster = json.loads(original)
+        if args.form_responses:
+            profiles, removals = form_updates(args.roster_csv, roster)
+            roster, changes = merge_profiles(roster, profiles, removals)
+        else:
+            roster, changes = merge_profiles(roster, approved_profiles(args.roster_csv))
         if not changes:
             print("No roster changes.")
             return 0
