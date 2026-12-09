@@ -202,6 +202,7 @@ a { color: inherit; text-underline-offset: .22em; }
 .organiser-portrait > * { width: 100%; aspect-ratio: 1; border-radius: .45rem; }
 .organiser-portrait img { object-fit: cover; }
 .organiser-portrait .image-placeholder { font-size: .72rem; line-height: 1.1; }
+.organiser-contact { overflow-wrap: anywhere; }
 
 .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1rem; }
 .team-grid > .empty-state { grid-column: 1 / -1; }

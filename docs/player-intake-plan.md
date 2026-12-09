@@ -128,6 +128,8 @@ The raw export has no player ID column. The importer uses a unique display-name 
 
 The raw import accepts the `Availability` percentage, playing role, cricket strengths, and supported CricHeroes profile links. The website displays the aggregate percentage on the individual player profile. Contact details, **Your suggestions or concerns**, individual availability answers, and private uploaded photo references stay in the response sheet.
 
+For committee contacts, ask each organiser which email address and WhatsApp number, if any, sponsors may see on the public Organisers page. Once confirmed, copy only those details into their `publicContact` entry in `data/tournament.json`. A shared public inbox or WhatsApp Business number can be added under `sponsorContact`.
+
 For a player who supplied an upload and allowed public display, place one reviewed copy in `images/players/` named by player ID, such as `player-05.webp`. Use `.webp`, `.jpg`, `.jpeg`, or `.png`. The raw import links that local copy to the profile, so it appears on Players, Teams, and the player’s individual page. Review and publish the local image together with the updated `data/players.json`. The Drive original can stay private. Auction placeholders are excluded from photo imports.
 
 **Photos.** Have an organiser download and review each approved photo from Drive and prepare the local copy described above. Keep the source Drive folder private.

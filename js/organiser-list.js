@@ -9,11 +9,11 @@ export async function loadOrganiserProfiles(tournament) {
   const { players } = await loadRoster(tournament).catch(() => ({ players: [] }));
   const publicPlayers = players.filter(player => player.id && !player.auctionOnly);
   return (tournament.organisers ?? []).map(organiser => {
-    const { name, playerId } = typeof organiser === 'string' ? { name: organiser } : organiser;
-    if (playerId) return { name, player: publicPlayers.find(player => player.id === playerId) };
+    const { name, playerId, publicContact } = typeof organiser === 'string' ? { name: organiser } : organiser;
+    if (playerId) return { name, publicContact, player: publicPlayers.find(player => player.id === playerId) };
 
     const matches = publicPlayers.filter(player => nameKey(player.name) === nameKey(name));
-    return { name, player: matches.length === 1 ? matches[0] : undefined };
+    return { name, publicContact, player: matches.length === 1 ? matches[0] : undefined };
   });
 }
 

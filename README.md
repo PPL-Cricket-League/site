@@ -26,7 +26,11 @@ Edit `stage` to update Home and `organisers` to change the display names. Keep t
 
 To link an organiser to an existing public profile, use an entry like `{ "name": "Organiser name", "playerId": "player-11" }`. A plain name links automatically when a unique approved player with that display name has been imported. Home and Organisers only use public player profiles.
 
-The Organisers page shares the Home committee list and shows public photos and CricHeroes links from the current player data. Import approved form updates to keep both pages current. Set `sponsorContact` to an object with an official public `email`, an HTTPS sponsor enquiry `formUrl`, or both to show a dedicated sponsor contact at the top.
+The Organisers page shares the Home committee list and shows public photos and CricHeroes links from the current player data. Import approved form updates to keep both pages current.
+
+To add contact links, open `data/tournament.json` and add a `publicContact` object to the organiser’s entry. If the entry is just a name, replace it with an object that has a `name` and `publicContact` field. Use `email` for the public inbox and `whatsapp` for the public WhatsApp number. Store the number as text with its country code, including `+91` for India. Either field can be omitted. Ask each organiser to confirm which details sponsors can see on the public site before copying them from the response sheet.
+
+For a shared committee contact, set `sponsorContact` with any of `email`, `whatsapp`, or an HTTPS sponsor enquiry `formUrl`. The page shows this contact above the committee.
 
 ```json
 {

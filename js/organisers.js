@@ -1,12 +1,22 @@
 import { element, loadTournament } from './site.js?v=20261208-2';
-import { loadOrganiserProfiles } from './organiser-list.js';
+import { loadOrganiserProfiles } from './organiser-list.js?v=public-contacts';
 import { cricHeroesLink, playerPhoto, playerProfileUrl } from './roster.js?v=organiser-profiles';
 
-function sponsorLinks(contact) {
+function contactLinks(contact) {
   const links = [];
-  if (typeof contact?.email === 'string' && /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(contact.email)) {
-    links.push([contact.email, `mailto:${contact.email}`]);
+  const email = typeof contact?.email === 'string' ? contact.email.trim() : '';
+  if (/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+    links.push([`Email: ${email}`, `mailto:${email}`]);
   }
+  const whatsapp = typeof contact?.whatsapp === 'string' ? contact.whatsapp.trim().replace(/[ ()-]/g, '') : '';
+  if (/^\+?[1-9]\d{6,14}$/.test(whatsapp)) {
+    links.push(['Chat on WhatsApp', `https://wa.me/${whatsapp.replace(/^\+/, '')}`]);
+  }
+  return links;
+}
+
+function sponsorLinks(contact) {
+  const links = contactLinks(contact);
   if (contact?.formUrl) {
     try {
       const url = new URL(contact.formUrl);
@@ -22,7 +32,7 @@ function sponsorLinks(contact) {
 
 const committee = document.getElementById('organisers');
 
-function organiserCard({ name, player }) {
+function organiserCard({ name, player, publicContact }) {
   const card = element('li', { className: 'card organiser-card' });
   const portrait = element('div', { className: 'organiser-portrait' });
   portrait.append(playerPhoto({ ...player, name }, 'lazy'));
@@ -40,8 +50,17 @@ function organiserCard({ name, player }) {
       href: publicLink, 'aria-label': `CricHeroes profile for ${name}`,
     } }));
     details.append(contact);
-  } else {
+  }
+  const links = contactLinks(publicContact);
+  if (!links.length) {
     details.append(element('p', { text: 'Public contact pending', className: 'muted' }));
+  }
+  for (const [label, href] of links) {
+    const paragraph = element('p', { className: 'organiser-contact' });
+    paragraph.append(element('a', { text: label, className: 'text-link', attrs: {
+      href, 'aria-label': `${label} for ${name}`,
+    } }));
+    details.append(paragraph);
   }
   card.append(portrait, details);
   return card;
@@ -52,7 +71,7 @@ try {
   const links = sponsorLinks(tournament.sponsorContact);
   if (links.length) {
     const paragraphs = links.map(([label, href]) => {
-      const paragraph = element('p');
+      const paragraph = element('p', { className: 'organiser-contact' });
       paragraph.append(element('a', { text: label, className: 'text-link', attrs: { href } }));
       return paragraph;
     });

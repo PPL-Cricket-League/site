@@ -27,7 +27,7 @@ This format applies throughout the fifth edition. The Rules page explains the le
 | Page | Requirements |
 | --- | --- |
 | Home | Show the tournament name and banner, stage, organisers, announcements, next match, latest result, and a direct link to the points table. |
-| Organisers | Show every committee member with available approved photos, public player and CricHeroes links, and a stable URL for sponsors. Show a designated sponsor contact when provided. |
+| Organisers | Show every committee member with available approved photos, public player and CricHeroes links, and email and WhatsApp links approved for public display. Provide a stable URL for sponsors and display shared committee contacts when provided. |
 | Teams and Players | Show one section per team, using placeholders until names are announced. Show players awaiting team assignment when applicable. Each player card has a name that links to the player’s profile and an optional photo or CricHeroes screenshot with alt text. Publish any approved eligibility rules on Rules. |
 | Players directory | List published players in one table with player ID, name, photo, contact route, and profile link. Use the public CricHeroes profile or the organisers as the contact route. Keep private registration contacts in the response sheet. |
 | Player profile | Use one reusable page reached from Teams or Players. Show the name, team or pending assignment, and any available photo, role, strengths, batting and bowling styles, fifth-edition stats, and CricHeroes profile link. Display a helpful message for missing or unknown player IDs. |
