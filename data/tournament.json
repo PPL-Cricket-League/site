@@ -12,9 +12,11 @@
   "sponsorContact": null,
   "announcements": [
     {
-      "title": "Auction details and rules",
-      "text": "The organising committee will publish the player auction details and rules here.",
-      "deadline": "2026-12-14"
+      "title": "PPL5 Player Auction",
+      "featured": true,
+      "date": "2026-12-20",
+      "deadline": "2026-12-14",
+      "deadlineLabel": "Auction details and rules will be published here by"
     },
     {
       "title": "Player registration",
@@ -23,10 +25,6 @@
         "label": "Register for PPL5",
         "url": "https://forms.gle/fmRkyuhgXRZMa4qDA"
       }
-    },
-    {
-      "title": "Player auction",
-      "text": "Auctions for the 5th edition of Pratistha Premiere League will be held on 20th December 2026."
     }
   ],
   "timeZone": "Asia/Kolkata",

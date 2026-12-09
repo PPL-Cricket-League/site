@@ -1,7 +1,7 @@
 import { completedMatches, element, formatDate, formatTime, loadTournament, matchTitle, tournamentClock } from './site.js?v=20261208-2';
 import { renderOrganisers } from './organiser-list.js';
 
-const deadlineFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'UTC' });
+const announcementDateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'UTC' });
 
 function nextMatch(matches, timeZone) {
   const now = tournamentClock(timeZone);
@@ -26,18 +26,24 @@ function announceLink(maybeUrl) {
 function renderAnnouncements(announcements) {
   if (!announcements.length) return;
   const list = element('div', { className: 'notice-list' });
-  for (const { title, text, date, deadline, link } of announcements) {
-    const article = element('article', { className: 'card' });
+  for (const { title, text, date, deadline, deadlineLabel, featured, link } of announcements) {
+    const article = element('article', { className: featured ? 'card announcement-featured' : 'card' });
     article.append(element('h3', { text: title }));
-    if (deadline && formatDate(deadline) !== 'TBD') {
-      const badge = element('p', { text: 'By ', className: 'announcement-deadline' });
-      badge.append(element('time', { text: deadlineFormat.format(new Date(deadline)), attrs: { datetime: deadline } }));
-      article.append(badge);
-    }
     if (date && formatDate(date) !== 'TBD') {
-      article.append(element('time', { text: formatDate(date), className: 'muted', attrs: { datetime: date } }));
+      article.append(element('time', {
+        text: featured ? announcementDateFormat.format(new Date(date)) : formatDate(date),
+        className: featured ? 'announcement-event-date' : 'muted',
+        attrs: { datetime: date },
+      }));
     }
     if (text) article.append(element('p', { text }));
+    if (deadline && formatDate(deadline) !== 'TBD') {
+      const due = element('p', { text: `${deadlineLabel || 'By'} `, className: 'announcement-deadline' });
+      due.append(element('time', {
+        text: announcementDateFormat.format(new Date(deadline)), attrs: { datetime: deadline },
+      }));
+      article.append(due);
+    }
     if (link?.label && link.url) {
       const href = announceLink(link.url);
       if (href) article.append(element('a', { text: link.label, className: 'text-link', attrs: { href } }));
