@@ -18,6 +18,13 @@ function facts(entries) {
 function renderPlayer(player, teamName) {
   title.textContent = player.name;
   document.title = `${player.name} | Pratistha Premiere leaugue`;
+  if (player.auctionOnly) {
+    const summary = element('div', { className: 'card' });
+    summary.append(facts([['Player ID', player.id], ['Status', 'Registered for the auction']]));
+    content.replaceChildren(summary);
+    message.hidden = true;
+    return;
+  }
   const summary = element('div', { className: 'card profile-summary' });
   const portrait = element('div', { className: 'profile-portrait' });
   portrait.append(playerPhoto(player));

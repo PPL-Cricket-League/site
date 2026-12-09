@@ -97,7 +97,7 @@ def form_updates(csv_path, roster):
     names = Counter(name_key(row["Name"]) for _, row in rows)
     roster_names = Counter(name_key(player["name"]) for player in roster)
     roster_ids = {name_key(player["name"]): player["id"] for player in roster}
-    profiles, removals = [], []
+    profiles, placeholders = [], []
     for line, row in rows:
         key = name_key(row["Name"])
         if not key or names[key] != 1 or roster_names[key] != 1:
@@ -106,7 +106,7 @@ def form_updates(csv_path, roster):
         player_id = roster_ids[key]
         permission = row[FORM_PERMISSION].strip().casefold()
         if permission == "no":
-            removals.append(player_id)
+            placeholders.append(player_id)
             continue
         if permission != "yes":
             print(f"CSV line {line}: skipped a response without an explicit Yes to public display.")
@@ -124,10 +124,10 @@ def form_updates(csv_path, roster):
             print(f"CSV line {line}: skipped an invalid availability percentage.")
         profiles.append(profile)
 
-    return profiles, removals
+    return profiles, placeholders
 
 
-def merge_profiles(roster, profiles, removals=()):
+def merge_profiles(roster, profiles, placeholders=()):
     if not isinstance(roster, list) or any(
         not isinstance(player, dict) or not isinstance(player.get("id"), str) for player in roster
     ):
@@ -138,12 +138,17 @@ def merge_profiles(roster, profiles, removals=()):
         raise ValueError("players.json contains duplicate player IDs.")
 
     changes = []
-    for player_id in removals:
-        del updated[player_id]
-        changes.append(f"Remove {player_id} (public display permission declined)")
+    for player_id in placeholders:
+        placeholder = {"id": player_id, "name": "Auction entry", "auctionOnly": True}
+        if updated[player_id] != placeholder:
+            updated[player_id] = placeholder
+            changes.append(f"Keep {player_id} as an auction placeholder")
     for profile in profiles:
         player_id = profile["id"]
         existing = updated.get(player_id, {})
+        if existing.get("auctionOnly"):
+            print(f"Skipped {player_id}: review public display permission before replacing the auction placeholder.")
+            continue
         # The current roster still stores captaincy in the role field.
         if existing.get("role") == "Captain":
             profile.pop("role", None)
@@ -180,8 +185,8 @@ def main():
         original = ROSTER_PATH.read_text(encoding="utf-8")
         roster = json.loads(original)
         if args.form_responses:
-            profiles, removals = form_updates(args.roster_csv, roster)
-            roster, changes = merge_profiles(roster, profiles, removals)
+            profiles, placeholders = form_updates(args.roster_csv, roster)
+            roster, changes = merge_profiles(roster, profiles, placeholders)
         else:
             roster, changes = merge_profiles(roster, approved_profiles(args.roster_csv))
         if not changes:

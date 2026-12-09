@@ -75,7 +75,7 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/r8XWNj",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-02",
@@ -83,7 +83,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/r2ILeD",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-03",
@@ -91,7 +91,7 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/cZ2XPA",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-04",
@@ -99,14 +99,14 @@
     "role": "Wicket-Keeper",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/chnazD",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-06",
     "name": "Vivek Tripathi",
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-07",
@@ -114,7 +114,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/e5Aj1N",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-09",
@@ -122,7 +122,7 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/gGNV2v",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-10",
@@ -130,7 +130,7 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/tfxjuq",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-11",
@@ -145,7 +145,7 @@
     "role": "Bowler",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/l7KCzJ",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-13",
@@ -153,7 +153,17 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/lH0jGt",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
+  },
+  {
+    "id": "player-14",
+    "name": "Auction entry",
+    "auctionOnly": true
+  },
+  {
+    "id": "player-15",
+    "name": "Auction entry",
+    "auctionOnly": true
   },
   {
     "id": "player-16",
@@ -161,7 +171,7 @@
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839527/vishal-chaudhary/stats",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-17",
@@ -169,7 +179,7 @@
     "role": "Team-player",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/gX5FmG",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-18",
@@ -177,7 +187,7 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/mw1nm2",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-19",
@@ -207,7 +217,7 @@
     "name": "Vicky chauhan",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-23",
@@ -230,7 +240,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/h6nMp1",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-26",
@@ -245,7 +255,7 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839528/pawan-naryal/matches",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-28",
@@ -263,6 +273,11 @@
     "availabilityPercent": 85.71
   },
   {
+    "id": "player-30",
+    "name": "Auction entry",
+    "auctionOnly": true
+  },
+  {
     "id": "player-31",
     "name": "Lokesh tiwari",
     "role": "Team-player",
@@ -276,13 +291,13 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/bTYq7U",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-33",
     "name": "Kamal Nijhara",
     "role": "Team-player",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   }
 ]

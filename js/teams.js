@@ -6,7 +6,7 @@ function playerCard(player) {
   const caption = element('figcaption');
   if (player.id) {
     caption.append(element('a', {
-      text: player.name,
+      text: player.auctionOnly ? `${player.name} · ${player.id}` : player.name,
       className: 'text-link',
       attrs: { href: playerProfileUrl(player.id) },
     }));

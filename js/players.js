@@ -19,7 +19,7 @@ function playerRow(player) {
     profile.append(element('a', {
       text: 'View profile',
       className: 'text-link',
-      attrs: { href: playerProfileUrl(player.id), 'aria-label': `View profile for ${player.name}` },
+      attrs: { href: playerProfileUrl(player.id), 'aria-label': `View profile for ${player.auctionOnly ? player.id : player.name}` },
     }));
   } else {
     profile.textContent = 'Unavailable';

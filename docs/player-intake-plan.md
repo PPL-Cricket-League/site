@@ -124,7 +124,7 @@ python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-respo
 python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-responses.csv" --form-responses --apply
 ```
 
-The raw export has no player ID column. The importer uses a unique display-name match to refresh existing player IDs. Use the reviewed import to add a new player or reconcile a changed or ambiguous name. The original form’s public-display answer controls this import. **Yes** permits an update. **No** removes an existing public profile. Missing or unfamiliar answers are skipped for review.
+The raw export has no player ID column. The importer uses a unique display-name match to refresh existing player IDs. Use the reviewed import to add a new player or reconcile a changed or ambiguous name. The original form’s public-display answer controls this import. **Yes** permits an update. **No** keeps an auction placeholder with the player ID and registration status. Missing or unfamiliar answers are skipped for review. An older approved CSV cannot replace an auction placeholder. If a player later opts in, verify the new permission against the organiser’s private ID mapping before replacing their placeholder.
 
 The raw import accepts the `Availability` percentage, playing role, cricket strengths, and supported CricHeroes profile links. The website displays the aggregate percentage on the individual player profile. Contact details, **Your suggestions or concerns**, individual availability answers, and private uploaded photo references stay in the response sheet. Publish photos separately using reviewed local copies.
 
