@@ -140,6 +140,9 @@ def form_updates(csv_path, roster):
         availability = row.get("Availability", "").strip()
         if re.fullmatch(r"\d{1,3}(?:\.\d{1,2})?%", availability) and float(availability[:-1]) <= 100:
             profile["availabilityPercent"] = float(availability[:-1])
+        elif re.fullmatch(r"0(?:\.\d+)?|1(?:\.0+)?", availability):
+            # Sheets can export an unformatted percentage as a fraction.
+            profile["availabilityPercent"] = round(float(availability) * 100, 2)
         elif availability:
             print(f"CSV line {line}: skipped an invalid availability percentage.")
         profiles.append(profile)

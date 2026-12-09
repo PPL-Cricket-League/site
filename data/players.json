@@ -313,5 +313,15 @@
     "role": "Team-player",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 100
+  },
+  {
+    "id": "player-34",
+    "name": "Tushar Choubisa",
+    "role": "Allrounder",
+    "proficiency": "Opening-bowler",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/4839674/tushar-choubisa",
+    "image": "images/players/player-34.jpg",
+    "alt": "Portrait of Tushar Choubisa",
+    "availabilityPercent": 85.71
   }
 ]

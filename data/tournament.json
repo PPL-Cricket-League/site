@@ -7,7 +7,7 @@
     { "name": "Nishant Bansal", "playerId": "player-11" },
     { "name": "Pawan Naryal", "playerId": "player-27" },
     "Ramesh Singh",
-    "Tushar Choubisa"
+    { "name": "Tushar Choubisa", "playerId": "player-34" }
   ],
   "sponsorContact": null,
   "announcements": [
