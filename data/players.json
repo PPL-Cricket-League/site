@@ -19,20 +19,21 @@
   },
   {
     "id": "player-captain-team-2",
-    "name": "Rahul Chaudhary",
+    "name": "Rahul chaudhary",
     "teamId": "team-2",
     "role": "Captain",
-    "proficiency": null,
+    "proficiency": "Inning-accumulator",
     "battingStyle": null,
     "bowlingStyle": null,
     "image": null,
     "alt": null,
-    "cricHeroesUrl": null,
+    "cricHeroesUrl": "https://chshare.link/player/kYAFYk",
     "stats": {
       "matches": null,
       "runs": null,
       "wickets": null
-    }
+    },
+    "availabilityPercent": 100.0
   },
   {
     "id": "player-captain-team-3",
@@ -323,5 +324,23 @@
     "image": "images/players/player-34.jpg",
     "alt": "Portrait of Tushar Choubisa",
     "availabilityPercent": 85.71
+  },
+  {
+    "id": "player-35",
+    "name": "Yashwant Raaj Sahai",
+    "role": "Batsman",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/sIJG1l",
+    "image": "images/players/player-35.jpg",
+    "alt": "Portrait of Yashwant Raaj Sahai",
+    "availabilityPercent": 85.71
+  },
+  {
+    "id": "player-36",
+    "name": "Vineet Malik",
+    "role": "Batsman",
+    "proficiency": "Inning-accumulator",
+    "cricHeroesUrl": "https://chshare.link/player/dEg39x",
+    "availabilityPercent": 57.14
   }
 ]
