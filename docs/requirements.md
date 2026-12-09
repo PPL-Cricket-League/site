@@ -27,6 +27,7 @@ This format applies throughout the fifth edition. The Rules page explains the le
 | Page | Requirements |
 | --- | --- |
 | Home | Show the tournament name and banner, stage, organisers, announcements, next match, latest result, and a direct link to the points table. |
+| Organisers | Show every committee member with available approved photos, public player and CricHeroes links, and a stable URL for sponsors. Show a designated sponsor contact when provided. |
 | Teams and Players | Show one section per team, using placeholders until names are announced. Show players awaiting team assignment when applicable. Each player card has a name that links to the player’s profile and an optional photo or CricHeroes screenshot with alt text. Publish any approved eligibility rules on Rules. |
 | Players directory | List published players in one table with player ID, name, photo, contact route, and profile link. Use the public CricHeroes profile or the organisers as the contact route. Keep private registration contacts in the response sheet. |
 | Player profile | Use one reusable page reached from Teams or Players. Show the name, team or pending assignment, and any available photo, role, strengths, batting and bowling styles, fifth-edition stats, and CricHeroes profile link. Display a helpful message for missing or unknown player IDs. |
@@ -75,6 +76,7 @@ The site loads the link cards and optional covers. The full collection or video 
 index.html
 teams.html
 players.html
+organisers.html
 player.html
 schedule.html
 results.html
@@ -93,9 +95,9 @@ README.md
 
 ## Deliverables and acceptance
 
-- Deliver a working placeholder site that renders on a static host, with seven main pages, a reusable player profile, four teams, and 14 fixtures. Test the early-launch state with the stage and organisers visible, while team names and fixture details are pending.
+- Deliver a working placeholder site that renders on a static host, with eight main pages, a reusable player profile, four teams, and 14 fixtures. Test the early-launch state with the stage and organisers visible, while team names and fixture details are pending.
 - At launch, verify that Rules is reachable from the navigation, Schedule, and Results. Check that the confirmed 14-match format and knockout paths match Schedule, and that unconfirmed points and tie-breakers are labelled pending. Test updating an approved rule through the data file.
 - With sample data, check next-match and latest-result display, a completed match with a scorecard, a current-match album, a past-edition album, and a YouTube link. Check galleries with and without covers, missing optional media, an empty results list, and no upcoming match. Verify real links using the intended sharing settings before publication.
-- Check the seven main pages and player profile at phone and desktop widths. Verify touch and keyboard navigation, access to every standings and directory column on a narrow screen, and the ability to open screenshots at full size. Check a directory with over 60 sample players, a profile with and without optional details, and an unknown player ID.
+- Check the eight main pages and player profile at phone and desktop widths. Verify touch and keyboard navigation, access to every standings and directory column on a narrow screen, and the ability to open screenshots at full size. Check a directory with over 60 sample players, a profile with and without optional details, and an unknown player ID.
 - A beginner-friendly README explains how to update the current stage, organisers, announcements, and approved rules, add a player, record a result, update standings, bulk-upload photos to a shared folder or album, add a gallery link or cover in GitHub, compress local images with Squoosh, and deploy to GitHub Pages step by step.
 - The README lists known limitations, including manual standings, screenshot text unavailable to search and assistive technology, and external media access depending on the destination's sharing settings. Visible names and match summaries provide the corresponding text where required.

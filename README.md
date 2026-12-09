@@ -24,7 +24,9 @@ Use the preview URL so the pages can request the tournament and player data over
 
 Edit `stage` to update Home and `organisers` to change the display names. Keep the organiser list alphabetical by first name. Add entries under `announcements` in the order you want them shown. Links and dates are optional. Use the format `YYYY-MM-DD` for dates.
 
-To link an organiser to an existing public profile, use an entry like `{ "name": "Organiser name", "playerId": "player-11" }`. A plain name works for organisers without a confirmed public profile. Home displays a link only while that player ID has a public profile.
+To link an organiser to an existing public profile, use an entry like `{ "name": "Organiser name", "playerId": "player-11" }`. A plain name links automatically when a unique approved player with that display name has been imported. Home and Organisers only use public player profiles.
+
+The Organisers page shares the Home committee list and shows public photos and CricHeroes links from the current player data. Import approved form updates to keep both pages current. Set `sponsorContact` to an object with an official public `email`, an HTTPS sponsor enquiry `formUrl`, or both to show a dedicated sponsor contact at the top.
 
 ```json
 {
@@ -110,7 +112,7 @@ Open the image in Squoosh. Choose WebP and preview the result at full size. Use 
 1. Create a public GitHub repository under the chosen account or organisation, or use an existing one with the appropriate permissions. GitHub Free supports Pages for public repositories. Review what is included before pushing. Public repositories and pages are available to anyone. [Create a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 2. Push the site to `main`, with `index.html` and `.nojekyll` at the repository root. Include the HTML, `css/`, `js/`, `data/`, and `images/` files. If uploading through the browser, preserve the directory structure and confirm `.nojekyll` appears in the repository. [Create a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 3. In **Settings → Pages**, select **Deploy from a branch**. Choose `main` and `/(root)`, then select **Save**. [Configure a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all seven main pages while signed out, including the 14 fixtures, points table, Rules links, and any shared media. If players have been added, open a profile from the Players directory. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
+4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all eight main pages while signed out, including the 14 fixtures, points table, Rules links, and any shared media. If players have been added, open a profile from the Players directory. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
 
 To push this local repository to a new, empty GitHub repository, copy its HTTPS URL and replace the example URL below. Run `git remote -v` first. If `origin` already exists, confirm it points to the intended repository and skip the first command.
 

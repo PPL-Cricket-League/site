@@ -11,7 +11,7 @@ function playerRow(player) {
   contact.append(element('a', {
     text: publicProfile ? 'CricHeroes' : 'Via organisers',
     className: 'text-link',
-    attrs: { href: publicProfile || 'index.html#organisers-heading' },
+    attrs: { href: publicProfile || 'organisers.html#organising-committee' },
   }));
 
   const profile = element('td');

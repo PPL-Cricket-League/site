@@ -5,10 +5,11 @@
   "organisers": [
     "Hitender Ahlawat",
     { "name": "Nishant Bansal", "playerId": "player-11" },
-    "Pawan Nariyal",
+    { "name": "Pawan Naryal", "playerId": "player-27" },
     "Ramesh Singh",
     "Tushar Choubisa"
   ],
+  "sponsorContact": null,
   "announcements": [
     {
       "title": "Player registration",
