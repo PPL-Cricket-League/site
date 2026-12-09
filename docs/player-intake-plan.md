@@ -54,12 +54,12 @@ As of 8 December 2026, 33 form responses have used IDs through `player-33`. More
 
 | Captain | Form ID | Website ID to reconcile |
 | --- | --- | --- |
-| Ajay Rawat | `player-05` | Currently `player-01` |
-| Varun | `player-08` | Currently `player-04` |
-| Rahul Chaudhary | Awaiting submission | Currently `player-02` |
-| Shailendra Arya | Awaiting submission | Currently `player-03` |
+| Ajay Rawat | `player-05` | `player-05` |
+| Varun | `player-08` | `player-08` |
+| Rahul Chaudhary | Awaiting submission | `player-captain-team-2` until his form ID arrives |
+| Shailendra Arya | Awaiting submission | `player-captain-team-3` until his form ID arrives |
 
-Before applying an import, reconcile the four existing captain records with the form IDs. For Ajay and Varun, move the existing records to their confirmed IDs so team assignments, photos, and stats stay with them. Keep the other two captains on the site while their submissions are pending. If an approved row uses `player-02` or `player-03` for a different player, hold that row until the captain ID collision is resolved. The importer matches by ID, so reusing an interim ID could carry the captain’s existing details over to the wrong player.
+Ajay and Varun use their confirmed form IDs. The other two captains have separate website IDs while their submissions are pending, so form IDs can be used for their registered owners. When either captain submits, move the existing captain record to the confirmed form ID before importing that row so team assignments, photos, and stats stay with the captain.
 
 ## Review and publish
 
@@ -83,7 +83,7 @@ The **Player registration** announcement in `data/tournament.json` contains the 
    ```
 
 2. Copy the approved public fields after review. Use the form-assigned IDs and check any clashes with the current captain records. In `approved`, enter `Yes` once the organiser has verified public profile permission. `No`, `Pending`, and blank rows are skipped.
-3. If your **Approved profiles** tab contains an availability percentage, create a **Website export** tab with only the eight headers above and their values. Download the clean tab with **File → Download → Comma-separated values (.csv)**. Save it outside the Git repository, such as in Downloads. The script rejects extra headers, including availability. [Google Sheets export options](https://support.google.com/docs/answer/9331167)
+3. Download the approved tab with **File → Download → Comma-separated values (.csv)**. Save it outside the Git repository, such as in Downloads. Only `id`, `name`, and `approved` are required. The importer accepts the `Availability` column and leaves it out of the public roster. It rejects other unexpected headers. [Google Sheets export options](https://support.google.com/docs/answer/9331167)
 
 ### Fill the cricket fields
 
@@ -93,7 +93,7 @@ The **Player registration** announcement in `data/tournament.json` contains the 
 | `battingStyle` | The player's batting hand, with consistent wording. | `Right-hand bat`, `Left-hand bat` |
 | `bowlingStyle` | Bowling arm and type, if supplied. | `Right-arm medium`, `Right-arm off-spin`, `Left-arm orthodox` |
 
-Copy the closest matching answer from the form. Keep optional cells blank if the player skipped the question or the answer is unclear. A blank cell preserves any value already on the site. Use `role` for a broad position such as `Batter` or `All-rounder`.
+Copy the closest matching answer from the form. You can omit the `battingStyle` and `bowlingStyle` columns when the form does not ask for those details. A blank optional cell preserves any value already on the site. Use `role` for a broad position such as `Batter` or `All-rounder`. The importer accepts direct CricHeroes profiles and player share links, including links copied with surrounding share text. It skips ambiguous entries and answers without a valid link.
 
 ### Preview and publish each batch
 

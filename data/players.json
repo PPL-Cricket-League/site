@@ -1,19 +1,23 @@
 [
   {
-    "id": "player-01",
-    "name": "Ajay Rawat",
+    "id": "player-05",
+    "name": "Ajay rawat",
     "teamId": "team-1",
     "role": "Captain",
-    "proficiency": null,
+    "proficiency": "Inning-accumulator",
     "battingStyle": null,
     "bowlingStyle": null,
     "image": null,
     "alt": null,
     "cricHeroesUrl": null,
-    "stats": { "matches": null, "runs": null, "wickets": null }
+    "stats": {
+      "matches": null,
+      "runs": null,
+      "wickets": null
+    }
   },
   {
-    "id": "player-02",
+    "id": "player-captain-team-2",
     "name": "Rahul Chaudhary",
     "teamId": "team-2",
     "role": "Captain",
@@ -23,10 +27,14 @@
     "image": null,
     "alt": null,
     "cricHeroesUrl": null,
-    "stats": { "matches": null, "runs": null, "wickets": null }
+    "stats": {
+      "matches": null,
+      "runs": null,
+      "wickets": null
+    }
   },
   {
-    "id": "player-03",
+    "id": "player-captain-team-3",
     "name": "Shailendra Arya",
     "teamId": "team-3",
     "role": "Captain",
@@ -36,19 +44,235 @@
     "image": null,
     "alt": null,
     "cricHeroesUrl": null,
-    "stats": { "matches": null, "runs": null, "wickets": null }
+    "stats": {
+      "matches": null,
+      "runs": null,
+      "wickets": null
+    }
   },
   {
-    "id": "player-04",
-    "name": "Varun",
+    "id": "player-08",
+    "name": "Varun Varshney",
     "teamId": "team-4",
     "role": "Captain",
-    "proficiency": null,
+    "proficiency": "Inning-accumulator",
     "battingStyle": null,
     "bowlingStyle": null,
     "image": null,
     "alt": null,
     "cricHeroesUrl": null,
-    "stats": { "matches": null, "runs": null, "wickets": null }
+    "stats": {
+      "matches": null,
+      "runs": null,
+      "wickets": null
+    }
+  },
+  {
+    "id": "player-01",
+    "name": "Amit Kumar",
+    "role": "Wicket-Keeper",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/r8XWNj"
+  },
+  {
+    "id": "player-02",
+    "name": "Karan khosla",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/r2ILeD"
+  },
+  {
+    "id": "player-03",
+    "name": "Sumeet Verma",
+    "role": "Allrounder",
+    "proficiency": "Opening-bowler",
+    "cricHeroesUrl": "https://chshare.link/player/cZ2XPA"
+  },
+  {
+    "id": "player-04",
+    "name": "Akhil Garg",
+    "role": "Wicket-Keeper",
+    "proficiency": "Inning-accumulator",
+    "cricHeroesUrl": "https://chshare.link/player/chnazD"
+  },
+  {
+    "id": "player-06",
+    "name": "Vivek Tripathi",
+    "role": "Batsman",
+    "proficiency": "Inning-accumulator"
+  },
+  {
+    "id": "player-07",
+    "name": "Vipul Jain",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/e5Aj1N"
+  },
+  {
+    "id": "player-09",
+    "name": "Prashant Srivastava",
+    "role": "Allrounder",
+    "proficiency": "Opening-bowler",
+    "cricHeroesUrl": "https://chshare.link/player/gGNV2v"
+  },
+  {
+    "id": "player-10",
+    "name": "Neelesh Gupta",
+    "role": "Wicket-Keeper",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/tfxjuq"
+  },
+  {
+    "id": "player-11",
+    "name": "Nishant bansal",
+    "role": "Allrounder",
+    "proficiency": "Opening-bowler"
+  },
+  {
+    "id": "player-12",
+    "name": "Abhinav Sharma",
+    "role": "Bowler",
+    "proficiency": "Opening-bowler",
+    "cricHeroesUrl": "https://chshare.link/player/l7KCzJ"
+  },
+  {
+    "id": "player-13",
+    "name": "Ankit Kamboj",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator",
+    "cricHeroesUrl": "https://chshare.link/player/lH0jGt"
+  },
+  {
+    "id": "player-14",
+    "name": "Ramesh Singh",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator"
+  },
+  {
+    "id": "player-15",
+    "name": "Rahul Sharma",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/orKXiD"
+  },
+  {
+    "id": "player-16",
+    "name": "Vishal Chaudhary",
+    "role": "Batsman",
+    "proficiency": "Inning-accumulator",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/4839527/vishal-chaudhary/stats"
+  },
+  {
+    "id": "player-17",
+    "name": "Indranil Das Roy",
+    "role": "Team-player",
+    "proficiency": "Opening-bowler",
+    "cricHeroesUrl": "https://chshare.link/player/gX5FmG"
+  },
+  {
+    "id": "player-18",
+    "name": "Nitin Singh",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator",
+    "cricHeroesUrl": "https://chshare.link/player/mw1nm2"
+  },
+  {
+    "id": "player-19",
+    "name": "Sidharth Gupta",
+    "role": "Batsman",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/fKgPcm"
+  },
+  {
+    "id": "player-20",
+    "name": "Nikku Nishant",
+    "role": "Batsman",
+    "proficiency": "Inning-accumulator"
+  },
+  {
+    "id": "player-21",
+    "name": "Kuber Adhikari",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/dEzHb8"
+  },
+  {
+    "id": "player-22",
+    "name": "Vicky chauhan",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer"
+  },
+  {
+    "id": "player-23",
+    "name": "Vijay Vardhan Shastri",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator"
+  },
+  {
+    "id": "player-24",
+    "name": "Vishal Saxena",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator",
+    "cricHeroesUrl": "https://chshare.link/player/fO9pAl"
+  },
+  {
+    "id": "player-25",
+    "name": "Nikhil Bhatia",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/h6nMp1"
+  },
+  {
+    "id": "player-26",
+    "name": "Pankaj Gupta",
+    "role": "Allrounder",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/39746114/pankaj-gupta/matches"
+  },
+  {
+    "id": "player-27",
+    "name": "Pawan Naryal",
+    "role": "Wicket-Keeper",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/4839528/pawan-naryal/matches"
+  },
+  {
+    "id": "player-28",
+    "name": "Rahul Verma",
+    "role": "Bowler",
+    "cricHeroesUrl": "https://chshare.link/player/jFHDqb"
+  },
+  {
+    "id": "player-29",
+    "name": "Raman Kinger",
+    "role": "Batsman",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/qg43y9"
+  },
+  {
+    "id": "player-30",
+    "name": "Puneet Singh",
+    "role": "Allrounder",
+    "proficiency": "Opening-bowler",
+    "cricHeroesUrl": "https://chshare.link/player/cg79yi"
+  },
+  {
+    "id": "player-31",
+    "name": "Lokesh tiwari",
+    "role": "Team-player",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/gf8bwR"
+  },
+  {
+    "id": "player-32",
+    "name": "Chandan Singh Bangari",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://chshare.link/player/bTYq7U"
+  },
+  {
+    "id": "player-33",
+    "name": "Kamal Nijhara",
+    "role": "Team-player",
+    "proficiency": "Inning-accumulator"
   }
 ]

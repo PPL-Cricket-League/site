@@ -3,7 +3,7 @@ import { element, loadTournament, safeLocalImage } from './site.js';
 const playersUrl = new URL('../data/players.json', import.meta.url);
 
 export async function loadRoster() {
-  const [{ teams }, response] = await Promise.all([loadTournament(), fetch(playersUrl)]);
+  const [{ teams }, response] = await Promise.all([loadTournament(), fetch(playersUrl, { cache: 'no-cache' })]);
   const legacyPlayers = teams.flatMap((team) =>
     (team.players ?? []).map((player) => ({ ...player, teamId: team.id })));
   if (response.status === 404 && legacyPlayers.length) return { teams, players: legacyPlayers };
@@ -23,8 +23,9 @@ export function cricHeroesLink(value) {
   if (!value) return null;
   try {
     const url = new URL(value);
-    const trustedHost = url.hostname === 'cricheroes.com' || url.hostname.endsWith('.cricheroes.com');
-    if (url.protocol === 'https:' && trustedHost && !url.username && !url.password) return url.href;
+    const cricHeroesHost = url.hostname === 'cricheroes.com' || url.hostname.endsWith('.cricheroes.com');
+    const playerShare = url.hostname === 'chshare.link' && /^\/player\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname);
+    if (url.protocol === 'https:' && (cricHeroesHost || playerShare) && !url.username && !url.password) return url.href;
   } catch {
     // An optional link may be missing or invalid.
   }

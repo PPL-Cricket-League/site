@@ -12,7 +12,25 @@ from urllib.parse import urlsplit
 ROSTER_PATH = Path(__file__).resolve().parents[1] / "data" / "players.json"
 REQUIRED_COLUMNS = {"id", "name", "approved"}
 PROFILE_FIELDS = ("role", "proficiency", "battingStyle", "bowlingStyle", "cricHeroesUrl")
+ACCEPTED_COLUMNS = REQUIRED_COLUMNS.union(PROFILE_FIELDS, {"Availability"})
 PLAYER_ID = re.compile(r"player-[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+def profile_url(value):
+    links = set()
+    for match in re.findall(r"https://[^\s<>\"']+", value):
+        try:
+            url = urlsplit(match.rstrip(".,);]"))
+            host = url.hostname or ""
+        except ValueError:
+            continue
+        if url.username is not None or url.password is not None:
+            continue
+        direct_profile = (host == "cricheroes.com" or host.endswith(".cricheroes.com")) and url.path.startswith("/player-profile/")
+        player_share = host == "chshare.link" and re.fullmatch(r"/player/[a-zA-Z0-9_-]+/?", url.path)
+        if direct_profile or player_share:
+            links.add(url._replace(query="", fragment="").geturl())
+    return next(iter(links)) if len(links) == 1 else None
 
 
 def approved_profiles(csv_path):
@@ -20,7 +38,7 @@ def approved_profiles(csv_path):
         rows = csv.DictReader(source, strict=True)
         headings = rows.fieldnames or []
         columns = set(headings)
-        if len(columns) != len(headings) or not REQUIRED_COLUMNS <= columns <= REQUIRED_COLUMNS.union(PROFILE_FIELDS):
+        if len(columns) != len(headings) or not REQUIRED_COLUMNS <= columns <= ACCEPTED_COLUMNS:
             raise ValueError("Use the Approved profiles tab with the column headings in the player intake guide.")
 
         seen = set()
@@ -44,19 +62,11 @@ def approved_profiles(csv_path):
 
             profile = {key: row[key].strip() for key in PROFILE_FIELDS if row.get(key, "").strip()}
             if "cricHeroesUrl" in profile:
-                try:
-                    url = urlsplit(profile["cricHeroesUrl"])
-                    host = url.hostname or ""
-                    valid = (
-                        url.scheme == "https"
-                        and (host == "cricheroes.com" or host.endswith(".cricheroes.com"))
-                        and url.username is None
-                        and url.password is None
-                    )
-                except ValueError:
-                    valid = False
-                if not valid:
-                    raise ValueError(f"CSV line {line}: use an HTTPS CricHeroes profile link.")
+                link = profile_url(profile.pop("cricHeroesUrl"))
+                if link:
+                    profile["cricHeroesUrl"] = link
+                else:
+                    print(f"CSV line {line}: skipped an invalid or ambiguous CricHeroes profile link.")
             yield {"id": player_id, "name": name, **profile}
 
 
