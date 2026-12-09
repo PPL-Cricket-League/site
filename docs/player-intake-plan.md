@@ -142,13 +142,16 @@ For a player who supplied an upload and allowed public display, place one review
 
 **Photos.** Have an organiser download and review each approved photo from Drive and prepare the local copy described above. Keep the source Drive folder private.
 
-### Optional Google Sheets automation
+### Automatic publishing from Form Responses 1
 
-Once the review process has been tested, an Apps Script can add a **Prepare roster update** action in Sheets. It can use the GitHub API to open or update a pull request from the same approved fields. Keep the GitHub credential with the automation owner, and continue to review the resulting pull request before merging. [Apps Script URL Fetch](https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app) · [GitHub pull request API](https://docs.github.com/en/rest/pulls/pulls#create-a-pull-request)
+The [Apps Script](../scripts/sync_form_responses.gs) reads the private **Form Responses 1** tab and adds new public profiles to `data/players.json` on `main`. GitHub Pages deploys the update. This workflow uses the player’s choice in the form and runs without an Approved tab or an organiser review.
 
-Test with a few sample responses before the first public import. Include a duplicate submission, a player without a team, a private submission, a player with profile permission and without photo permission, and a repeat export after stats have been entered. Inspect the proposed GitHub change for contact details and private links before publishing the first batch.
+1. In Google Forms, add a **Yes / No** multiple-choice question titled **Publish my cricket profile on the public PPL website**. Explain that **Yes** publishes the player’s name, cricket role, proficiency, CricHeroes link and overall availability percentage. Make clear that selecting **No** still allows registration. The script also recognises **Yes** from the original permission column if it remains in a historical export.
+2. Keep the response spreadsheet private. Copy its ID from the URL between `/d/` and `/edit`. Sign in to a committee Google account that can read the sheet and start a standalone project at [Google Apps Script](https://script.google.com/home). Paste the contents of the project’s `.gs` file into the script editor and save. Keep the project private to the automation owner.
+3. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) for the site repository with **Contents: Read and write**. The account and token must be allowed to commit to `main`. In the Apps Script project, open **Project Settings → Script properties**. Add the spreadsheet ID as `PPL_SPREADSHEET_ID` and the token as `PPL_GITHUB_TOKEN`.
+4. Run `previewFormResponses` once and authorise access. The execution log shows how many new profiles would be added. After checking the count, run `publishFormResponses` and confirm the intended change on GitHub and the Players page. Add a time-driven trigger for `publishFormResponses` every 15 minutes. Use one trigger under the committee account that owns the project. [Apps Script installable triggers](https://developers.google.com/apps-script/guides/triggers/installable) · [GitHub contents API](https://docs.github.com/en/rest/repos/contents?apiversion=2022-11-28#create-or-update-file-contents)
 
-Tally is an alternative if the committee prefers a different form tool. Its webhook can send submissions to a separate intake service. The same private review and approved-only publishing flow can be used. [Tally webhooks](https://tally.so/help/webhooks)
+The script adds new players with stable IDs and leaves existing profiles and team assignments in place. Duplicate or already-listed names need an organiser to reconcile their IDs. Blank publication answers stay private. Raw responses, contact details, comments, individual dates and Drive photo links stay in the spreadsheet. To add a separately agreed public photo or change an existing profile, edit the public roster as described above.
 
 ## Proposed JSON files
 
@@ -185,6 +188,6 @@ The site joins each assignment to one player and one team. Validate that every a
 
 1. Reconcile the current captain records with the form IDs before importing. When the separate mapping is implemented, move each team ID and captain assignment into `data/team-players.json` under the reconciled ID. Keep a player's cricket role blank until it is supplied if the existing role only says Captain.
 2. Update the shared roster loader so Teams and individual profiles join players and assignments at load time. Deploy the loader and both files together. Verify the four captains, an unassigned player, and direct links to existing player profiles.
-3. Link the Form to a private Sheet, confirm who will review entries, and test the CSV import with a sample batch. Add Google Sheets to pull request automation if organisers want to remove the CSV download and import step.
+3. Link the form to a private Sheet and use the automatic publishing setup above. The CSV importer remains available for one-off roster maintenance.
 
-The local roster importer is available. The Google Sheets automation and separate team mapping are proposed. The current roster continues to read assignments from `data/players.json`.
+The local importer and Apps Script are available. The separate team mapping is proposed. The current roster reads assignments from `data/players.json`.
