@@ -157,31 +157,46 @@ a { color: inherit; text-underline-offset: .22em; }
 
 .home-main { padding-top: clamp(1rem, 3.5vw, 2.5rem); }
 .hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  min-height: clamp(24rem, 45vw, 32rem);
-  align-items: center;
+  display: grid;
+  grid-template-areas: "visual" "copy";
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   border-radius: var(--radius);
   color: #fdfcf6;
   background: #183428;
 }
 .hero-visual {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    linear-gradient(95deg, #10271ef0 4%, #10271eb8 43%, #10271e22 100%),
-    url('../images/hero.webp'),
-    repeating-linear-gradient(105deg, #355341 0%, #355341 12%, #2d4638 12%, #2d4638 24%);
-  background-position: center, 68% center, right center;
-  background-size: cover;
+  position: relative;
+  grid-area: visual;
+  min-height: clamp(12rem, 47vw, 23rem);
 }
-.hero-copy { position: relative; width: 100%; padding: clamp(1.35rem, 5.2vw, 4.2rem); }
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+}
+.hero-visual::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #183428 0%, transparent 22%);
+  content: "";
+}
+.hero-logo {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: clamp(.85rem, 3vw, 1.75rem);
+  inset-inline-end: clamp(.85rem, 3vw, 1.75rem);
+  width: min(32%, 11rem);
+  height: auto;
+  filter: drop-shadow(0 .3rem .7rem #13170da6);
+}
+.hero-copy { grid-area: copy; align-self: center; padding: clamp(1.35rem, 5.2vw, 4.2rem); }
 .hero .eyebrow { color: var(--lime); }
 .hero .eyebrow span { margin-inline: .45rem; opacity: .7; }
-.hero h1 { max-width: 13ch; margin-block: .68rem .85rem; font-size: clamp(2.9rem, 8vw, 7rem); line-height: .99; overflow-wrap: anywhere; }
+.hero h1 { max-width: 13ch; margin-block: .68rem .85rem; font-size: clamp(2.35rem, 6.4vw, 5.15rem); line-height: .99; overflow-wrap: anywhere; }
 .hero-stage { width: fit-content; padding: .3rem .65rem; border: 1px solid #9bb3a1; border-radius: 1rem; color: #eef3eb; font-weight: 650; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.4rem; }
 .hero .button-outline { color: #fffefa; }
@@ -319,4 +334,11 @@ a { color: inherit; text-underline-offset: .22em; }
   .brand { align-self: auto; }
   .site-nav { margin-top: 0; }
   .site-nav a { padding-inline: .75rem; }
+  .hero {
+    grid-template-areas: "copy visual";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    min-height: clamp(24rem, 45vw, 32rem);
+  }
+  .hero-copy { padding-inline-end: clamp(1rem, 2vw, 2rem); }
+  .hero-visual::after { background: linear-gradient(90deg, #183428 0%, transparent 20%); }
 }

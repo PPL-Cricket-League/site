@@ -10,7 +10,8 @@ function contactLinks(contact) {
   }
   const whatsapp = typeof contact?.whatsapp === 'string' ? contact.whatsapp.trim().replace(/[ ()-]/g, '') : '';
   if (/^\+?[1-9]\d{6,14}$/.test(whatsapp)) {
-    links.push(['Chat on WhatsApp', `https://wa.me/${whatsapp.replace(/^\+/, '')}`]);
+    const number = whatsapp.replace(/^\+/, '');
+    links.push([`WhatsApp: +${number}`, `https://wa.me/${number}`]);
   }
   return links;
 }
@@ -75,8 +76,9 @@ try {
       paragraph.append(element('a', { text: label, className: 'text-link', attrs: { href } }));
       return paragraph;
     });
-    document.getElementById('sponsor-contact').replaceChildren(...paragraphs);
-    document.getElementById('sponsor-channel').hidden = false;
+    const sharedContact = document.getElementById('sponsor-contact');
+    sharedContact.replaceChildren(...paragraphs);
+    sharedContact.hidden = false;
   }
   const profiles = await loadOrganiserProfiles(tournament);
   if (profiles.length) {
