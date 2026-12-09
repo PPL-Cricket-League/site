@@ -222,6 +222,13 @@ a { color: inherit; text-underline-offset: .22em; }
 .image-placeholder { display: grid; place-items: center; text-align: center; font-size: .86rem; }
 .player-card figcaption { padding: .5rem .6rem; font-size: .92rem; font-weight: 680; }
 
+.players-table { min-width: 32rem; }
+.players-table :where(th, td) { vertical-align: middle; }
+.players-table :where(td:first-child, td:last-child) { white-space: nowrap; }
+.directory-photo > * { width: 3.25rem; aspect-ratio: 1; border-radius: .45rem; }
+.directory-photo img { object-fit: cover; background: var(--soft-green); }
+.directory-photo .image-placeholder { padding: .2rem; font-size: .69rem; line-height: 1.1; }
+
 .profile-content, .profile-summary, .profile-overview { display: grid; gap: 1rem; }
 .profile-portrait { width: min(100%, 14rem); }
 .profile-portrait > * { width: 100%; border-radius: .65rem; aspect-ratio: 3 / 4; }

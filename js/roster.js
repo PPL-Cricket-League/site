@@ -15,6 +15,22 @@ export async function loadRoster() {
   return { teams, players: players.concat(legacyPlayers.filter((player) => !ids.has(player.id))) };
 }
 
+export function playerProfileUrl(id) {
+  return `player.html?${new URLSearchParams({ id })}`;
+}
+
+export function cricHeroesLink(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const trustedHost = url.hostname === 'cricheroes.com' || url.hostname.endsWith('.cricheroes.com');
+    if (url.protocol === 'https:' && trustedHost && !url.username && !url.password) return url.href;
+  } catch {
+    // An optional link may be missing or invalid.
+  }
+  return null;
+}
+
 export function playerPhoto(player, loading) {
   const placeholder = element('p', { text: 'Photo unavailable', className: 'image-placeholder' });
   const path = safeLocalImage(player.image);

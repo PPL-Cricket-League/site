@@ -12,7 +12,8 @@ The fifth edition will have four teams, 14 matches, approximately 60–70 viewer
 | Topic | Details to supply | Handling until ready |
 | --- | --- | --- |
 | Team formation | Four official team names, player rosters, and CricHeroes profile screenshots. | Show four team placeholders. |
-| Fixtures | Confirm dates, ground booking, and team assignments. | The tentative draft starts 16 January 2027, with one match at 10:00 AM IST each Saturday and Sunday at HowZzatt Sports Cricket Ground -2. Show TBD for unresolved team assignments. |
+| Registration and captain IDs | 33 responses as of 8 December 2026. More submissions are expected as the four teams fill. Ajay Rawat and Varun have confirmed form IDs. Two captains still need to submit. | Review new submissions in batches and [reconcile captain IDs before importing](player-intake-plan.md#registration-ids-and-captains). |
+| Fixtures | Confirm dates, ground booking, and team assignments. | The tentative draft starts 16 January 2027, with one match each Saturday and Sunday at HowZzatt Sports Cricket Ground -2. Reporting is at 7:00 AM IST and matches start at 7:15 AM IST. Show TBD for unresolved team assignments. |
 | Standings and results | Points for wins, losses, ties, and no-results. Confirm tie-breakers and whether the site should sort the standings. Supply result summaries and optional scorecard screenshots as matches finish. | Enter standings and net run rate manually. Preserve the entered order until a ranking rule is agreed. |
 | Photos and video | Shared folder or album links for previous editions and current matches, optional covers, and any current-edition YouTube links. | Add older photo collections by edition. Confirm the sharing settings for each destination before adding the link. |
 

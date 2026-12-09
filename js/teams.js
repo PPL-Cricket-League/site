@@ -1,5 +1,5 @@
 import { element } from './site.js';
-import { loadRoster, playerPhoto } from './roster.js';
+import { loadRoster, playerPhoto, playerProfileUrl } from './roster.js';
 
 function playerCard(player) {
   const figure = element('figure', { className: 'player-card' });
@@ -8,7 +8,7 @@ function playerCard(player) {
     caption.append(element('a', {
       text: player.name,
       className: 'text-link',
-      attrs: { href: `player.html?${new URLSearchParams({ id: player.id })}` },
+      attrs: { href: playerProfileUrl(player.id) },
     }));
   } else {
     caption.textContent = player.name;

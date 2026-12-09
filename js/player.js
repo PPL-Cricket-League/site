@@ -1,21 +1,9 @@
 import { element } from './site.js';
-import { loadRoster, playerPhoto } from './roster.js';
+import { cricHeroesLink, loadRoster, playerPhoto } from './roster.js';
 
 const title = document.getElementById('player-name');
 const message = document.getElementById('profile-message');
 const content = document.getElementById('profile-content');
-
-function cricHeroesLink(value) {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    const trustedHost = url.hostname === 'cricheroes.com' || url.hostname.endsWith('.cricheroes.com');
-    if (url.protocol === 'https:' && trustedHost && !url.username && !url.password) return url.href;
-  } catch {
-    // An optional link may be missing or invalid.
-  }
-  return null;
-}
 
 function facts(entries) {
   const details = element('dl', { className: 'profile-facts' });
@@ -65,7 +53,7 @@ try {
     const team = teams.find((entry) => entry.id === player.teamId);
     renderPlayer(player, team?.name ?? 'Team to be announced');
   } else {
-    message.textContent = 'Player profile not found. Choose a player from Teams and players.';
+    message.textContent = 'Player profile not found. Choose a player from the Players page.';
   }
 } catch (error) {
   console.error(error);

@@ -37,7 +37,9 @@ Edit `stage` to update Home and `organisers` to change the display names. Keep t
 
 For a batch of registrations, use the [approved Google Sheets import workflow](docs/player-intake-plan.md#set-up-the-first-import). Edit individual players directly for a one-off change.
 
-Rename placeholder teams in `data/tournament.json`. Add or edit each player in the list in `data/players.json`. Teams and Players groups entries by `teamId` and links each name to a profile, such as `player.html?id=player-01`.
+Rename placeholder teams in `data/tournament.json`. Add or edit each player in `data/players.json`. The Players directory lists all published entries, including players awaiting a team. Teams groups entries by `teamId`. Both pages link to individual profiles, such as `player.html?id=player-01`.
+
+The Players directory links to the player's public CricHeroes profile when available and to the organisers otherwise. Keep registration phone numbers and email addresses in the private response sheet.
 
 - Give each player a unique `id` such as `player-01` and keep it when their name or team changes. Set `teamId` to `team-1` through `team-4`, or `null` while the player awaits team assignment.
 - Upload a compressed photo or profile screenshot to `images/players/` using **Add file → Upload files** in GitHub. Use its exact path in `image` and describe the image in `alt`. Use photos and screenshots cleared for the public site.
@@ -62,7 +64,7 @@ Rename placeholder teams in `data/tournament.json`. Add or edit each player in t
 
 ### Fixtures and results
 
-- Find the matching entry by `id` in `matches`. Use `YYYY-MM-DD` for `date`, `HH:mm` in 24-hour time for `time`, and set the top-level `timeZone` to the agreed IANA time zone, such as `Asia/Kolkata`. Use `tentative` for proposed slots and `scheduled` once confirmed. Use `postponed` or `abandoned` when appropriate. Update `venueMapUrl` if the main ground changes.
+- Find the matching entry by `id` in `matches`. Use `YYYY-MM-DD` for `date` and 24-hour `HH:mm` for `reportingTime` and the match start `time`. Use the top-level `timeZone` for both times, such as `Asia/Kolkata`. Use `tentative` for proposed slots and `scheduled` once confirmed. Use `postponed` or `abandoned` when appropriate. Update `venueMapUrl` if the main ground changes.
 - When a knockout team is known, set `teamId` on that side, for example `"home": { "teamId": "team-1" }`. The corresponding rules still describe the qualification path.
 - To record a result, set the match’s `status` to `completed` and replace `result: null` with an object like the one below. The scorecard is optional. If matches finished out of fixture order, add `completedAt` to each affected match as an ISO timestamp with an offset, for example `"2030-01-20T16:15:00+05:30"`. Home uses completion times when available.
 
@@ -106,7 +108,7 @@ Open the image in Squoosh. Choose WebP and preview the result at full size. Use 
 1. Create a public GitHub repository under the chosen account or organisation, or use an existing one with the appropriate permissions. GitHub Free supports Pages for public repositories. Review what is included before pushing. Public repositories and pages are available to anyone. [Create a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 2. Push the site to `main`, with `index.html` and `.nojekyll` at the repository root. Include the HTML, `css/`, `js/`, `data/`, and `images/` files. If uploading through the browser, preserve the directory structure and confirm `.nojekyll` appears in the repository. [Create a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 3. In **Settings → Pages**, select **Deploy from a branch**. Choose `main` and `/(root)`, then select **Save**. [Configure a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all six main pages while signed out, including the 14 fixtures, points table, Rules links, and any shared media. If players have been added, open a profile from Teams and Players. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
+4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all seven main pages while signed out, including the 14 fixtures, points table, Rules links, and any shared media. If players have been added, open a profile from the Players directory. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
 
 To push this local repository to a new, empty GitHub repository, copy its HTTPS URL and replace the example URL below. Run `git remote -v` first. If `origin` already exists, confirm it points to the intended repository and skip the first command.
 
