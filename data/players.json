@@ -83,7 +83,9 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/r2ILeD",
-    "availabilityPercent": 100
+    "availabilityPercent": 100.0,
+    "image": "images/players/player-02.jpg",
+    "alt": "Portrait of Karan khosla"
   },
   {
     "id": "player-03",
@@ -91,7 +93,9 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/cZ2XPA",
-    "availabilityPercent": 100
+    "availabilityPercent": 100.0,
+    "image": "images/players/player-03.jpg",
+    "alt": "Portrait of Sumeet Verma"
   },
   {
     "id": "player-04",
@@ -122,7 +126,9 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/gGNV2v",
-    "availabilityPercent": 100
+    "availabilityPercent": 100.0,
+    "image": "images/players/player-09.jpg",
+    "alt": "Portrait of Prashant Srivastava"
   },
   {
     "id": "player-10",
@@ -145,7 +151,9 @@
     "role": "Bowler",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/l7KCzJ",
-    "availabilityPercent": 100
+    "availabilityPercent": 100.0,
+    "image": "images/players/player-12.jpg",
+    "alt": "Portrait of Abhinav Sharma"
   },
   {
     "id": "player-13",
@@ -171,7 +179,9 @@
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839527/vishal-chaudhary/stats",
-    "availabilityPercent": 100
+    "availabilityPercent": 100.0,
+    "image": "images/players/player-16.jpg",
+    "alt": "Portrait of Vishal Chaudhary"
   },
   {
     "id": "player-17",
@@ -210,7 +220,9 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/dEzHb8",
-    "availabilityPercent": 71.43
+    "availabilityPercent": 71.43,
+    "image": "images/players/player-21.jpg",
+    "alt": "Portrait of Kuber Adhikari"
   },
   {
     "id": "player-22",
@@ -255,7 +267,9 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839528/pawan-naryal/matches",
-    "availabilityPercent": 100
+    "availabilityPercent": 100.0,
+    "image": "images/players/player-27.jpg",
+    "alt": "Portrait of Pawan Naryal"
   },
   {
     "id": "player-28",

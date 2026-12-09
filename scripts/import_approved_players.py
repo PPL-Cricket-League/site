@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 
 ROSTER_PATH = Path(__file__).resolve().parents[1] / "data" / "players.json"
+PORTRAIT_DIR = ROSTER_PATH.parents[1] / "images" / "players"
 REQUIRED_COLUMNS = {"id", "name", "approved"}
 PROFILE_FIELDS = ("role", "proficiency", "battingStyle", "bowlingStyle", "cricHeroesUrl")
 ACCEPTED_COLUMNS = REQUIRED_COLUMNS.union(PROFILE_FIELDS, {"Availability"})
@@ -20,6 +21,8 @@ FORM_PERMISSION = (
     "tournament and displayed on relevant channels such as WhatsApp, web etc. Thanks"
 )
 FORM_FIELDS = {"Playing Role": "role", "Cricket Strength": "proficiency"}
+FORM_PHOTO = "Your photo, to be shared on public tournament website."
+PHOTO_EXTENSIONS = (".webp", ".jpg", ".jpeg", ".png")
 
 
 def profile_url(value):
@@ -80,6 +83,16 @@ def name_key(name):
     return " ".join(name.casefold().split())
 
 
+def reviewed_photo(player_id):
+    if not PLAYER_ID.fullmatch(player_id):
+        return None
+    copies = [PORTRAIT_DIR / (player_id + extension) for extension in PHOTO_EXTENSIONS]
+    files = [path for path in copies if path.is_file() and path.stat().st_size > 0]
+    if len(files) > 1:
+        print(f"Skipped photo for {player_id}: keep one reviewed copy per player ID.")
+    return f"images/players/{files[0].name}" if len(files) == 1 else None
+
+
 def form_updates(csv_path, roster):
     with csv_path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source, strict=True)
@@ -96,14 +109,15 @@ def form_updates(csv_path, roster):
 
     names = Counter(name_key(row["Name"]) for _, row in rows)
     roster_names = Counter(name_key(player["name"]) for player in roster)
-    roster_ids = {name_key(player["name"]): player["id"] for player in roster}
+    roster_by_name = {name_key(player["name"]): player for player in roster}
     profiles, placeholders = [], []
     for line, row in rows:
         key = name_key(row["Name"])
         if not key or names[key] != 1 or roster_names[key] != 1:
             print(f"CSV line {line}: skipped a response without a unique existing player match.")
             continue
-        player_id = roster_ids[key]
+        current = roster_by_name[key]
+        player_id = current["id"]
         permission = row[FORM_PERMISSION].strip().casefold()
         if permission == "no":
             placeholders.append(player_id)
@@ -117,6 +131,12 @@ def form_updates(csv_path, roster):
         link = profile_url(row.get("Cricheros profile link", ""))
         if link:
             profile["cricHeroesUrl"] = link
+        if row.get(FORM_PHOTO, "").strip():
+            image = reviewed_photo(player_id)
+            if image:
+                profile["image"] = image
+                if current.get("image") != image or not current.get("alt"):
+                    profile["alt"] = f"Portrait of {profile['name']}"
         availability = row.get("Availability", "").strip()
         if re.fullmatch(r"\d{1,3}(?:\.\d{1,2})?%", availability) and float(availability[:-1]) <= 100:
             profile["availabilityPercent"] = float(availability[:-1])

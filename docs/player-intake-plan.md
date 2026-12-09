@@ -126,9 +126,11 @@ python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-respo
 
 The raw export has no player ID column. The importer uses a unique display-name match to refresh existing player IDs. Use the reviewed import to add a new player or reconcile a changed or ambiguous name. The original form’s public-display answer controls this import. **Yes** permits an update. **No** keeps an auction placeholder with the player ID and registration status. Missing or unfamiliar answers are skipped for review. An older approved CSV cannot replace an auction placeholder. If a player later opts in, verify the new permission against the organiser’s private ID mapping before replacing their placeholder.
 
-The raw import accepts the `Availability` percentage, playing role, cricket strengths, and supported CricHeroes profile links. The website displays the aggregate percentage on the individual player profile. Contact details, **Your suggestions or concerns**, individual availability answers, and private uploaded photo references stay in the response sheet. Publish photos separately using reviewed local copies.
+The raw import accepts the `Availability` percentage, playing role, cricket strengths, and supported CricHeroes profile links. The website displays the aggregate percentage on the individual player profile. Contact details, **Your suggestions or concerns**, individual availability answers, and private uploaded photo references stay in the response sheet.
 
-**Photos.** Start by having an organiser crop and compress the approved photo and upload it under `images/players/`. The JSON uses that local path. A later version can copy approved image files during roster preparation. Keep the source Drive folder private.
+For a player who supplied an upload and allowed public display, place one reviewed copy in `images/players/` named by player ID, such as `player-05.webp`. Use `.webp`, `.jpg`, `.jpeg`, or `.png`. The raw import links that local copy to the profile, so it appears on Players, Teams, and the player’s individual page. Review and publish the local image together with the updated `data/players.json`. The Drive original can stay private. Auction placeholders are excluded from photo imports.
+
+**Photos.** Have an organiser download and review each approved photo from Drive and prepare the local copy described above. Keep the source Drive folder private.
 
 ### Optional Google Sheets automation
 
