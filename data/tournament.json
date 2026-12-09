@@ -4,7 +4,7 @@
   "stage": "Tournament preparation",
   "organisers": [
     "Hitender Ahlawat",
-    "Nishant Bansal",
+    { "name": "Nishant Bansal", "playerId": "player-11" },
     "Pawan Nariyal",
     "Ramesh Singh",
     "Tushar Choubisa"

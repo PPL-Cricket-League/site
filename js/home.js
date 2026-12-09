@@ -1,4 +1,5 @@
 import { completedMatches, element, formatDate, formatTime, loadTournament, matchTitle, tournamentClock } from './site.js?v=20261208-2';
+import { loadRoster, playerProfileUrl } from './roster.js?v=organiser-profiles';
 
 function nextMatch(matches, timeZone) {
   const now = tournamentClock(timeZone);
@@ -39,11 +40,19 @@ function renderAnnouncements(announcements) {
   document.getElementById('announcements').replaceChildren(list);
 }
 
-function renderOrganisers(organisers) {
+function renderOrganisers(organisers, players) {
   if (!organisers.length) return;
   const list = element('ul', { className: 'card organisers-list' });
+  const publicIds = new Set(players.filter(player => !player.auctionOnly).map(player => player.id));
   for (const organiser of organisers) {
-    list.append(element('li', { text: organiser }));
+    const { name, playerId } = typeof organiser === 'string' ? { name: organiser } : organiser;
+    const item = element('li');
+    if (playerId && publicIds.has(playerId)) {
+      item.append(element('a', { text: name, className: 'text-link', attrs: { href: playerProfileUrl(playerId) } }));
+    } else {
+      item.textContent = name;
+    }
+    list.append(item);
   }
   document.getElementById('organisers').replaceChildren(list);
 }
@@ -61,7 +70,6 @@ try {
   document.getElementById('tournament-name').textContent = name;
   document.getElementById('tournament-stage').textContent = stage;
   renderAnnouncements(announcements);
-  renderOrganisers(organisers);
 
   const next = nextMatch(matches, tournament.timeZone);
   if (next) {
@@ -77,6 +85,10 @@ try {
   if (latest) {
     renderMatch('latest-result', 'latest-result-detail', matchTitle(tournament.teams, latest), latest.result.summary);
   }
+  const { players } = organisers.some(organiser => organiser.playerId)
+    ? await loadRoster(tournament).catch(() => ({ players: [] }))
+    : { players: [] };
+  renderOrganisers(organisers, players);
 } catch (error) {
   console.error(error);
   document.getElementById('data-notice').hidden = false;

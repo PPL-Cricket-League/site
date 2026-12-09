@@ -24,6 +24,8 @@ Use the preview URL so the pages can request the tournament and player data over
 
 Edit `stage` to update Home and `organisers` to change the display names. Keep the organiser list alphabetical by first name. Add entries under `announcements` in the order you want them shown. Links and dates are optional. Use the format `YYYY-MM-DD` for dates.
 
+To link an organiser to an existing public profile, use an entry like `{ "name": "Organiser name", "playerId": "player-11" }`. A plain name works for organisers without a confirmed public profile. Home displays a link only while that player ID has a public profile.
+
 ```json
 {
   "title": "Auction date announced",

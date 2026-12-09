@@ -2,8 +2,8 @@ import { element, loadTournament, safeLocalImage } from './site.js';
 
 const playersUrl = new URL('../data/players.json', import.meta.url);
 
-export async function loadRoster() {
-  const [{ teams }, response] = await Promise.all([loadTournament(), fetch(playersUrl, { cache: 'no-cache' })]);
+export async function loadRoster(tournament = loadTournament()) {
+  const [{ teams }, response] = await Promise.all([tournament, fetch(playersUrl, { cache: 'no-cache' })]);
   const legacyPlayers = teams.flatMap((team) =>
     (team.players ?? []).map((player) => ({ ...player, teamId: team.id })));
   if (response.status === 404 && legacyPlayers.length) return { teams, players: legacyPlayers };
