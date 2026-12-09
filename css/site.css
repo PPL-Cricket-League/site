@@ -197,6 +197,15 @@ a { color: inherit; text-underline-offset: .22em; }
 .notice-list { display: grid; gap: .75rem; }
 .notice-list .card > * + * { margin-top: .4rem; }
 .notice-list .text-link { display: inline-block; }
+.announcement-deadline {
+  display: inline-block;
+  padding: .35rem .75rem;
+  border: 1px solid var(--forest);
+  border-radius: .5rem;
+  color: var(--forest);
+  background: var(--lime);
+  font-weight: 750;
+}
 .organisers-list { display: grid; gap: .4rem; margin: 0; padding-inline-start: 2.1rem; }
 .organiser-card { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: .85rem; }
 .organiser-portrait > * { width: 100%; aspect-ratio: 1; border-radius: .45rem; }

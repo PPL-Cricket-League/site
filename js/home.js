@@ -1,6 +1,8 @@
 import { completedMatches, element, formatDate, formatTime, loadTournament, matchTitle, tournamentClock } from './site.js?v=20261208-2';
 import { renderOrganisers } from './organiser-list.js';
 
+const deadlineFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'UTC' });
+
 function nextMatch(matches, timeZone) {
   const now = tournamentClock(timeZone);
   return matches
@@ -24,9 +26,14 @@ function announceLink(maybeUrl) {
 function renderAnnouncements(announcements) {
   if (!announcements.length) return;
   const list = element('div', { className: 'notice-list' });
-  for (const { title, text, date, link } of announcements) {
+  for (const { title, text, date, deadline, link } of announcements) {
     const article = element('article', { className: 'card' });
     article.append(element('h3', { text: title }));
+    if (deadline && formatDate(deadline) !== 'TBD') {
+      const badge = element('p', { text: 'By ', className: 'announcement-deadline' });
+      badge.append(element('time', { text: deadlineFormat.format(new Date(deadline)), attrs: { datetime: deadline } }));
+      article.append(badge);
+    }
     if (date && formatDate(date) !== 'TBD') {
       article.append(element('time', { text: formatDate(date), className: 'muted', attrs: { datetime: date } }));
     }

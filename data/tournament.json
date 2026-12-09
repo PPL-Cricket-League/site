@@ -12,6 +12,11 @@
   "sponsorContact": null,
   "announcements": [
     {
+      "title": "Auction details and rules",
+      "text": "The organising committee will publish the player auction details and rules here.",
+      "deadline": "2026-12-14"
+    },
+    {
       "title": "Player registration",
       "text": "All Players must register for the tournament by 19th December 2026.",
       "link": {
