@@ -28,16 +28,17 @@ function syncFormResponses_(publish) {
     if (file.encoding !== 'base64' || !file.sha) throw new Error('Unexpected roster response.');
     const saved = Utilities.newBlob(Utilities.base64Decode(file.content.replace(/\s/g, ''))).getDataAsString('UTF-8');
     const roster = JSON.parse(saved);
-    const additions = newPlayers_(sheet.getDataRange().getDisplayValues(), roster);
-    console.log('%s new public profiles. %s.', additions.length, publish ? 'Publishing changes' : 'Preview');
-    if (!publish || !additions.length) return;
-    const content = JSON.stringify(roster.concat(additions), null, 2) + '\n';
-    githubRosterRequest_(ROSTER_URL, token, {
-      message: 'Publish new player registrations',
+    const changes = mergeFormResponses_(sheet.getDataRange().getDisplayValues(), roster);
+    console.log('%s: %s new public profiles, %s updated.', publish ? 'Publish' : 'Preview', changes.added, changes.updated);
+    if (!publish || (!changes.added && !changes.updated)) return;
+    const content = JSON.stringify(changes.roster, null, 2) + '\n';
+    const result = githubRosterRequest_(ROSTER_URL, token, {
+      message: 'Sync public player profiles',
       branch: 'main',
       sha: file.sha,
       content: Utilities.base64Encode(content, Utilities.Charset.UTF_8),
     });
+    console.log('Published roster to main in commit %s.', result.commit.sha);
   } finally {
     lock.releaseLock();
   }
@@ -56,11 +57,14 @@ function githubRosterRequest_(url, token, payload) {
   }
   const result = UrlFetchApp.fetch(url, options);
   const status = result.getResponseCode();
-  if (status !== 200) throw new Error('GitHub roster request returned HTTP ' + status + '.');
+  if (status !== 200) {
+    const operation = payload ? 'write' : 'read';
+    throw new Error('GitHub roster ' + operation + ' on main returned HTTP ' + status + '.');
+  }
   return JSON.parse(result.getContentText());
 }
 
-function newPlayers_(values, roster) {
+function mergeFormResponses_(values, roster) {
   const [headers, ...rows] = values;
   const columns = new Map(headers.map((header, index) => [header.trim(), index]).filter(([header]) => header));
   if (columns.size !== headers.filter(header => header.trim()).length ||
@@ -70,7 +74,11 @@ function newPlayers_(values, roster) {
   }
   const cell = (row, column) => (row[columns.get(column)] || '').trim();
   const key = name => name.normalize('NFKC').replace(/\s+/g, ' ').toLowerCase();
-  const names = new Set(roster.map(player => key(player.name)));
+  const playersByName = new Map();
+  for (const [index, player] of roster.entries()) {
+    const name = key(player.name);
+    playersByName.set(name, playersByName.has(name) ? -1 : index);
+  }
   const ids = new Set(roster.map(player => player.id));
   if (ids.size !== roster.length) throw new Error('The existing roster has duplicate player IDs.');
   let nextId = Math.max(0, ...Array.from(ids).map(id => Number(/^player-(\d+)$/.exec(id)?.[1] || 0))) + 1;
@@ -81,16 +89,23 @@ function newPlayers_(values, roster) {
     counts.set(name, (counts.get(name) || 0) + 1);
   }
 
-  const additions = [];
+  const merged = roster.slice();
+  let added = 0;
+  let updated = 0;
   for (const row of responses) {
     const name = cell(row, 'Name').replace(/\s+/g, ' ');
     const answer = cell(row, PUBLIC_PROFILE).toLowerCase();
     const legacy = cell(row, LEGACY_PERMISSION).toLowerCase();
     if ((answer || legacy) !== 'yes' || legacy === 'no') continue;
-    if (!/^[\p{L}][\p{L}\p{M} .'’-]{0,79}$/u.test(name) || names.has(key(name)) || counts.get(key(name)) !== 1) continue;
-    const player = { id: 'player-' + String(nextId++).padStart(2, '0'), name };
+    const nameKey = key(name);
+    if (!/^[\p{L}][\p{L}\p{M} .'’-]{0,79}$/u.test(name) || counts.get(nameKey) !== 1) continue;
+    const index = playersByName.get(nameKey);
+    if (index === -1 || (index !== undefined && roster[index].auctionOnly)) continue;
+    const current = index === undefined ? null : roster[index];
+    const player = current ? { ...current } : { id: 'player-' + String(nextId++).padStart(2, '0'), name };
     const role = cell(row, 'Playing Role');
-    if (ROLES.has(role)) player.role = role;
+    // Older captain records store captaincy in the role field.
+    if (player.role !== 'Captain' && ROLES.has(role)) player.role = role;
     const strength = cell(row, 'Cricket Strength');
     if (STRENGTHS.has(strength)) player.proficiency = strength;
     const cricket = cell(row, 'Cricheros profile link').split(/[?#]/, 1)[0];
@@ -101,7 +116,13 @@ function newPlayers_(values, roster) {
     } else if (/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(availability)) {
       player.availabilityPercent = Math.round(Number(availability) * 10000) / 100;
     }
-    additions.push(player);
+    if (!current) {
+      merged.push(player);
+      added++;
+    } else if (Object.keys(player).some(field => player[field] !== current[field])) {
+      merged[index] = player;
+      updated++;
+    }
   }
-  return additions;
+  return { roster: merged, added, updated };
 }

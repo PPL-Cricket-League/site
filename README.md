@@ -45,7 +45,7 @@ For a shared committee contact, set `sponsorContact` with any of `email`, `whats
 
 ### Teams and players
 
-Use the [direct Google Forms publishing setup](docs/player-intake-plan.md#automatic-publishing-from-form-responses-1) to add new registrations automatically. Edit individual players directly for a one-off change.
+Use the [direct Google Forms publishing setup](docs/player-intake-plan.md#automatic-publishing-from-form-responses-1) to add new public registrations and refresh existing profiles automatically. Edit individual players directly for a one-off change.
 
 Rename placeholder teams in `data/tournament.json`. Add or edit each player in `data/players.json`. The Players directory lists all published entries, including players awaiting a team. Teams groups entries by `teamId`. Both pages link to individual profiles, such as `player.html?id=player-01`.
 
