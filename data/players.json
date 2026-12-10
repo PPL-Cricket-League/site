@@ -33,7 +33,7 @@
       "runs": null,
       "wickets": null
     },
-    "availabilityPercent": 100.0
+    "availabilityPercent": 100
   },
   {
     "id": "player-captain-team-3",
@@ -84,7 +84,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/r2ILeD",
-    "availabilityPercent": 100.0,
+    "availabilityPercent": 100,
     "image": "images/players/player-02.jpg",
     "alt": "Portrait of Karan khosla"
   },
@@ -94,7 +94,7 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/cZ2XPA",
-    "availabilityPercent": 100.0,
+    "availabilityPercent": 100,
     "image": "images/players/player-03.jpg",
     "alt": "Portrait of Sumeet Verma"
   },
@@ -127,7 +127,7 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/gGNV2v",
-    "availabilityPercent": 100.0,
+    "availabilityPercent": 100,
     "image": "images/players/player-09.jpg",
     "alt": "Portrait of Prashant Srivastava"
   },
@@ -152,7 +152,7 @@
     "role": "Bowler",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/l7KCzJ",
-    "availabilityPercent": 100.0,
+    "availabilityPercent": 100,
     "image": "images/players/player-12.jpg",
     "alt": "Portrait of Abhinav Sharma"
   },
@@ -189,7 +189,7 @@
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839527/vishal-chaudhary/stats",
-    "availabilityPercent": 100.0,
+    "availabilityPercent": 100,
     "image": "images/players/player-16.jpg",
     "alt": "Portrait of Vishal Chaudhary"
   },
@@ -277,7 +277,7 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839528/pawan-naryal/matches",
-    "availabilityPercent": 100.0,
+    "availabilityPercent": 100,
     "image": "images/players/player-27.jpg",
     "alt": "Portrait of Pawan Naryal"
   },
@@ -354,5 +354,19 @@
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/dEg39x",
     "availabilityPercent": 57.14
+  },
+  {
+    "id": "player-37",
+    "name": "Jitender Vareniya",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/1423008/jitender-vareniya/matches",
+    "availabilityPercent": 71.43
+  },
+  {
+    "id": "player-38",
+    "name": "Dr Ranjan kumar",
+    "role": "Bowler",
+    "availabilityPercent": 85.71
   }
 ]
