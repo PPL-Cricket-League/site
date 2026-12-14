@@ -368,5 +368,40 @@
     "name": "Dr Ranjan kumar",
     "role": "Bowler",
     "availabilityPercent": 85.71
+  },
+  {
+    "id": "player-39",
+    "name": "Rajiv Yadav",
+    "role": "Batsman",
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 71.43
+  },
+  {
+    "id": "player-40",
+    "name": "Abhishek Nahal",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "availabilityPercent": 85.71
+  },
+  {
+    "id": "player-41",
+    "name": "Prem Tiwari",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 100
+  },
+  {
+    "id": "player-42",
+    "name": "Vijay Pratap singh",
+    "role": "Allrounder",
+    "proficiency": "Powerplay-destroyer",
+    "availabilityPercent": 71.43
+  },
+  {
+    "id": "player-43",
+    "name": "Jayakrishnan Jayachandran",
+    "role": "Allrounder",
+    "proficiency": "Opening-bowler",
+    "availabilityPercent": 71.43
   }
 ]
