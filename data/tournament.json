@@ -4,10 +4,10 @@
   "stage": "Tournament preparation",
   "organisers": [
     "Hitender Ahlawat",
-    { "name": "Nishant Bansal", "playerId": "player-11" },
-    { "name": "Pawan Naryal", "playerId": "player-27" },
-    "Ramesh Singh",
-    { "name": "Tushar Choubisa", "playerId": "player-34" }
+ { "name": "Nishant Bansal", "playerId": "player-11", "publicContact": { "email": "nishantenterprises1403@gmail.com", "whatsapp": "+919717880607" } },
+    { "name": "Pawan Naryal", "playerId": "player-27", "publicContact": { "email": "naryal.pawan@gmail.com", "whatsapp": "+919971060648" } },
+    { "name": "Ramesh Singh", "publicContact": { "email": "ibkramesh@gmail.com", "whatsapp": "+919873416688" } },
+    { "name": "Tushar Choubisa", "playerId": "player-34", "publicContact": { "email": "tush.choubisa@gmail.com", "whatsapp": "+919953634364" } }
   ],
   "sponsorContact": null,
   "announcements": [
