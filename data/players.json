@@ -403,5 +403,26 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "availabilityPercent": 71.43
+  },
+  {
+    "id": "player-44",
+    "name": "Kanhaiya Jha",
+    "role": "Bowler",
+    "proficiency": "Opening-bowler",
+    "availabilityPercent": 100
+  },
+  {
+    "id": "player-45",
+    "name": "Budhesh Chopra",
+    "role": "Batsman",
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 100
+  },
+  {
+    "id": "player-46",
+    "name": "Himanshu Tripathi",
+    "role": "Batsman",
+    "proficiency": "Powerplay-destroyer",
+    "availabilityPercent": 100
   }
 ]
