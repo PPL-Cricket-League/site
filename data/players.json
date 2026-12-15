@@ -84,7 +84,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/r2ILeD",
-    "availabilityPercent": 100,
+    "availabilityPercent": 85.71,
     "image": "images/players/player-02.jpg",
     "alt": "Portrait of Karan khosla"
   },
@@ -144,7 +144,7 @@
     "name": "Nishant bansal",
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
-    "availabilityPercent": 57.14
+    "availabilityPercent": 42.86
   },
   {
     "id": "player-12",
