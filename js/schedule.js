@@ -58,7 +58,10 @@ function fixtureSection(title, matches, teams) {
 
 try {
   const { matches, teams, timeZone, venueMapUrl } = await loadTournament();
-  const fixtures = matches.map((match, index) => ({ match, number: index + 1 }));
+  const fixtures = matches
+    .map((match, index) => ({ match, number: index + 1 }))
+    .sort(({ match: first }, { match: second }) => `${first.date || '9999-12-31'}T${first.time || '24:00'}`
+      .localeCompare(`${second.date || '9999-12-31'}T${second.time || '24:00'}`));
   const league = fixtures.filter(({ match }) => match.round === "League");
   const knockouts = fixtures.filter(({ match }) => match.round !== "League");
 
