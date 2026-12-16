@@ -424,5 +424,12 @@
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
     "availabilityPercent": 100
+  },
+  {
+    "id": "player-47",
+    "name": "Saurav Sinha",
+    "role": "Team-player",
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 85.71
   }
 ]
