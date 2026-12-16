@@ -3,56 +3,74 @@ import { element, formatDate, formatTime, formatWeekday, loadTournament, matchTi
 const scheduleContent = document.querySelector("#schedule-content");
 const googleMapsUrl = /^https:\/\/(?:www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)/;
 
-function detail(label, value, { dateTime, href } = {}) {
-  const item = element("div");
-  const description = element("dd");
+function fixtureTime(value, format) {
+  return element(value ? "time" : "span", {
+    text: format(value),
+    attrs: value ? { datetime: value } : {},
+  });
+}
 
-  if (dateTime) {
-    description.append(element("time", { text: value, attrs: { datetime: dateTime } }));
-  } else if (value && googleMapsUrl.test(href)) {
-    description.append(element("a", { text: value, className: "text-link", attrs: { href } }));
+function fixtureRow(match, number, teams) {
+  const row = element("tr", { attrs: { id: match.id } });
+  const date = element("td", { className: "fixture-date" });
+  const matchup = element("th", { className: "fixture-matchup", attrs: { scope: "row" } });
+  const times = element("td", { className: "fixture-times" });
+  const venue = element("td");
+  const status = element("td");
+
+  date.append(fixtureTime(match.date, formatDate));
+  const weekday = formatWeekday(match.date);
+  if (weekday !== "TBD") {
+    date.append(element("span", { className: "fixture-note", text: weekday }));
+  }
+
+  const matchLabel = match.round === "League" ? `Match ${number}` : `Match ${number} · ${match.round}`;
+  matchup.append(
+    element("span", { text: matchTitle(teams, match) }),
+    element("span", { className: "fixture-note", text: matchLabel }),
+  );
+
+  const reporting = element("span", { className: "fixture-note" });
+  reporting.append("Report ", fixtureTime(match.reportingTime, formatTime));
+  times.append(fixtureTime(match.time, formatTime), reporting);
+
+  if (match.venue && googleMapsUrl.test(match.venueMapUrl)) {
+    venue.append(element("a", { text: match.venue, className: "text-link", attrs: { href: match.venueMapUrl } }));
   } else {
-    description.textContent = value || "TBD";
+    venue.textContent = match.venue || "TBD";
   }
 
-  item.append(element("dt", { text: label }), description);
-  return item;
-}
-
-function fixtureCard(match, number, teams) {
-  const card = element("li", { className: "card", attrs: { id: match.id } });
-  const state = element("p", { className: "status", text: statusLabel(match.status) });
-  const details = element("dl", { className: "match-details" });
-
-  state.classList.add(`status-${match.status}`);
-  details.append(
-    detail("Date", match.date ? formatDate(match.date) : null, { dateTime: match.date }),
-    detail("Day", formatWeekday(match.date)),
-    detail("Reporting time", match.reportingTime ? formatTime(match.reportingTime) : null, { dateTime: match.reportingTime }),
-    detail("Start time", match.time ? formatTime(match.time) : null, { dateTime: match.time }),
-    detail("Venue", match.venue, { href: match.venueMapUrl }),
-  );
-
-  card.append(
-    element("p", { className: "muted", text: `Match ${number} · ${match.round}` }),
-    element("h3", { text: matchTitle(teams, match) }),
-    state,
-    details,
-  );
-
+  status.append(element("span", { className: `status status-${match.status}`, text: statusLabel(match.status) }));
   if (match.result?.summary) {
-    card.append(element("p", { text: match.result.summary }));
+    status.append(element("p", { className: "fixture-result", text: match.result.summary }));
   }
 
-  return card;
+  row.append(date, matchup, times, venue, status);
+  return row;
 }
 
-function fixtureSection(title, matches, teams) {
+function fixtureSection(id, title, matches, teams) {
   const section = element("section", { className: "section" });
-  const list = element("ol", { className: "card-grid", attrs: { role: "list" } });
+  const headingId = `${id}-fixtures-heading`;
+  const scroll = element("div", {
+    className: "table-scroll",
+    attrs: { tabindex: "0", role: "region", "aria-labelledby": headingId },
+  });
+  const table = element("table", { className: "fixture-table", attrs: { "aria-labelledby": headingId } });
+  const head = element("thead");
+  const headerRow = element("tr");
+  const body = element("tbody");
 
-  section.append(element("h2", { text: title }), list);
-  matches.forEach(({ match, number }) => list.append(fixtureCard(match, number, teams)));
+  for (const label of ["Date", "Match", "Start time", "Venue", "Status"]) {
+    headerRow.append(element("th", { text: label, attrs: { scope: "col" } }));
+  }
+  head.append(headerRow);
+  for (const { match, number } of matches) {
+    body.append(fixtureRow(match, number, teams));
+  }
+  table.append(head, body);
+  scroll.append(table);
+  section.append(element("h2", { className: "section-heading", text: title, attrs: { id: headingId } }), scroll);
   return section;
 }
 
@@ -66,23 +84,24 @@ try {
   const knockouts = fixtures.filter(({ match }) => match.round !== "League");
 
   scheduleContent.replaceChildren();
-  if (matches.some(({ status }) => status === "tentative")) {
-    scheduleContent.append(element("p", { className: "muted", text: "Fixtures marked tentative may change." }));
-  }
+  const info = element("div", { className: "schedule-info" });
   if (timeZone && fixtures.some(({ match }) => match.time)) {
-    scheduleContent.append(element("p", { className: "muted", text: `Match times are shown in ${timeZone}.` }));
+    const zone = timeZone === "Asia/Kolkata" ? "IST" : timeZone;
+    info.append(element("p", { className: "muted", text: `All times in ${zone}` }));
   }
   if (googleMapsUrl.test(venueMapUrl)) {
-    const venueLink = element("p", { className: "section" });
-    venueLink.append(element("a", {
+    info.append(element("a", {
       text: "Open the main ground in Google Maps",
       className: "text-link",
       attrs: { href: venueMapUrl },
     }));
-    scheduleContent.append(venueLink);
   }
-  if (league.length) scheduleContent.append(fixtureSection("League matches", league, teams));
-  if (knockouts.length) scheduleContent.append(fixtureSection("Knockouts", knockouts, teams));
+  if (info.childElementCount) scheduleContent.append(info);
+  if (fixtures.length) {
+    scheduleContent.append(element("p", { className: "muted fixture-scroll-hint", text: "Scroll across the tables for venues and match status." }));
+  }
+  if (league.length) scheduleContent.append(fixtureSection("league", "League matches", league, teams));
+  if (knockouts.length) scheduleContent.append(fixtureSection("knockout", "Knockouts", knockouts, teams));
   if (!fixtures.length) {
     scheduleContent.append(element("p", { className: "empty-state", text: "Fixtures will appear when announced." }));
   }

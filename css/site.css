@@ -155,6 +155,29 @@ a { color: inherit; text-underline-offset: .22em; }
 .table-scroll tbody tr:last-child :where(th, td) { border-bottom: 0; }
 .table-scroll caption { padding: .85rem 1rem; text-align: left; font-weight: 720; }
 
+.schedule-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.1rem;
+  margin-bottom: 1.1rem;
+  font-size: .9rem;
+}
+.fixture-table { min-width: 34rem; font-size: .94rem; }
+.fixture-table :where(th, td) { padding: .65rem .75rem; vertical-align: top; }
+.fixture-table thead th { white-space: nowrap; }
+.fixture-table tbody tr:nth-child(even) { background: #f9faf5; }
+.fixture-table tbody tr:target { background: var(--soft-green); }
+.fixture-date, .fixture-times { white-space: nowrap; }
+.fixture-matchup { min-width: 8rem; }
+.fixture-note { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
+.fixture-result { margin-top: .25rem; }
+.fixture-scroll-hint { display: none; margin-bottom: 1rem; font-size: .85rem; }
+
+@media (max-width: 36rem) {
+  .fixture-scroll-hint { display: block; }
+  .fixture-table :where(th, td) { padding-inline: .55rem; }
+}
+
 .home-main { padding-top: clamp(1rem, 3.5vw, 2.5rem); }
 .hero {
   display: grid;
