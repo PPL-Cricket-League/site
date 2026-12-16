@@ -438,5 +438,18 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 71.43
+  },
+  {
+    "id": "player-49",
+    "name": "Rahul Mangal",
+    "role": "Allrounder",
+    "availabilityPercent": 100
+  },
+  {
+    "id": "player-50",
+    "name": "Ajay Singh Pal",
+    "role": "Batsman",
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 100
   }
 ]
