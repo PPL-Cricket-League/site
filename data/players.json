@@ -431,5 +431,12 @@
     "role": "Team-player",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 85.71
+  },
+  {
+    "id": "player-48",
+    "name": "Vipin",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 71.43
   }
 ]
