@@ -1,6 +1,6 @@
 # Pratistha Premiere leaugue
 
-The fifth-edition site runs on a static host with plain HTML, CSS and JavaScript. It uses `data/tournament.json` for tournament updates and `data/players.json` for player profiles. Home shows the organising committee. The schedule lists 14 tentative fixtures with dates, times, and the proposed venue.
+The fifth-edition site runs on a static host with plain HTML, CSS and JavaScript. It uses `data/tournament.json` for tournament updates and `data/players.json` for player profiles. Home shows the organising committee. The schedule lists 14 tentative fixtures with dates, times, and venues.
 
 ## Preview locally
 
@@ -75,6 +75,7 @@ The Players directory links to the player's public CricHeroes profile when avail
 ### Fixtures and results
 
 - Find the matching entry by `id` in `matches`. Use `YYYY-MM-DD` for `date` and 24-hour `HH:mm` for `reportingTime` and the match start `time`. Use the top-level `timeZone` for both times, such as `Asia/Kolkata`. Use `tentative` for proposed slots and `scheduled` once confirmed. Use `postponed` or `abandoned` when appropriate. Update `venueMapUrl` if the main ground changes.
+- For a fixture at another ground, set its `venue` and add `venueMapUrl` to that match with its Google Maps link.
 - When a knockout team is known, set `teamId` on that side, for example `"home": { "teamId": "team-1" }`. The corresponding rules still describe the qualification path.
 - To record a result, set the match’s `status` to `completed` and replace `result: null` with an object like the one below. The scorecard is optional. If matches finished out of fixture order, add `completedAt` to each affected match as an ISO timestamp with an offset, for example `"2030-01-20T16:15:00+05:30"`. Home uses completion times when available.
 

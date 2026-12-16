@@ -1,13 +1,16 @@
 import { element, formatDate, formatTime, formatWeekday, loadTournament, matchTitle, statusLabel } from "./site.js?v=20261208-2";
 
 const scheduleContent = document.querySelector("#schedule-content");
+const googleMapsUrl = /^https:\/\/(?:www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)/;
 
-function detail(label, value, dateTime) {
+function detail(label, value, { dateTime, href } = {}) {
   const item = element("div");
   const description = element("dd");
 
   if (dateTime) {
     description.append(element("time", { text: value, attrs: { datetime: dateTime } }));
+  } else if (value && googleMapsUrl.test(href)) {
+    description.append(element("a", { text: value, className: "text-link", attrs: { href } }));
   } else {
     description.textContent = value || "TBD";
   }
@@ -23,11 +26,11 @@ function fixtureCard(match, number, teams) {
 
   state.classList.add(`status-${match.status}`);
   details.append(
-    detail("Date", match.date ? formatDate(match.date) : null, match.date),
+    detail("Date", match.date ? formatDate(match.date) : null, { dateTime: match.date }),
     detail("Day", formatWeekday(match.date)),
-    detail("Reporting time", match.reportingTime ? formatTime(match.reportingTime) : null, match.reportingTime),
-    detail("Start time", match.time ? formatTime(match.time) : null, match.time),
-    detail("Venue", match.venue),
+    detail("Reporting time", match.reportingTime ? formatTime(match.reportingTime) : null, { dateTime: match.reportingTime }),
+    detail("Start time", match.time ? formatTime(match.time) : null, { dateTime: match.time }),
+    detail("Venue", match.venue, { href: match.venueMapUrl }),
   );
 
   card.append(
@@ -66,10 +69,10 @@ try {
   if (timeZone && fixtures.some(({ match }) => match.time)) {
     scheduleContent.append(element("p", { className: "muted", text: `Match times are shown in ${timeZone}.` }));
   }
-  if (/^https:\/\/www\.google\.com\/maps\//.test(venueMapUrl)) {
+  if (googleMapsUrl.test(venueMapUrl)) {
     const venueLink = element("p", { className: "section" });
     venueLink.append(element("a", {
-      text: "Open the ground in Google Maps",
+      text: "Open the main ground in Google Maps",
       className: "text-link",
       attrs: { href: venueMapUrl },
     }));

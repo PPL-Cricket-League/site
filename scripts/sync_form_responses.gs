@@ -5,6 +5,7 @@ const PUBLIC_PROFILE = 'Publish my cricket profile on the public PPL website';
 const LEGACY_PERMISSION = 'You allow to collect the information in this form, may be used for planning the said tournament and displayed on relevant channels such as WhatsApp, web etc. Thanks';
 const ROLES = new Set(['Allrounder', 'Batsman', 'Bowler', 'Team-player', 'Wicket-Keeper']);
 const STRENGTHS = new Set(['Inning-accumulator', 'Opening-bowler', 'Powerplay-destroyer']);
+const CRIC_HEROES_PROFILE = /^https:\/\/(?:(?:[a-z0-9-]+\.)*cricheroes\.com\/player-profile\/[a-z0-9_/-]+|chshare\.link\/player\/[a-z0-9_-]+\/?)$/i;
 
 function previewFormResponses() {
   syncFormResponses_(false);
@@ -108,8 +109,13 @@ function mergeFormResponses_(values, roster) {
     if (player.role !== 'Captain' && ROLES.has(role)) player.role = role;
     const strength = cell(row, 'Cricket Strength');
     if (STRENGTHS.has(strength)) player.proficiency = strength;
-    const cricket = cell(row, 'Cricheros profile link').split(/[?#]/, 1)[0];
-    if (/^https:\/\/(?:(?:[a-z0-9-]+\.)*cricheroes\.com\/player-profile\/[a-z0-9_/-]+|chshare\.link\/player\/[a-z0-9_-]+\/?)$/i.test(cricket)) player.cricHeroesUrl = cricket;
+    const cricketLinks = new Set(cell(row, 'Cricheros profile link').split(/\s+/)
+      .map(word => word.replace(/^[<("'“‘]+/u, '').split(/[?#]/, 1)[0].replace(/[>)"'”’.,!]+$/u, ''))
+      .filter(url => CRIC_HEROES_PROFILE.test(url)));
+    if (cricketLinks.size === 1) {
+      const [cricketLink] = cricketLinks;
+      player.cricHeroesUrl = cricketLink;
+    }
     const availability = cell(row, 'Availability');
     if (/^\d{1,3}(?:\.\d+)?%$/.test(availability) && Number(availability.slice(0, -1)) <= 100) {
       player.availabilityPercent = Number(availability.slice(0, -1));
