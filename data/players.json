@@ -991,7 +991,8 @@
       "2027-02-21": "weekend-selected",
       "2027-02-27": "weekend-selected",
       "2027-02-28": "weekend-selected"
-    }
+    },
+    "cricHeroesUrl": "https://chshare.link/player/koOJbn"
   },
   {
     "id": "player-39",
@@ -1060,7 +1061,8 @@
       "2027-02-21": "weekend-selected",
       "2027-02-27": "weekend-selected",
       "2027-02-28": "weekend-selected"
-    }
+    },
+    "cricHeroesUrl": "https://chshare.link/player/2ZKVf9"
   },
   {
     "id": "player-42",
@@ -1106,7 +1108,8 @@
       "2027-02-21": "weekend-not-selected",
       "2027-02-27": "weekend-selected",
       "2027-02-28": "weekend-selected"
-    }
+    },
+    "cricHeroesUrl": "https://chshare.link/player/pKD1Q7"
   },
   {
     "id": "player-44",
@@ -1129,7 +1132,8 @@
       "2027-02-21": "weekend-selected",
       "2027-02-27": "weekend-selected",
       "2027-02-28": "weekend-selected"
-    }
+    },
+    "cricHeroesUrl": "https://chshare.link/player/7wjmP6"
   },
   {
     "id": "player-45",
@@ -1152,7 +1156,8 @@
       "2027-02-21": "weekend-selected",
       "2027-02-27": "weekend-selected",
       "2027-02-28": "weekend-selected"
-    }
+    },
+    "cricHeroesUrl": "https://chshare.link/player/ooPPXK"
   },
   {
     "id": "player-46",
@@ -1182,40 +1187,137 @@
     "name": "Saurav Sinha",
     "role": "Team-player",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-48",
     "name": "Vipin",
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 71.43
+    "availabilityPercent": 71.43,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-not-selected",
+      "2027-02-07": "weekend-not-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-not-selected",
+      "2027-02-28": "weekend-not-selected"
+    },
+    "cricHeroesUrl": "https://chshare.link/player/pT1LnI"
   },
   {
     "id": "player-49",
     "name": "Rahul Mangal",
     "role": "Allrounder",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-50",
     "name": "Ajay Singh Pal",
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-51",
     "name": "rahul ranbir",
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-52",
     "name": "Sachin Bajaj",
     "role": "Team-player",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/1249384/sachin-bajaj/matches",
-    "availabilityPercent": 14.29
+    "availabilityPercent": 14.29,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-not-selected",
+      "2027-01-17": "weekend-not-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-not-selected",
+      "2027-02-07": "weekend-not-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   }
 ]
