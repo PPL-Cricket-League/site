@@ -2,9 +2,9 @@ import { element, loadTournament, safeLocalImage } from './site.js';
 
 const playersUrl = new URL('../data/players.json', import.meta.url);
 const placeholderPhotos = [
-  'images/players/placeholder-bat-and-ball.jpg',
-  'images/players/placeholder-helmet.jpg',
-  'images/players/placeholder-stumps.jpg',
+  'images/players/placeholder-batter.jpg',
+  'images/players/placeholder-bowler.jpg',
+  'images/players/placeholder-wicketkeeper.jpg',
 ];
 
 export async function loadRoster(tournament = loadTournament()) {
