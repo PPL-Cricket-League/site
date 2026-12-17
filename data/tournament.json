@@ -31,10 +31,10 @@
   "mainVenue": "HowZzatt Sports Cricket Ground -2",
   "venueMapUrl": "https://www.google.com/maps/place/HowZzatt+Sports+Cricket+Ground+-2/@28.5784122,77.4230421,769m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390cef0045458d9b:0x5a4fcb5424031557!8m2!3d28.5784122!4d77.4230421!16s%2Fg%2F11n9ycmxgr?entry=ttu",
   "teams": [
-    { "id": "team-1", "name": "Team 1" },
-    { "id": "team-2", "name": "Team 2" },
-    { "id": "team-3", "name": "Team 3" },
-    { "id": "team-4", "name": "Team 4" }
+    { "id": "team-1", "name": "Shailendra XI" },
+    { "id": "team-2", "name": "Rahul XI" },
+    { "id": "team-3", "name": "Varun XI" },
+    { "id": "team-4", "name": "Ajay XI" }
   ],
   "matches": [
     {
@@ -163,7 +163,7 @@
       "round": "League",
       "home": { "teamId": "team-4" },
       "away": { "teamId": "team-1" },
-      "date": "2027-02-27",
+      "date": "2027-02-21",
       "reportingTime": "07:15",
       "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",
@@ -175,7 +175,7 @@
       "round": "League",
       "home": { "teamId": "team-3" },
       "away": { "teamId": "team-2" },
-      "date": "2027-02-21",
+      "date": "2027-02-27",
       "reportingTime": "07:15",
       "time": "07:30",
       "venue": "HowZzatt Sports Cricket Ground -2",

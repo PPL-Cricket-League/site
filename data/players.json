@@ -2,7 +2,7 @@
   {
     "id": "player-05",
     "name": "Ajay rawat",
-    "teamId": "team-1",
+    "teamId": "team-4",
     "role": "Captain",
     "proficiency": "Inning-accumulator",
     "battingStyle": null,
@@ -70,7 +70,7 @@
   {
     "id": "player-captain-team-3",
     "name": "Shailendra Arya",
-    "teamId": "team-3",
+    "teamId": "team-1",
     "role": "Captain",
     "proficiency": null,
     "battingStyle": null,
@@ -87,7 +87,7 @@
   {
     "id": "player-08",
     "name": "Varun Varshney",
-    "teamId": "team-4",
+    "teamId": "team-3",
     "role": "Captain",
     "proficiency": "Inning-accumulator",
     "battingStyle": null,
