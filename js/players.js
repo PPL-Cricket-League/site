@@ -41,11 +41,13 @@ function renderBreakdown(players, kind, tableId, missingLabel) {
 
 function renderSummary(players) {
   const reported = players.map(({ availabilityPercent }) => availabilityPercent).filter(isAvailabilityPercent);
-  const available = reported.filter(percent => percent > 0).length;
   const average = reported.length ? reported.reduce((sum, percent) => sum + percent, 0) / reported.length : null;
+  const probablePool = average === null && players.length > 0
+    ? 'Not recorded'
+    : Math.round(players.length * (average ?? 0) / 100);
   document.getElementById('player-summary-metrics').replaceChildren(
     participantMetric('Participants listed', players.length),
-    participantMetric('Available for at least one date', available),
+    participantMetric('Probable pool size', probablePool),
     participantMetric(`Average availability (${reported.length} reported)`, formatAvailability(average) ?? 'Not recorded'),
   );
   renderBreakdown(players, 'role', 'player-summary-roles', 'Role not recorded');
