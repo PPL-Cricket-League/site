@@ -15,7 +15,23 @@
       "runs": null,
       "wickets": null
     },
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-captain-team-2",
@@ -33,7 +49,23 @@
       "runs": null,
       "wickets": null
     },
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-captain-team-3",
@@ -68,7 +100,23 @@
       "runs": null,
       "wickets": null
     },
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-01",
@@ -76,7 +124,23 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/r8XWNj",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-02",
@@ -86,7 +150,23 @@
     "cricHeroesUrl": "https://chshare.link/player/r2ILeD",
     "availabilityPercent": 85.71,
     "image": "images/players/player-02.jpg",
-    "alt": "Portrait of Karan khosla"
+    "alt": "Portrait of Karan khosla",
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-03",
@@ -96,7 +176,23 @@
     "cricHeroesUrl": "https://chshare.link/player/cZ2XPA",
     "availabilityPercent": 100,
     "image": "images/players/player-03.jpg",
-    "alt": "Portrait of Sumeet Verma"
+    "alt": "Portrait of Sumeet Verma",
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-04",
@@ -104,14 +200,46 @@
     "role": "Wicket-Keeper",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/chnazD",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-06",
     "name": "Vivek Tripathi",
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-07",
@@ -119,7 +247,23 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/e5Aj1N",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-09",
@@ -129,7 +273,23 @@
     "cricHeroesUrl": "https://chshare.link/player/gGNV2v",
     "availabilityPercent": 100,
     "image": "images/players/player-09.jpg",
-    "alt": "Portrait of Prashant Srivastava"
+    "alt": "Portrait of Prashant Srivastava",
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-10",
@@ -137,14 +297,46 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/tfxjuq",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-11",
     "name": "Nishant bansal",
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
-    "availabilityPercent": 42.86
+    "availabilityPercent": 42.86,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-not-selected",
+      "2027-02-07": "weekend-not-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-not-selected",
+      "2027-02-28": "weekend-not-selected"
+    }
   },
   {
     "id": "player-12",
@@ -154,7 +346,23 @@
     "cricHeroesUrl": "https://chshare.link/player/l7KCzJ",
     "availabilityPercent": 100,
     "image": "images/players/player-12.jpg",
-    "alt": "Portrait of Abhinav Sharma"
+    "alt": "Portrait of Abhinav Sharma",
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-13",
@@ -162,7 +370,23 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/lH0jGt",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-14",
@@ -171,7 +395,23 @@
     "proficiency": "Inning-accumulator",
     "image": "images/players/player-14.jpg",
     "alt": "Portrait of Ramesh Singh",
-    "availabilityPercent": 71.43
+    "availabilityPercent": 71.43,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-not-selected",
+      "2027-02-28": "weekend-not-selected"
+    }
   },
   {
     "id": "player-15",
@@ -181,7 +421,23 @@
     "cricHeroesUrl": "https://chshare.link/player/orKXiD",
     "image": "images/players/player-15.jpg",
     "alt": "Portrait of Rahul Sharma",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-16",
@@ -191,7 +447,23 @@
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839527/vishal-chaudhary/stats",
     "availabilityPercent": 100,
     "image": "images/players/player-16.jpg",
-    "alt": "Portrait of Vishal Chaudhary"
+    "alt": "Portrait of Vishal Chaudhary",
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-17",
@@ -199,7 +471,23 @@
     "role": "Team-player",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/gX5FmG",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-18",
@@ -207,7 +495,23 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/mw1nm2",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-19",
@@ -215,14 +519,46 @@
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/fKgPcm",
-    "availabilityPercent": 42.86
+    "availabilityPercent": 42.86,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-not-selected",
+      "2027-01-17": "weekend-not-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-not-selected",
+      "2027-02-28": "weekend-not-selected"
+    }
   },
   {
     "id": "player-20",
     "name": "Nikku Nishant",
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-21",
@@ -232,21 +568,69 @@
     "cricHeroesUrl": "https://chshare.link/player/dEzHb8",
     "availabilityPercent": 71.43,
     "image": "images/players/player-21.jpg",
-    "alt": "Portrait of Kuber Adhikari"
+    "alt": "Portrait of Kuber Adhikari",
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-not-selected",
+      "2027-02-07": "weekend-not-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-22",
     "name": "Vicky chauhan",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-23",
     "name": "Vijay Vardhan Shastri",
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 57.14
+    "availabilityPercent": 57.14,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-not-selected",
+      "2027-02-28": "weekend-not-selected"
+    }
   },
   {
     "id": "player-24",
@@ -254,7 +638,23 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/fO9pAl",
-    "availabilityPercent": 71.43
+    "availabilityPercent": 71.43,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-25",
@@ -262,14 +662,46 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/h6nMp1",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-26",
     "name": "Pankaj Gupta",
     "role": "Allrounder",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/39746114/pankaj-gupta/matches",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-27",
@@ -279,14 +711,46 @@
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839528/pawan-naryal/matches",
     "availabilityPercent": 100,
     "image": "images/players/player-27.jpg",
-    "alt": "Portrait of Pawan Naryal"
+    "alt": "Portrait of Pawan Naryal",
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-28",
     "name": "Rahul Verma",
     "role": "Bowler",
     "cricHeroesUrl": "https://chshare.link/player/jFHDqb",
-    "availabilityPercent": 57.14
+    "availabilityPercent": 57.14,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-not-selected",
+      "2027-02-07": "weekend-not-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-29",
@@ -294,7 +758,23 @@
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/qg43y9",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-30",
@@ -302,7 +782,23 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/cg79yi",
-    "availabilityPercent": 14.29
+    "availabilityPercent": 14.29,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-not-selected",
+      "2027-01-17": "weekend-not-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-not-selected",
+      "2027-02-07": "weekend-not-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-31",
@@ -310,7 +806,23 @@
     "role": "Team-player",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/gf8bwR",
-    "availabilityPercent": 57.14
+    "availabilityPercent": 57.14,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-not-selected",
+      "2027-01-17": "weekend-not-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-32",
@@ -318,14 +830,46 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/bTYq7U",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-33",
     "name": "Kamal Nijhara",
     "role": "Team-player",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-34",
@@ -335,7 +879,23 @@
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839674/tushar-choubisa",
     "image": "images/players/player-34.jpg",
     "alt": "Portrait of Tushar Choubisa",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-35",
@@ -345,7 +905,23 @@
     "cricHeroesUrl": "https://chshare.link/player/sIJG1l",
     "image": "images/players/player-35.jpg",
     "alt": "Portrait of Yashwant Raaj Sahai",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-not-selected",
+      "2027-01-17": "weekend-not-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-36",
@@ -353,7 +929,23 @@
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/dEg39x",
-    "availabilityPercent": 57.14
+    "availabilityPercent": 57.14,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-not-selected",
+      "2027-01-17": "weekend-not-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-37",
@@ -361,69 +953,229 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/1423008/jitender-vareniya/matches",
-    "availabilityPercent": 71.43
+    "availabilityPercent": 71.43,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-not-selected",
+      "2027-01-17": "weekend-not-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-38",
     "name": "Dr Ranjan kumar",
     "role": "Bowler",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-39",
     "name": "Rajiv Yadav",
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 71.43
+    "availabilityPercent": 71.43,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-40",
     "name": "Abhishek Nahal",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "availabilityPercent": 85.71
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-41",
     "name": "Prem Tiwari",
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-42",
     "name": "Vijay Pratap singh",
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
-    "availabilityPercent": 71.43
+    "availabilityPercent": 71.43,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-not-selected",
+      "2027-02-28": "weekend-not-selected"
+    }
   },
   {
     "id": "player-43",
     "name": "Jayakrishnan Jayachandran",
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
-    "availabilityPercent": 71.43
+    "availabilityPercent": 71.43,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-not-selected",
+      "2027-02-07": "weekend-not-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-44",
     "name": "Kanhaiya Jha",
     "role": "Bowler",
     "proficiency": "Opening-bowler",
-    "availabilityPercent": 50
+    "availabilityPercent": 50,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-45",
     "name": "Budhesh Chopra",
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-46",
     "name": "Himanshu Tripathi",
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
-    "availabilityPercent": 100
+    "availabilityPercent": 100,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    }
   },
   {
     "id": "player-47",

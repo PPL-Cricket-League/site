@@ -18,7 +18,7 @@ Use a Google Form to collect player details before teams are formed. Link respon
 | Cricket strengths | Optional short answer | For example, opening batting or death bowling. |
 | CricHeroes profile link | Optional short answer | The player's shared profile link. An organiser checks it before publishing. |
 | Player photo | Optional file upload | Accept one image. Keep the original in the owner's Google Drive. An organiser reviews the image before clearing a copy for the site. |
-| Availability for tentative match dates | Required multiple choice grid | Use one row per match day and the choices **Available**, **Unavailable**, and **Unsure**. Keep answers in the private response sheet. |
+| Availability for tentative match dates | Required multiple choice grid | Use one row per match day and the choices **Available**, **Unavailable**, and **Unsure**. The sync can publish these answers for players already listed on the site. |
 | Comments or requests for organisers | Optional paragraph | Ask for suggestions, scheduling constraints, or requests the organisers should know about. Keep the comments private. |
 | Public profile permission | Required yes or no | “May we publish your display name, cricket details, optional CricHeroes link, and tournament stats on the public tournament website?” Keep submissions marked No in the private sheet. |
 | Public photo permission | Required yes or no | “If you supplied a photo, may we publish it on the public tournament website?” A player can register or have a public profile without supplying a photo. |
@@ -46,7 +46,7 @@ Google Forms file uploads require a Google sign-in and store uploads in the form
 
 Record **Unsure** separately in the private Sheet when reviewing counts, so organisers can follow up. If a match date or start time changes after responses come in, update the form and ask affected players to reconfirm their availability. Preview the form on a phone and test one submission and edit before sharing the responder link.
 
-The public player profile can display the single percentage from the `Availability` column when the player permits public display. Keep individual answers and scheduling notes in the private review sheet. If you calculate the figure from the date grid, the number marked **Available** divided by 14 gives the share of available dates for a complete response. For example, 10 available dates out of 14 is about 71%.
+The public profile shows overall availability from the `Availability` column and answers for the current match dates. If a response uses the original weekend checkboxes, the date-by-date display identifies the selected and unselected weekends. Keep scheduling notes and the response sheet private. If you calculate the figure from the date grid, the number marked **Available** divided by 14 gives the share of available dates for a complete response. For example, 10 available dates out of 14 is about 71%.
 
 ## Registration IDs and captains
 
@@ -65,7 +65,7 @@ Ajay and Varun use their confirmed form IDs. The other two captains have separat
 
 1. Create the form under the chosen organiser's Google account, add the questions above, and link **Responses** to a Google Sheet. Give Sheet access to the organising admins and leave **View results summary** off. Share the responder link with the player group. Manage Form and Sheet access separately if the admin list changes. [Link responses to Sheets](https://support.google.com/docs/answer/2917686) · [Google Forms responder settings](https://support.google.com/docs/answer/2839588)
 2. Keep the linked response tab as the private intake record. Use an **Approved profiles** tab with one row per player cleared for public display. Verify permissions, profile link, any photo, and possible duplicates. Copy the form-assigned ID and use the captain reconciliation above before applying an import. Confirm ambiguous matches with the player before merging entries that have similar names.
-3. Prepare a roster update using a method below. Publish the approved display name, cricket fields, profile URL, availability percentage, and local path of any separately approved photo. Keep contact details, day-by-day availability, comments, permission records, and private Drive links in the admin workflow. GitHub branches and pull requests in the public repository also contain publicly visible data.
+3. Prepare a roster update using a method below. Publish the approved display name, cricket fields, profile URL, availability percentage, and local path of any separately approved photo. Keep contact details, comments, permission records, and private Drive links in the admin workflow. The automatic workflow below refreshes overall and day-by-day availability for listed players. GitHub branches and pull requests in the public repository also contain publicly visible data.
 4. After team selection, set memberships in `data/team-players.json`. Change membership or captaincy there when the organisers announce an update. A public player profile can exist before an assignment is available.
 
 ## Registration announcement on Home
@@ -83,7 +83,7 @@ The **Player registration** announcement in `data/tournament.json` contains the 
    ```
 
 2. Copy the approved public fields after review. Use the form-assigned IDs and check any clashes with the current captain records. In `approved`, enter `Yes` once the organiser has verified public profile permission. `No`, `Pending`, and blank rows are skipped.
-3. Download the approved tab with **File → Download → Comma-separated values (.csv)**. Save it outside the Git repository, such as in Downloads. Only `id`, `name`, and `approved` are required. The importer accepts the `Availability` column and leaves it out of the public roster. It rejects other unexpected headers. [Google Sheets export options](https://support.google.com/docs/answer/9331167)
+3. Download the approved tab with **File → Download → Comma-separated values (.csv)**. Save it outside the Git repository, such as in Downloads. Only `id`, `name`, and `approved` are required. The importer accepts the `Availability` column and publishes the overall percentage. It rejects other unexpected headers. [Google Sheets export options](https://support.google.com/docs/answer/9331167)
 
 ### Fill the cricket fields
 
@@ -134,7 +134,7 @@ python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-respo
 
 Only a uniquely matched `Yes` entry in the approved file supplies approval for a missing or blank answer. It also supplies the ID for a new player. Add `--apply` after reviewing the preview. Unapproved or ambiguous rows stay pending, and an explicit **No** in the form remains in effect. If a player already has an auction placeholder and later opts in, verify the new permission against the organiser’s private ID mapping before replacing their placeholder.
 
-The raw import accepts the `Availability` percentage, playing role, cricket strengths, and supported CricHeroes profile links. The website displays the aggregate percentage on the individual player profile. Contact details, **Your suggestions or concerns**, individual availability answers, and private uploaded photo references stay in the response sheet.
+The CSV import accepts the `Availability` percentage, playing role, cricket strengths, and supported CricHeroes profile links. Day-by-day responses use the automatic workflow below. Keep contact details, suggestions, and private photo references in the response sheet.
 
 For committee contacts, ask each organiser which email address and WhatsApp number, if any, sponsors may see on the public Organisers page. Once confirmed, copy only those details into their `publicContact` entry in `data/tournament.json`. A shared public inbox or WhatsApp Business number can be added under `sponsorContact`.
 
@@ -144,14 +144,22 @@ For a player who supplied an upload and allowed public display, place one review
 
 ### Automatic publishing from Form Responses 1
 
-The [Apps Script](../scripts/sync_form_responses.gs) reads the private **Form Responses 1** tab and adds or refreshes public profiles in `data/players.json` on `main`. GitHub Pages deploys the update. This workflow uses the player’s choice in the form.
+The [Apps Script](../scripts/sync_form_responses.gs) reads the private **Form Responses 1** tab and adds or refreshes public profiles in `data/players.json` on `main`. GitHub Pages deploys the update. The form's profile choice controls whether the script adds a new public profile or refreshes cricket details. The script refreshes availability for players who are already listed regardless of form permission values.
 
 1. In Google Forms, add a **Yes / No** multiple-choice question titled **Publish my cricket profile on the public PPL website**. Explain that **Yes** publishes the player’s name, cricket role, proficiency, CricHeroes link and overall availability percentage. Make clear that selecting **No** still allows registration. The script also recognises **Yes** from the original permission column if it remains in a historical export.
 2. Keep the response spreadsheet private. Copy its ID from the URL between `/d/` and `/edit`. Sign in to a committee Google account that can read the sheet and start a standalone project at [Google Apps Script](https://script.google.com/home). Paste the contents of the project’s `.gs` file into the script editor and save. Keep the project private to the automation owner.
 3. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) for the site repository with **Contents: Read and write**. The account and token must be allowed to commit to `main`. In the Apps Script project, open **Project Settings → Script properties**. Add the spreadsheet ID as `PPL_SPREADSHEET_ID` and the token as `PPL_GITHUB_TOKEN`.
 4. Run `previewFormResponses` once and authorise access. The execution log reports how many profiles would be added and updated. After checking the counts, run `publishFormResponses`. When there are changes, the publish log gives the GitHub commit SHA. Check for that commit on `main` and verify the Players page after GitHub Pages deploys it. Add a time-driven trigger for `publishFormResponses` every 15 minutes. Use one trigger under the committee account that owns the project. [Apps Script installable triggers](https://developers.google.com/apps-script/guides/triggers/installable) · [GitHub contents API](https://docs.github.com/en/rest/repos/contents?apiversion=2022-11-28#create-or-update-file-contents)
 
-The script refreshes the cricket fields of a uniquely matched public player and keeps their existing ID, team, captain role, photo and stats. Blank or unsupported field values preserve existing values. New public players receive stable IDs. An organiser handles duplicate names, auction placeholders and any profile removal requests. Raw responses, contact details, comments, individual dates and Drive photo links stay in the spreadsheet.
+The script refreshes the cricket fields of a uniquely matched public player and keeps their existing ID, team, captain role, photo and stats. Blank or unsupported cricket fields preserve existing values. New public players receive stable IDs. An organiser handles duplicate names, auction placeholders and any profile removal requests. Raw responses, contact details, comments and Drive photo links stay in the spreadsheet.
+
+#### Public availability by match date
+
+Use the date grid titled **Availability for tentative match dates**. The script also understands a grid titled **Availability**. Use date rows such as `2027-01-16` or `Sat 16 Jan 2027`. The expected sheet header is `Availability for tentative match dates [Sat 16 Jan 2027]`. If fixtures change, update the relevant form rows and ask affected players to reconfirm. Answers are matched by the exact date they were given for.
+
+The sync uses `Available`, `Unavailable`, and `Unsure` when a player answered for a date directly. For the original **What weeks will you attend?** checkboxes, it moves each printed date to the closest named Saturday or Sunday in 2027. For example, the option labelled 5 February Saturday and 6 February Sunday maps to 6 and 7 February. Players see **Weekend selected** or **Weekend not selected** on the matching fixture dates. An explicit day answer takes precedence. Fixtures outside the original registration weekends, including the 7 March final, show **No public response** until an answer is collected for that date. The legacy CSV importer continues to import the overall percentage and preserves previously published date entries.
+
+Copy the updated Apps Script into the existing project and run `previewFormResponses` before the next publish. Reuse the existing script properties and trigger.
 
 ## Proposed JSON files
 

@@ -1,10 +1,56 @@
 import { element } from './site.js';
+import { cricketBadge, cricketDetail, formatAvailability, isAvailabilityPercent } from './player-details.js';
 import { loadRoster, playerPhoto, playerProfileUrl } from './roster.js';
 
-const availabilityFormat = new Intl.NumberFormat('en-IN', { style: 'percent', maximumFractionDigits: 2 });
+function participantMetric(label, value) {
+  const metric = element('div', { className: 'participant-metric' });
+  metric.append(element('dt', { text: label }), element('dd', { text: value }));
+  return metric;
+}
 
-function hasAvailability(value) {
-  return Number.isFinite(value) && value >= 0 && value <= 100;
+function categoryRow(label, total, count) {
+  const row = element('tr');
+  const heading = element('th', { attrs: { scope: 'row' } });
+  const cell = element('td');
+  const measure = element('div', { className: 'participant-count' });
+  const share = total ? count / total : 0;
+  measure.append(
+    element('span', { className: 'participant-count-bar', attrs: { 'aria-hidden': 'true', style: `--share: ${share * 100}%` } }),
+    element('span', { text: count }),
+  );
+  heading.append(label);
+  cell.append(measure);
+  row.append(heading, cell);
+  return row;
+}
+
+function renderBreakdown(players, kind, tableId, missingLabel) {
+  const counts = new Map();
+  for (const player of players) {
+    const [label] = cricketDetail(kind, player[kind]);
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  const ranked = [...counts].filter(([label]) => label)
+    .sort(([first, firstCount], [second, secondCount]) => secondCount - firstCount || first.localeCompare(second));
+  const rows = ranked.map(([label, count]) => categoryRow(cricketBadge(kind, label), players.length, count));
+  if (counts.has('') || !rows.length) {
+    rows.push(categoryRow(missingLabel, players.length, counts.get('') ?? 0));
+  }
+  document.getElementById(tableId).replaceChildren(...rows);
+}
+
+function renderSummary(players) {
+  const reported = players.map(({ availabilityPercent }) => availabilityPercent).filter(isAvailabilityPercent);
+  const available = reported.filter(percent => percent > 0).length;
+  const average = reported.length ? reported.reduce((sum, percent) => sum + percent, 0) / reported.length : null;
+  document.getElementById('player-summary-metrics').replaceChildren(
+    participantMetric('Participants listed', players.length),
+    participantMetric('Available for at least one date', available),
+    participantMetric(`Average availability (${reported.length} reported)`, formatAvailability(average) ?? 'Not recorded'),
+  );
+  renderBreakdown(players, 'role', 'player-summary-roles', 'Role not recorded');
+  renderBreakdown(players, 'proficiency', 'player-summary-strengths', 'Strength not recorded');
+  document.getElementById('players-summary').hidden = false;
 }
 
 function playerRow(player) {
@@ -24,14 +70,16 @@ function playerRow(player) {
     },
   }) : element('span', { text: player.name });
   details.append(name, element('span', { className: 'directory-player-id muted', text: player.id || 'ID pending' }));
+  const badges = element('div', { className: 'player-cricket-details' });
+  for (const kind of ['role', 'proficiency']) {
+    if (cricketDetail(kind, player[kind])[0]) badges.append(cricketBadge(kind, player[kind]));
+  }
+  if (badges.childElementCount) details.append(badges);
   identity.append(photo, details);
   heading.append(identity);
 
-  const percent = player.availabilityPercent;
-  const availability = hasAvailability(percent)
-    ? element('td', { text: availabilityFormat.format(percent / 100) })
-    : element('td', { text: 'Not recorded', className: 'muted' });
-  row.append(heading, availability);
+  const availability = formatAvailability(player.availabilityPercent);
+  row.append(heading, element('td', { text: availability ?? 'Not recorded', className: availability ? undefined : 'muted' }));
   return row;
 }
 
@@ -45,13 +93,7 @@ try {
   } else {
     message.textContent = 'Player profiles will appear here when published.';
   }
-  const available = players.filter(({ availabilityPercent }) =>
-    hasAvailability(availabilityPercent) && availabilityPercent > 0).length;
-  const participantLabel = available === 1 ? 'participant' : 'participants';
-  document.getElementById('players-summary').append(
-    element('strong', { text: `${available} available ${participantLabel}` }),
-    ` out of ${players.length} listed. Availability is based on at least one match date in the registration form.`,
-  );
+  renderSummary(players);
 } catch (error) {
   console.error(error);
   message.textContent = 'The player directory could not load. Refresh the page to try again.';

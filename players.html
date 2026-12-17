@@ -6,8 +6,8 @@
   <meta name="description" content="Browse the published player directory for Pratistha Premiere leaugue.">
   <meta name="theme-color" content="#142c23">
   <title>Players | Pratistha Premiere leaugue</title>
-  <link rel="stylesheet" href="css/site.css?v=20261217-2">
-  <script type="module" src="js/players.js?v=20261217-2"></script>
+  <link rel="stylesheet" href="css/site.css?v=participant-breakdown">
+  <script type="module" src="js/players.js?v=participant-breakdown"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -30,12 +30,32 @@
   <main id="content" class="container" tabindex="-1">
     <header class="page-intro">
       <h1 id="players-heading">Players</h1>
-      <p id="players-summary" class="players-summary" role="status"></p>
     </header>
-    <section class="section" aria-labelledby="players-heading">
+    <section id="players-summary" class="section players-summary" aria-labelledby="players-summary-heading" hidden>
+      <h2 id="players-summary-heading" class="section-heading">Participant summary</h2>
+      <dl id="player-summary-metrics" class="participant-metrics"></dl>
+      <div class="participant-breakdown">
+        <div class="table-scroll">
+          <table>
+            <caption>Cricketing roles</caption>
+            <thead><tr><th scope="col">Role</th><th scope="col">Players</th></tr></thead>
+            <tbody id="player-summary-roles"></tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption>Cricket strengths</caption>
+            <thead><tr><th scope="col">Strength</th><th scope="col">Players</th></tr></thead>
+            <tbody id="player-summary-strengths"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="players-directory-heading">
+      <h2 id="players-directory-heading" class="section-heading">Player directory</h2>
       <p id="players-message" class="empty-state" role="status">Loading players…</p>
-      <div id="players-directory" class="table-scroll" tabindex="0" role="region" aria-labelledby="players-heading" hidden>
-        <table class="players-table" aria-labelledby="players-heading">
+      <div id="players-directory" class="table-scroll" tabindex="0" role="region" aria-labelledby="players-directory-heading" hidden>
+        <table class="players-table" aria-labelledby="players-directory-heading">
           <thead>
             <tr>
               <th scope="col">Player</th>

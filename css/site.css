@@ -316,16 +316,72 @@ a { color: inherit; text-underline-offset: .22em; }
 .image-placeholder { display: grid; place-items: center; text-align: center; font-size: .86rem; }
 .player-card figcaption { padding: .5rem .6rem; font-size: .92rem; font-weight: 680; }
 
-.page-intro .players-summary:empty { margin: 0; }
-.players-summary strong { color: var(--ink); }
+.participant-metrics, .participant-breakdown {
+  display: grid;
+  gap: .75rem;
+}
+.participant-metrics { margin: 0 0 .75rem; }
+.participant-metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  padding: .6rem clamp(.75rem, 2.5vw, 1.15rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.participant-metric:first-child { border-color: var(--forest); background: var(--forest); color: var(--lime); }
+.participant-metric dt { font-size: .85rem; font-weight: 650; }
+.participant-metric dd {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 2.1rem);
+  font-weight: 740;
+  line-height: 1.2;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.participant-breakdown { align-items: start; }
+.participant-breakdown .table-scroll { min-width: 0; }
+.participant-breakdown table { table-layout: fixed; }
+.participant-breakdown caption { font-size: 1.08rem; }
+.participant-breakdown :where(th, td) { padding: .5rem clamp(.7rem, 2vw, 1rem); }
+.participant-breakdown thead { font-size: .85rem; }
+.participant-breakdown tbody th { font-weight: 620; overflow-wrap: anywhere; }
+.participant-breakdown :where(th, td):nth-child(2) { width: clamp(5rem, 28%, 9rem); text-align: right; }
+.participant-count { display: flex; align-items: center; gap: .55rem; font-variant-numeric: tabular-nums; }
+.participant-count-bar {
+  flex: 1;
+  height: .3rem;
+  border-radius: .5rem;
+  background: linear-gradient(to right, var(--green) var(--share), var(--soft-green) var(--share));
+}
+.participant-count > :last-child { min-width: 2ch; text-align: right; }
+.participant-breakdown .cricket-badge { gap: .5em; }
+.participant-breakdown .cricket-badge svg { color: var(--green); }
+
+@media (min-width: 37rem) {
+  .participant-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .participant-metric { flex-direction: column; padding-block: .8rem; }
+  .participant-metric dd { margin-top: auto; text-align: left; }
+}
+@media (min-width: 44rem) {
+  .participant-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .players-table :where(th, td) { padding: .6rem clamp(.55rem, 2vw, 1rem); vertical-align: middle; }
-.players-table :where(th, td):last-child { width: 30%; text-align: right; font-variant-numeric: tabular-nums; }
+.players-table :where(th, td):nth-child(2) { width: 30%; text-align: right; font-variant-numeric: tabular-nums; }
 .players-table td { font-size: .9rem; }
 .directory-player { display: flex; align-items: center; gap: .65rem; overflow-wrap: anywhere; }
 .directory-player-id { display: block; font-size: .8rem; font-weight: 400; }
 .directory-photo { flex: 0 0 2.5rem; }
 .directory-photo img { width: 100%; aspect-ratio: 1; border-radius: .45rem; object-fit: cover; background: var(--soft-green); }
 .directory-photo .image-placeholder { display: none; }
+.player-cricket-details { display: flex; flex-wrap: wrap; gap: .2rem .65rem; margin-top: .2rem; }
+.cricket-badge { display: inline-flex; align-items: center; gap: .3em; }
+.cricket-badge svg { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.player-cricket-details .cricket-badge { color: var(--green); font-size: .8rem; font-weight: 500; }
+.profile-availability p { margin-bottom: .7rem; }
 
 .profile-content, .profile-summary, .profile-overview { display: grid; gap: 1rem; }
 .profile-portrait { width: min(100%, 14rem); }
