@@ -451,5 +451,12 @@
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 100
+  },
+  {
+    "id": "player-51",
+    "name": "rahul ranbir",
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator",
+    "availabilityPercent": 100
   }
 ]
