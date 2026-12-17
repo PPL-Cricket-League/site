@@ -1342,5 +1342,29 @@
     },
     "role": "Team-player",
     "proficiency": "Inning-accumulator"
+  },
+  {
+    "id": "player-54",
+    "name": "RAHUL SATYA",
+    "availabilityPercent": 85.71,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-selected",
+      "2027-01-31": "weekend-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-selected",
+      "2027-02-21": "weekend-selected",
+      "2027-02-27": "weekend-not-selected",
+      "2027-02-28": "weekend-not-selected"
+    },
+    "role": "Batsman",
+    "proficiency": "Inning-accumulator",
+    "cricHeroesUrl": "https://chshare.link/player/eObU2G"
   }
 ]
