@@ -127,15 +127,18 @@ try {
     if (venue && googleMapsUrl.test(matchMapUrl) && !groundLinks.has(venue)) groundLinks.set(venue, matchMapUrl);
   }
 
-  const fixtures = matches
+  const fixtures = [...matches]
+    .sort((first, second) => {
+      const sectionOrder = Number(first.round !== "League") - Number(second.round !== "League");
+      return sectionOrder || `${first.date || '9999-12-31'}T${first.time || '24:00'}`
+        .localeCompare(`${second.date || '9999-12-31'}T${second.time || '24:00'}`);
+    })
     .map((match, index) => ({
       match,
       number: index + 1,
       mapUrl: googleMapsUrl.test(match.venueMapUrl) ? match.venueMapUrl : groundLinks.get(match.venue),
       alternateGround: Boolean(match.venue && standardGround && match.venue !== standardGround),
-    }))
-    .sort(({ match: first }, { match: second }) => `${first.date || '9999-12-31'}T${first.time || '24:00'}`
-      .localeCompare(`${second.date || '9999-12-31'}T${second.time || '24:00'}`));
+    }));
   const league = fixtures.filter(({ match }) => match.round === "League");
   const knockouts = fixtures.filter(({ match }) => match.round !== "League");
 
