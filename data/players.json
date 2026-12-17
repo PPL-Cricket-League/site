@@ -458,5 +458,12 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 100
+  },
+  {
+    "id": "player-52",
+    "name": "Sachin Bajaj",
+    "role": "Team-player",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/1249384/sachin-bajaj/matches",
+    "availabilityPercent": 14.29
   }
 ]
