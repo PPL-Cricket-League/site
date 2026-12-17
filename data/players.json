@@ -1366,5 +1366,29 @@
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/eObU2G"
+  },
+  {
+    "id": "player-55",
+    "name": "Ankit aggarwal",
+    "availabilityPercent": 28.57,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-selected",
+      "2027-01-24": "weekend-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-not-selected",
+      "2027-02-07": "weekend-not-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-not-selected",
+      "2027-02-28": "weekend-not-selected"
+    },
+    "role": "Bowler",
+    "proficiency": "Inning-accumulator",
+    "cricHeroesUrl": "https://chshare.link/player/cSdueT"
   }
 ]
