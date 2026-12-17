@@ -60,7 +60,7 @@ export function statusLabel(status) {
   const labels = {
     tbd: 'To be announced',
     tentative: 'Tentative',
-    scheduled: 'Scheduled',
+    scheduled: 'To be played',
     completed: 'Completed',
     postponed: 'Postponed',
     abandoned: 'Abandoned',

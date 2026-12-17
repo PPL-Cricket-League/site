@@ -1,4 +1,4 @@
-import { element, formatDate, formatTime, formatWeekday, loadTournament, matchTitle, statusLabel } from "./site.js?v=20261208-2";
+import { element, formatDate, formatTime, formatWeekday, loadTournament, matchTitle, statusLabel } from "./site.js?v=fixture-status";
 
 const scheduleContent = document.querySelector("#schedule-content");
 const googleMapsUrl = /^https:\/\/(?:www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)/;
