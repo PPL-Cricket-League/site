@@ -49,7 +49,7 @@ Use the [direct Google Forms publishing setup](docs/player-intake-plan.md#automa
 
 Rename placeholder teams in `data/tournament.json`. Add or edit each player in `data/players.json`. The Players directory lists all published entries, including players awaiting a team. Teams groups entries by `teamId`. Both pages link to individual profiles, such as `player.html?id=player-01`.
 
-The Players directory links to the player's public CricHeroes profile when available and to the organisers otherwise. Keep registration phone numbers and email addresses in the private response sheet.
+The Players directory shows each player's name, photo, ID, and published availability percentage. Select a player's name to open their profile. The availability count includes players who reported being available for at least one match date on the registration form. Keep registration phone numbers and email addresses in the private response sheet.
 
 - Give each player a unique `id` such as `player-01` and keep it when their name or team changes. Set `teamId` to `team-1` through `team-4`, or `null` while the player awaits team assignment.
 - Upload a compressed photo or profile screenshot to `images/players/` using **Add file → Upload files** in GitHub. Use its exact path in `image` and describe the image in `alt`. Use photos and screenshots cleared for the public site.
