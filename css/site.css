@@ -155,27 +155,70 @@ a { color: inherit; text-underline-offset: .22em; }
 .table-scroll tbody tr:last-child :where(th, td) { border-bottom: 0; }
 .table-scroll caption { padding: .85rem 1rem; text-align: left; font-weight: 720; }
 
-.schedule-info {
+.schedule-time-zone { margin-bottom: .85rem; font-size: .9rem; }
+.schedule-venue-notice {
   display: flex;
   flex-wrap: wrap;
-  gap: .3rem 1.1rem;
-  margin-bottom: 1.1rem;
-  font-size: .9rem;
+  align-items: baseline;
+  gap: .4rem 1.25rem;
+  margin-bottom: clamp(1.35rem, 3vw, 2.3rem);
+  padding: .85rem 1.1rem;
+  border: 1px solid #e3cfac;
+  border-inline-start: .3rem solid #a86025;
+  border-radius: .65rem;
+  background: #fcf0d9;
 }
-.fixture-table { min-width: 34rem; font-size: .94rem; }
-.fixture-table :where(th, td) { padding: .65rem .75rem; vertical-align: top; }
-.fixture-table thead th { white-space: nowrap; }
-.fixture-table tbody tr:nth-child(even) { background: #f9faf5; }
-.fixture-table tbody tr:target { background: var(--soft-green); }
-.fixture-date, .fixture-times { white-space: nowrap; }
-.fixture-matchup { min-width: 8rem; }
-.fixture-note { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
-.fixture-result { margin-top: .25rem; }
-.fixture-scroll-hint { display: none; margin-bottom: 1rem; font-size: .85rem; }
+.schedule-venue-notice h2 { font-size: 1rem; color: #714624; }
+.schedule-venue-notice ul { margin: 0; padding: 0; list-style: none; }
+.schedule-venue-notice li { display: flex; flex-wrap: wrap; gap: .1rem .8rem; }
+.schedule-venue-notice li + li { margin-top: .35rem; }
+.schedule-rules-link { margin: -.35rem 0 .85rem; font-size: .94rem; }
 
-@media (max-width: 36rem) {
-  .fixture-scroll-hint { display: block; }
-  .fixture-table :where(th, td) { padding-inline: .55rem; }
+.fixture-table { font-size: .94rem; }
+.fixture-table :where(th, td) { padding: .7rem clamp(.55rem, 1.5vw, 1rem); vertical-align: top; }
+.fixture-table thead { background: var(--forest); color: var(--surface); }
+.fixture-table tbody tr:nth-child(even) { background: #f9faf5; }
+.fixture-table tbody tr.fixture-alternate-ground { background: #fcf0d9; }
+.fixture-alternate-ground .fixture-date { box-shadow: inset .25rem 0 #a86025; }
+.fixture-table tbody tr:target { outline: 2px solid #a86025; outline-offset: -2px; }
+.fixture-date, .fixture-times { white-space: nowrap; }
+.fixture-matchup, .fixture-venue, .fixture-result { overflow-wrap: anywhere; }
+.fixture-matchup { width: 25%; }
+.fixture-venue { width: 27%; }
+.fixture-note, .fixture-mobile-label { color: var(--muted); font-size: .8rem; font-weight: 400; }
+.fixture-note, .fixture-ground-note { display: block; }
+.fixture-ground-note { margin-top: .2rem; color: #714624; font-size: .8rem; font-weight: 700; }
+.fixture-mobile-label { display: none; }
+.fixture-result { margin-top: .25rem; }
+
+@media (max-width: 43.99rem) {
+  .fixture-table, .fixture-table tbody { display: block; }
+  .fixture-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .fixture-table tbody tr {
+    display: grid;
+    grid-template-areas: "date status" "match match" "times venue";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: .55rem .85rem;
+    padding: .8rem;
+  }
+  .fixture-table tbody tr + tr { border-top: 1px solid var(--line); }
+  .fixture-table tbody :where(th, td) { width: auto; min-width: 0; padding: 0; border: 0; }
+  .fixture-date { grid-area: date; white-space: normal; }
+  .fixture-matchup { grid-area: match; font-size: 1.02rem; }
+  .fixture-times { grid-area: times; }
+  .fixture-venue { grid-area: venue; }
+  .fixture-status { grid-area: status; justify-self: end; text-align: right; }
+  .fixture-alternate-ground { box-shadow: inset .25rem 0 #a86025; }
+  .fixture-alternate-ground .fixture-date { box-shadow: none; }
+  .fixture-mobile-label { display: block; }
 }
 
 .home-main { padding-top: clamp(1rem, 3.5vw, 2.5rem); }

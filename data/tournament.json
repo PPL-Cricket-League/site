@@ -28,6 +28,7 @@
     }
   ],
   "timeZone": "Asia/Kolkata",
+  "mainVenue": "HowZzatt Sports Cricket Ground -2",
   "venueMapUrl": "https://www.google.com/maps/place/HowZzatt+Sports+Cricket+Ground+-2/@28.5784122,77.4230421,769m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390cef0045458d9b:0x5a4fcb5424031557!8m2!3d28.5784122!4d77.4230421!16s%2Fg%2F11n9ycmxgr?entry=ttu",
   "teams": [
     { "id": "team-1", "name": "Team 1" },
