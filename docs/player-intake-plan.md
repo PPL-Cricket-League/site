@@ -126,6 +126,8 @@ python scripts/import_approved_players.py "$env:USERPROFILE\Downloads\form-respo
 
 The raw export has no player ID column. Legacy exports use the original public-display answer. **Yes** permits an update to a uniquely matched player. **No** keeps a matched player as an auction placeholder with their ID and registration status.
 
+For current exports, use `--form-responses --contact-identity` to run the same email and phone matching as the live sync. This mode requires Node.js. If the Apps Script already has saved contact links, pass a private export of its **Private Player Identities** tab via `--identity-csv`. The preview prints only public IDs and the number needing identity review.
+
 For a newer export with the permission column missing or blank, record verified public-display permission in the private **Approved profiles** tab. Export that tab and pass both CSVs to the importer.
 
 ```powershell
@@ -151,7 +153,7 @@ The [Apps Script](../scripts/sync_form_responses.gs) reads the private **Form Re
 3. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) for the site repository with **Contents: Read and write**. The account and token must be allowed to commit to `main`. In the Apps Script project, open **Project Settings → Script properties**. Add the spreadsheet ID as `PPL_SPREADSHEET_ID` and the token as `PPL_GITHUB_TOKEN`.
 4. Run `previewFormResponses` once and authorise access. The execution log reports how many profiles would be added and updated. After checking the counts, run `publishFormResponses`. When there are changes, the publish log gives the GitHub commit SHA. Check for that commit on `main` and verify the Players page after GitHub Pages deploys it. Add a time-driven trigger for `publishFormResponses` every 15 minutes. Use one trigger under the committee account that owns the project. [Apps Script installable triggers](https://developers.google.com/apps-script/guides/triggers/installable) · [GitHub contents API](https://docs.github.com/en/rest/repos/contents?apiversion=2022-11-28#create-or-update-file-contents)
 
-The script refreshes the cricket fields of a uniquely matched public player and keeps their existing ID, team, captain role, photo and stats. Blank or unsupported cricket fields preserve existing values. New public players receive stable IDs. An organiser handles duplicate names, auction placeholders and any profile removal requests. Raw responses, contact details, comments and Drive photo links stay in the spreadsheet.
+The script matches submissions by email or phone and keeps existing player IDs, team assignments, captain roles, photos and stats. It records the links between contact details and public player IDs in the **Private Player Identities** tab of the response spreadsheet. During the first sync it uses unique profile links and unambiguous names to link older roster entries. A contact conflict is skipped and counted in the preview for organiser review. Distinct contacts can have the same public name and receive separate player IDs. Keep the response spreadsheet and identity tab private. Blank or unsupported cricket fields preserve existing values.
 
 #### Public availability by match date
 

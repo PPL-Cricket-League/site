@@ -2,6 +2,8 @@ from collections import Counter
 from unicodedata import normalize
 from uuid import uuid4
 
+from .player_identity import contact_digest, contact_keys
+
 OPENING_BID = 10_000
 
 
@@ -28,7 +30,7 @@ def available_players(state, catalog):
     return [player for player in auction_pool(state, catalog) if player["id"] not in sold]
 
 
-def add_player(state, catalog, details):
+def add_player(state, details, registered):
     if state["phase"] not in ("ready", "open"):
         raise AuctionError("Reopen the auction before adding a player.")
     raw_name = details.get("name")
@@ -38,13 +40,18 @@ def add_player(state, catalog, details):
     availability = details.get("availabilityPercent")
     if type(availability) not in (int, float) or not 0 <= availability <= 100:
         raise AuctionError("Enter an availability percentage between 0 and 100.")
-    if any(
-        " ".join(normalize("NFKC", player["name"]).split()).casefold() == name.casefold()
-        for player in catalog["assigned"] + auction_pool(state, catalog)
-    ):
-        raise AuctionError("This name is already listed. Select the existing player or add a middle name to distinguish them.")
+    email, phone = details.get("email"), details.get("phone")
+    keys = contact_keys(email, phone)
+    if (not keys or (email and not any(key.startswith("email:") for key in keys))
+            or (phone and not any(key.startswith("phone:") for key in keys))):
+        raise AuctionError("Enter a valid email address or phone number. Use a country code for international numbers.")
+    digests = [contact_digest(key) for key in keys]
+    if any(digest in registered or digest in state.get("manualContacts", {}) for digest in digests):
+        raise AuctionError("A player already uses that email or phone number. Select their existing auction entry.")
+    player_id = f"manual-{uuid4().hex}"
+    state.setdefault("manualContacts", {}).update(dict.fromkeys(digests, player_id))
     state.setdefault("manualPlayers", []).append({
-        "id": f"manual-{uuid4().hex}", "name": name, "availabilityPercent": availability, "manualEntry": True,
+        "id": player_id, "name": name, "availabilityPercent": availability, "manualEntry": True,
     })
 
 

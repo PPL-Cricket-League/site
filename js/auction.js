@@ -17,13 +17,28 @@ let snapshot;
 let token;
 let busy = false;
 let chosenPlayer = '';
+let duplicateNames = new Set();
+
+function nameKey(name) {
+  return name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function playerReference(player) {
+  return player.manualEntry ? player.id.slice(0, 15) : player.id;
+}
 
 function setStatus(text) {
   if (status.textContent !== text) status.textContent = text;
 }
 
 function playerLink(player) {
-  return element('a', { text: player.name, className: 'text-link', attrs: { href: playerProfileUrl(player.id) } });
+  const link = element('a', { text: player.name, className: 'text-link', attrs: { href: playerProfileUrl(player.id) } });
+  if (!duplicateNames.has(nameKey(player.name))) return link;
+  const identified = document.createDocumentFragment();
+  identified.append(link, element('span', {
+    text: `Same name · ${playerReference(player)}`, className: 'auction-name-alert',
+  }));
+  return identified;
 }
 
 function report(text) {
@@ -78,7 +93,10 @@ function renderHistory(players, names) {
   const unsold = get('auction-unsold');
   const passed = Object.keys(state.unsold).filter((id) => id !== state.active?.playerId);
   unsold.hidden = passed.length === 0;
-  unsold.textContent = passed.length ? `Unsold players · ${passed.map((id) => players.get(id).name).join(', ')}` : '';
+  unsold.textContent = passed.length ? `Unsold players · ${passed.map((id) => {
+    const player = players.get(id);
+    return duplicateNames.has(nameKey(player.name)) ? `${player.name} (${playerReference(player)})` : player.name;
+  }).join(', ')}` : '';
   if (!state.sales.length) {
     history.replaceChildren(element('p', { className: 'empty-state', text: 'Confirmed sales will appear here.' }));
     return;
@@ -193,7 +211,10 @@ function renderControls() {
     const players = state.players.filter((player) => available.has(player.id)).sort((a, b) => a.name.localeCompare(b.name));
     select.append(placeholder);
     for (const player of players) {
-      const reference = player.manualEntry ? formatAvailability(player.availabilityPercent) : player.id;
+      const duplicate = duplicateNames.has(nameKey(player.name));
+      const reference = duplicate
+        ? `Same name · ${playerReference(player)}`
+        : player.manualEntry ? formatAvailability(player.availabilityPercent) : player.id;
       const label = `${player.name} · ${reference}${state.unsold[player.id] ? ' · Unsold' : ''}`;
       select.append(element('option', { text: label, attrs: { value: player.id } }));
     }
@@ -235,6 +256,12 @@ function accept(result) {
   if (snapshot === serialized) return;
   snapshot = serialized;
   state = result;
+  const counts = new Map();
+  for (const player of result.players) {
+    const key = nameKey(player.name);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  duplicateNames = new Set([...counts].filter(([, count]) => count > 1).map(([key]) => key));
   get('auction-organiser').hidden = false;
   renderPublic();
   renderControls();
@@ -317,7 +344,9 @@ manualForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const name = get('auction-player-name').value.trim();
   const availabilityPercent = get('auction-player-availability').valueAsNumber;
-  if (await act('add-player', undefined, { name, availabilityPercent })) {
+  const email = get('auction-player-email').value.trim();
+  const phone = get('auction-player-phone').value.trim();
+  if (await act('add-player', undefined, { name, availabilityPercent, email, phone })) {
     manualForm.reset();
     report(`${name} was added to the auction pool.`);
     get('auction-player-name').focus();

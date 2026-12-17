@@ -9,6 +9,7 @@ from wsgiref.util import setup_testing_defaults
 
 from .auction import create_app
 from .auction_state import next_bid
+from .player_identity import contact_digest
 
 
 class AuctionTest(unittest.TestCase):
@@ -115,19 +116,21 @@ class AuctionTest(unittest.TestCase):
 
     def test_manual_player_pool_validation_and_sale(self):
         self.catalog["pool"].pop()
-        manual = {"name": "  Arjun   Das ", "availabilityPercent": 75.5}
+        manual = {"name": "  Arjun   Das ", "availabilityPercent": 75.5, "email": "arjun@example.test"}
         self.action("add-player", expected=401, player=manual)
         self.sign_in()
         self.action("add-player", expected=422, player={**manual, "availabilityPercent": 101})
-        self.action("add-player", expected=422, player={**manual, "name": "Captain 1"})
+        self.action("add-player", expected=422, player={**manual, "email": "", "phone": "invalid"})
         result = self.action("add-player", player=manual)
         self.assertEqual(result["poolShortfall"], 0)
         player_id = result["players"][-1]["id"]
         self.assertEqual(result["players"][-1]["name"], "Arjun Das")
-        self.action("add-player", expected=422, player={**manual, "name": "ARJUN DAS"})
+        self.action("add-player", expected=422, player={**manual, "name": "Different Name", "email": "ARJUN@example.test"})
         self.action("open")
         self.action("nominate", player_id)
-        self.action("add-player", player={"name": "Jay Shah", "availabilityPercent": 0})
+        same_name = {"name": "Arjun Das", "availabilityPercent": 0, "phone": "08234567890"}
+        self.action("add-player", player=same_name)
+        self.action("add-player", expected=422, player={**same_name, "phone": "+91 82345 67890"})
         self.action("bid", "team-3")
         sale = self.action("sold")
         self.assertEqual(sale["sales"][0]["playerId"], player_id)
@@ -136,6 +139,17 @@ class AuctionTest(unittest.TestCase):
         players = {entry["id"]: entry for entry in self.request()["players"]}
         self.assertEqual(players[player_id]["availabilityPercent"], 75.5)
         self.assertTrue(players[player_id]["manualEntry"])
+        self.assertNotIn("arjun@example.test", json.dumps(self.request()))
+        self.assertNotIn("8234567890", json.dumps(self.request()))
+
+    def test_manual_add_rejects_registered_contacts(self):
+        with patch("server.auction.registered_contacts", return_value={
+            contact_digest("phone:+918234567890"),
+        }):
+            self.sign_in()
+            self.action("add-player", expected=422, player={
+                "name": "Existing registration", "availabilityPercent": 75, "phone": "+91 82345 67890",
+            })
 
     def test_increment_uses_current_bid(self):
         for current, following in [(90_000, 110_000), (100_000, 120_000), (110_000, 140_000),

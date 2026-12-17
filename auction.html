@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#142c23">
   <title>Player auction | PPL5</title>
   <link rel="stylesheet" href="css/site.css?v=tournament-nav">
-  <link rel="stylesheet" href="css/auction.css?v=squad-cards">
-  <script type="module" src="js/auction.js?v=manual-roster"></script>
+  <link rel="stylesheet" href="css/auction.css?v=player-identity">
+  <script type="module" src="js/auction.js?v=player-identity"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -72,6 +72,7 @@
       <div id="auction-controls" hidden></div>
       <details id="auction-manual-player" class="auction-manual-player" hidden>
         <summary>Add player manually</summary>
+        <p class="muted" id="auction-contact-note">Enter at least one contact detail for the private identity check.</p>
         <form id="auction-player-form">
           <fieldset class="auction-player-fields">
             <label for="auction-player-name">Public player name
@@ -79,6 +80,12 @@
             </label>
             <label for="auction-player-availability">Availability (%)
               <input id="auction-player-availability" name="availability" type="number" min="0" max="100" step="0.01" required>
+            </label>
+            <label for="auction-player-email">Email
+              <input id="auction-player-email" name="email" type="email" maxlength="254" aria-describedby="auction-contact-note">
+            </label>
+            <label for="auction-player-phone">Phone
+              <input id="auction-player-phone" name="phone" type="tel" maxlength="32" aria-describedby="auction-contact-note">
             </label>
             <button class="button button-outline" type="submit">Add to auction pool</button>
           </fieldset>

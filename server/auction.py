@@ -13,6 +13,7 @@ from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 
 from .auction_state import AuctionError, add_player, apply_action, public_state
+from .player_identity import registered_contacts
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "/api/auction"
@@ -175,7 +176,7 @@ def update(environ, db_path, password, route, data):
             details = data.get("player")
             if not isinstance(details, dict):
                 raise RequestError("400 Bad Request", "Enter the player's name and availability.")
-            add_player(state, player_catalog, details)
+            add_player(state, details, registered_contacts(ROOT))
         else:
             apply_action(state, player_catalog, action, target)
         state["revision"] += 1

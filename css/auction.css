@@ -14,6 +14,17 @@
 .auction-player-name, .auction-price { font-size: clamp(1.4rem, 4vw, 2.15rem); font-weight: 760; }
 .auction-leading { border-top: 1px solid #50715f; padding-top: 1rem; }
 .auction-leading p + p { margin-top: .2rem; }
+.auction-name-alert {
+  display: inline-block;
+  margin-inline-start: .45rem;
+  padding: .15rem .45rem;
+  border-radius: .35rem;
+  color: #59401a;
+  background: #fcf0d8;
+  font-size: .76rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
 
 .auction-teams {
   display: grid;
