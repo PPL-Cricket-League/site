@@ -1,6 +1,11 @@
 import { element, loadTournament, safeLocalImage } from './site.js';
 
 const playersUrl = new URL('../data/players.json', import.meta.url);
+const placeholderPhotos = [
+  'images/players/placeholder-bat-and-ball.jpg',
+  'images/players/placeholder-helmet.jpg',
+  'images/players/placeholder-stumps.jpg',
+];
 
 export async function loadRoster(tournament = loadTournament()) {
   const [{ teams }, response] = await Promise.all([tournament, fetch(playersUrl, { cache: 'no-cache' })]);
@@ -32,15 +37,30 @@ export function cricHeroesLink(value) {
   return null;
 }
 
-export function playerPhoto(player, loading) {
-  const placeholder = element('p', { text: 'Photo unavailable', className: 'image-placeholder' });
-  const path = safeLocalImage(player.image);
-  if (!path) return placeholder;
+function placeholderPhoto(player) {
+  // A stable hash spreads the placeholders across players and keeps each player's choice consistent.
+  let hash = 2166136261;
+  for (const character of String(player.id || player.name || '')) {
+    hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
+  }
+  return placeholderPhotos[(hash >>> 0) % placeholderPhotos.length];
+}
 
+export function playerPhoto(player, loading) {
+  const path = safeLocalImage(player.image);
   const image = element('img', {
-    attrs: { alt: player.alt || `Photo of ${player.name}`, loading, decoding: 'async' },
+    attrs: { alt: path ? player.alt || `Photo of ${player.name}` : '', loading, decoding: 'async' },
   });
-  image.addEventListener('error', () => image.replaceWith(placeholder), { once: true });
-  image.src = path;
+  let showingPlaceholder = !path;
+  image.addEventListener('error', () => {
+    if (showingPlaceholder) {
+      image.replaceWith(element('p', { text: 'Photo unavailable', className: 'image-placeholder' }));
+      return;
+    }
+    showingPlaceholder = true;
+    image.alt = '';
+    image.src = placeholderPhoto(player);
+  });
+  image.src = path || placeholderPhoto(player);
   return image;
 }
