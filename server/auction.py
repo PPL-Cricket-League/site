@@ -22,7 +22,7 @@ API = "/api/auction"
 SESSION_SECONDS = 12 * 60 * 60
 LOGIN_WINDOW = 5 * 60
 LOGIN_ATTEMPTS = 8
-VIEWER_LEASE_SECONDS = 45
+VIEWER_LEASE_SECONDS = 135
 VIEWER_ID = re.compile(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}")
 INITIAL_STATE = '{"revision":0,"phase":"ready","active":null,"sales":[],"unsold":{}}'
 

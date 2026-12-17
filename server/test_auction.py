@@ -10,7 +10,7 @@ from unittest.mock import patch
 from uuid import uuid4
 from wsgiref.util import setup_testing_defaults
 
-from .auction import create_app
+from .auction import VIEWER_LEASE_SECONDS, create_app
 from .auction_state import next_bid
 from .player_identity import contact_digest
 
@@ -210,11 +210,11 @@ class AuctionTest(unittest.TestCase):
             self.assertEqual(self.action("nominate", "test-0")["active"]["playerId"], "test-0")
             self.assertEqual(self.request("/organiser")["active"]["playerId"], "test-0")
             self.token = None
-            clock.return_value += 30
+            clock.return_value = now + 90  # The viewer missed one 45-second poll.
             self.assertEqual(self.request(viewer=first)["viewership"]["count"], 1)
-            clock.return_value += 16
+            clock.return_value = now + VIEWER_LEASE_SECONDS
             self.request(viewer=second, expected=429)
-            clock.return_value += 30
+            clock.return_value = now + 90 + VIEWER_LEASE_SECONDS
             self.assertEqual(self.request(viewer=second)["viewership"]["count"], 1)
 
     def test_concurrent_spectators_cannot_exceed_limit(self):

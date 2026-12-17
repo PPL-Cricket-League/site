@@ -1,4 +1,4 @@
-import { auctionRequest, SPECTATOR_REFRESH_MS } from './auction-api.js?v=viewer-limit';
+import { auctionRequest, SPECTATOR_REFRESH_MS } from './auction-api.js?v=45s-spectators';
 import { availabilitySummary, formatAvailability } from './player-details.js?v=manual-roster';
 import { playerProfileUrl } from './roster.js?v=manual-roster';
 import { element } from './site.js';
@@ -27,7 +27,6 @@ let token;
 let busy = false;
 let chosenPlayer = '';
 let duplicateNames = new Set();
-let atCapacity = false;
 let pollTimer;
 let contactPlayer;
 let contactRequest = 0;
@@ -344,7 +343,6 @@ function hideAuction() {
 
 function accept({ viewership: audience, ...result }) {
   if (state && result.revision < state.revision) return;
-  atCapacity = false;
   if (audience || result.phase !== 'open') showViewership(audience);
   setStatus(phaseLabels[result.phase]);
   const serialized = JSON.stringify(result);
@@ -380,10 +378,9 @@ async function refresh() {
   } catch (error) {
     if (currentToken !== token) return false;
     if (error.code === 'viewer_limit') {
-      atCapacity = true;
       hideAuction();
       showViewership(error.viewership);
-      setStatus('The live auction is full. We’ll check again in 30 seconds.');
+      setStatus(`The live auction is full. We’ll check again in ${SPECTATOR_REFRESH_MS / 1000} seconds.`);
       renderControls();
     } else if (error.status === 401 && currentToken) {
       token = undefined;
@@ -491,7 +488,7 @@ contactForm.addEventListener('submit', async (event) => {
 async function poll() {
   window.clearTimeout(pollTimer);
   if (await refresh()) {
-    const delay = token ? 2500 : atCapacity ? 2 * SPECTATOR_REFRESH_MS : SPECTATOR_REFRESH_MS;
+    const delay = token ? 2500 : SPECTATOR_REFRESH_MS;
     pollTimer = window.setTimeout(poll, delay);
   }
 }

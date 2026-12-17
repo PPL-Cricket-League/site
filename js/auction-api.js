@@ -2,7 +2,7 @@ const configUrl = new URL('../data/auction.json', import.meta.url);
 const localHosts = ['localhost', '127.0.0.1', '[::1]'];
 let endpoint;
 
-export const SPECTATOR_REFRESH_MS = 15_000;
+export const SPECTATOR_REFRESH_MS = 45_000;
 
 export function auctionEndpoint() {
   endpoint ??= fetch(configUrl, { cache: 'no-cache' }).then(async (response) => {

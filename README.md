@@ -18,9 +18,9 @@ Use the preview URL so the pages can request the tournament and player data over
 
 **Auction** in the site navigation shows the current lot, team purses and confirmed results. Use **Organiser access** at the top of the Auction page or bookmark `auction.html?view=organiser` to sign in directly. The organiser page opens without requesting a spectator seat. Confirmed sales and reversals also update the Teams page.
 
-The public Auction page refreshes every 15 seconds. The Teams page loads confirmed assignments when opened or when you select **Refresh squads**. The organiser sees the result of each action as soon as the API confirms it.
+The public Auction page refreshes every 45 seconds. The Teams page loads confirmed assignments when opened or when you select **Refresh squads**. The organiser sees the result of each action as soon as the API confirms it.
 
-During live bidding, the auction page shows the number of active spectator sessions. Set `viewerLimit` in `data/auction.json` for the API host to change the default of 50. A seat expires after 45 seconds without a refresh. When the live feed is full, new spectators see a capacity message and retry every 30 seconds. Organiser sessions bypass the cap, and confirmed rosters and final auction history stay publicly available.
+During live bidding, the auction page shows the number of active spectator sessions. Set `viewerLimit` in `data/auction.json` for the API host to change the default of 50. A seat expires after 135 seconds without a refresh. When the live feed is full, new spectators see a capacity message and retry every 45 seconds. Organiser sessions bypass the cap, and confirmed rosters and final auction history stay publicly available.
 
 For a local preview, run these commands from the repository root in PowerShell. Use a temporary password of at least 12 characters.
 
