@@ -330,10 +330,10 @@
       "2027-01-31": "weekend-not-selected",
       "2027-02-06": "weekend-not-selected",
       "2027-02-07": "weekend-not-selected",
-      "2027-02-13": "weekend-not-selected",
-      "2027-02-14": "weekend-not-selected",
-      "2027-02-20": "weekend-selected",
-      "2027-02-21": "weekend-selected",
+      "2027-02-13": "weekend-selected",
+      "2027-02-14": "weekend-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
       "2027-02-27": "weekend-not-selected",
       "2027-02-28": "weekend-not-selected"
     }
