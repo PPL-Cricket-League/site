@@ -21,6 +21,16 @@ export function isAvailabilityPercent(value) {
   return Number.isFinite(value) && value >= 0 && value <= 100;
 }
 
+export function availabilitySummary(players) {
+  const reported = players.map(({ availabilityPercent }) => availabilityPercent).filter(isAvailabilityPercent);
+  const average = reported.length ? reported.reduce((sum, percent) => sum + percent, 0) / reported.length : null;
+  return {
+    reportedCount: reported.length,
+    average,
+    probablePool: average === null && players.length > 0 ? null : Math.round(players.length * (average ?? 0) / 100),
+  };
+}
+
 export function formatAvailability(value) {
   return isAvailabilityPercent(value) ? percentFormat.format(value / 100) : null;
 }

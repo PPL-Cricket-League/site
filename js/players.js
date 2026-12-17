@@ -1,6 +1,7 @@
 import { element } from './site.js';
-import { cricketBadge, cricketDetail, formatAvailability, isAvailabilityPercent } from './player-details.js';
-import { loadRoster, playerPhoto, playerProfileUrl } from './roster.js';
+import { availabilitySummary, cricketBadge, cricketDetail, formatAvailability } from './player-details.js?v=manual-roster';
+import { applyAuctionRoster, loadRoster, playerPhoto, playerProfileUrl } from './roster.js?v=manual-roster';
+import { auctionRequest } from './auction-api.js';
 
 function participantMetric(label, value) {
   const metric = element('div', { className: 'participant-metric' });
@@ -40,15 +41,11 @@ function renderBreakdown(players, kind, tableId, missingLabel) {
 }
 
 function renderSummary(players) {
-  const reported = players.map(({ availabilityPercent }) => availabilityPercent).filter(isAvailabilityPercent);
-  const average = reported.length ? reported.reduce((sum, percent) => sum + percent, 0) / reported.length : null;
-  const probablePool = average === null && players.length > 0
-    ? 'Not recorded'
-    : Math.round(players.length * (average ?? 0) / 100);
+  const { reportedCount, average, probablePool } = availabilitySummary(players);
   document.getElementById('player-summary-metrics').replaceChildren(
     participantMetric('Participants listed', players.length),
-    participantMetric('Probable pool size', probablePool),
-    participantMetric(`Average availability (${reported.length} reported)`, formatAvailability(average) ?? 'Not recorded'),
+    participantMetric('Probable pool size', probablePool ?? 'Not recorded'),
+    participantMetric(`Average availability (${reportedCount} reported)`, formatAvailability(average) ?? 'Not recorded'),
   );
   renderBreakdown(players, 'role', 'player-summary-roles', 'Role not recorded');
   renderBreakdown(players, 'proficiency', 'player-summary-strengths', 'Strength not recorded');
@@ -71,7 +68,8 @@ function playerRow(player) {
       'aria-label': player.auctionOnly ? `${player.name}, ${player.id}` : null,
     },
   }) : element('span', { text: player.name });
-  details.append(name, element('span', { className: 'directory-player-id muted', text: player.id || 'ID pending' }));
+  const reference = player.manualEntry ? 'Auction entry' : player.id || 'ID pending';
+  details.append(name, element('span', { className: 'directory-player-id muted', text: reference }));
   const badges = element('div', { className: 'player-cricket-details' });
   for (const kind of ['role', 'proficiency']) {
     if (cricketDetail(kind, player[kind])[0]) badges.append(cricketBadge(kind, player[kind]));
@@ -87,7 +85,8 @@ function playerRow(player) {
 
 const message = document.getElementById('players-message');
 try {
-  const { players } = await loadRoster();
+  const [roster, auction] = await Promise.all([loadRoster(), auctionRequest().catch(() => null)]);
+  const players = applyAuctionRoster(roster.players, auction);
   if (players.length) {
     document.getElementById('players-rows').replaceChildren(...players.map(playerRow));
     document.getElementById('players-directory').hidden = false;

@@ -1,0 +1,172 @@
+from collections import Counter
+from unicodedata import normalize
+from uuid import uuid4
+
+OPENING_BID = 10_000
+
+
+class AuctionError(Exception):
+    pass
+
+
+def next_bid(active):
+    if not active["bids"]:
+        return OPENING_BID
+    current = active["bids"][-1]["amount"]
+    for threshold, increment in ((100_000, 20_000), (220_000, 30_000), (500_000, 40_000)):
+        if current <= threshold:
+            return current + increment
+    return current + 50_000
+
+
+def auction_pool(state, catalog):
+    return catalog["pool"] + state.get("manualPlayers", [])
+
+
+def available_players(state, catalog):
+    sold = {sale["playerId"] for sale in state["sales"]}
+    return [player for player in auction_pool(state, catalog) if player["id"] not in sold]
+
+
+def add_player(state, catalog, details):
+    if state["phase"] not in ("ready", "open"):
+        raise AuctionError("Reopen the auction before adding a player.")
+    raw_name = details.get("name")
+    name = " ".join(normalize("NFKC", raw_name).split()) if isinstance(raw_name, str) else ""
+    if not 1 <= len(name) <= 100 or any(not character.isprintable() for character in name):
+        raise AuctionError("Enter a player name of up to 100 characters.")
+    availability = details.get("availabilityPercent")
+    if type(availability) not in (int, float) or not 0 <= availability <= 100:
+        raise AuctionError("Enter an availability percentage between 0 and 100.")
+    if any(
+        " ".join(normalize("NFKC", player["name"]).split()).casefold() == name.casefold()
+        for player in catalog["assigned"] + auction_pool(state, catalog)
+    ):
+        raise AuctionError("This name is already listed. Select the existing player or add a middle name to distinguish them.")
+    state.setdefault("manualPlayers", []).append({
+        "id": f"manual-{uuid4().hex}", "name": name, "availabilityPercent": availability, "manualEntry": True,
+    })
+
+
+def team_status(state, catalog):
+    counts = Counter(player["teamId"] for player in catalog["assigned"])
+    spent = Counter()
+    for sale in state["sales"]:
+        counts[sale["teamId"]] += 1
+        spent[sale["teamId"]] += sale["amount"]
+
+    teams = {}
+    for team in catalog["teams"]:
+        team_id = team["id"]
+        need = max(0, catalog["minimumSquad"] - counts[team_id])
+        purse = catalog["startingPurse"] - spent[team_id]
+        cap = purse - max(0, need - 1) * OPENING_BID
+        teams[team_id] = dict(
+            team, squadSize=counts[team_id], requiredPurchases=need, purse=purse, bidCap=max(0, cap),
+        )
+    return teams
+
+
+def bid_problem(team, teams, available, amount):
+    if amount > team["bidCap"]:
+        return "That bid would exceed the team's available purse after reserving points for required players."
+    required = sum(entry["requiredPurchases"] for entry in teams.values())
+    required -= int(team["requiredPurchases"] > 0)
+    if available - 1 < required:
+        return "That purchase would leave too few available players for the other required places."
+    return None
+
+
+def public_state(state, catalog):
+    teams = team_status(state, catalog)
+    available = available_players(state, catalog)
+    required = sum(team["requiredPurchases"] for team in teams.values())
+    active = state["active"]
+    current = None
+    if active:
+        amount = next_bid(active)
+        leader = active["bids"][-1] if active["bids"] else None
+        blocks = {
+            team_id: (
+                "This team is already leading."
+                if leader and leader["teamId"] == team_id
+                else bid_problem(team, teams, len(available), amount)
+            )
+            for team_id, team in teams.items()
+        }
+        current = dict(active, nextBid=amount, leader=leader, bidBlocks=blocks)
+
+    return {
+        "revision": state["revision"], "phase": state["phase"], "openingBid": OPENING_BID,
+        "minimumSquad": catalog["minimumSquad"], "startingPurse": catalog["startingPurse"],
+        "teams": list(teams.values()), "players": catalog["assigned"] + auction_pool(state, catalog),
+        "sales": state["sales"],
+        "unsold": {player["id"]: state["unsold"][player["id"]] for player in available if player["id"] in state["unsold"]},
+        "available": [player["id"] for player in available],
+        "active": current, "poolShortfall": max(0, required - len(available)),
+        "fundingShortfall": any(team["purse"] < team["requiredPurchases"] * OPENING_BID for team in teams.values()),
+        "remainingRequired": required,
+    }
+
+
+def apply_action(state, catalog, action, target):
+    phase = state["phase"]
+    active = state["active"]
+    available = available_players(state, catalog)
+    teams = team_status(state, catalog)
+
+    if action == "open":
+        if phase != "ready":
+            raise AuctionError("The auction has already opened.")
+        shortfall = sum(team["requiredPurchases"] for team in teams.values()) - len(available)
+        if shortfall > 0:
+            raise AuctionError(f"Add {shortfall} more eligible player(s) before opening the auction.")
+        if any(team["purse"] < team["requiredPurchases"] * OPENING_BID for team in teams.values()):
+            raise AuctionError("The starting purse must cover each team's minimum squad at the opening price.")
+        state["catalog"] = catalog
+        state["phase"] = "open"
+    elif action == "reopen" and phase == "closed":
+        state["phase"] = "open"
+    elif phase != "open":
+        raise AuctionError("Open the auction before making changes.")
+    elif action == "nominate":
+        if active or target not in {player["id"] for player in available}:
+            raise AuctionError("Choose an available player after completing the current lot.")
+        state["active"] = {"playerId": target, "bids": []}
+    elif action == "bid":
+        if not active or target not in teams:
+            raise AuctionError("Choose a valid team while a player is up for auction.")
+        if active["bids"] and active["bids"][-1]["teamId"] == target:
+            raise AuctionError("This team is already leading.")
+        amount = next_bid(active)
+        problem = bid_problem(teams[target], teams, len(available), amount)
+        if problem:
+            raise AuctionError(problem)
+        active["bids"].append({"teamId": target, "amount": amount})
+    elif action == "undo-bid":
+        if not active or not active["bids"]:
+            raise AuctionError("There is no bid to undo.")
+        active["bids"].pop()
+    elif action in ("sold", "unsold"):
+        if not active:
+            raise AuctionError("There is no player up for auction.")
+        player_id = active["playerId"]
+        if action == "sold":
+            if not active["bids"]:
+                raise AuctionError("Record a bid before confirming a sale.")
+            state["sales"].append({"playerId": player_id, **active["bids"][-1]})
+        else:
+            if active["bids"]:
+                raise AuctionError("Undo the bids before marking this player unsold.")
+            state["unsold"][player_id] = state["unsold"].get(player_id, 0) + 1
+        state["active"] = None
+    elif action == "undo-sale":
+        if active or not state["sales"]:
+            raise AuctionError("Finish the current lot before reversing the latest sale.")
+        state["sales"].pop()
+    elif action == "close":
+        if active or any(team["requiredPurchases"] for team in teams.values()):
+            raise AuctionError("Complete the current lot and fill all required squad places before closing.")
+        state["phase"] = "closed"
+    else:
+        raise AuctionError("Unknown auction action.")

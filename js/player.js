@@ -1,6 +1,7 @@
 import { element, formatDate, formatWeekday, loadTournament } from './site.js';
 import { cricketBadge, formatAvailability } from './player-details.js';
-import { cricHeroesLink, loadRoster, playerPhoto } from './roster.js';
+import { applyAuctionRoster, cricHeroesLink, loadRoster, playerPhoto } from './roster.js?v=manual-roster';
+import { auctionRequest } from './auction-api.js';
 
 const title = document.getElementById('player-name');
 const message = document.getElementById('profile-message');
@@ -31,8 +32,9 @@ function matchAvailability(player, dates) {
   const headingId = 'match-availability-heading';
   section.append(
     element('h2', { text: 'Match availability', className: 'section-heading', attrs: { id: headingId } }),
-    element('p', { text: `Overall availability from registration: ${formatAvailability(player.availabilityPercent) ?? 'Not recorded'}` }),
+    element('p', { text: `Overall availability: ${formatAvailability(player.availabilityPercent) ?? 'Not recorded'}` }),
   );
+  if (player.manualEntry && !player.availabilityByDate) return section;
   if (!dates.length) {
     section.append(element('p', { className: 'muted', text: 'Match dates will appear when scheduled.' }));
     return section;
@@ -103,11 +105,12 @@ function renderPlayer(player, teamName, dates) {
 const id = new URLSearchParams(window.location.search).get('id');
 try {
   const tournament = id ? loadTournament() : Promise.resolve({ teams: [], matches: [] });
-  const [{ teams, players }, { matches }] = await Promise.all([
+  const [{ teams, players }, { matches }, auction] = await Promise.all([
     id ? loadRoster(tournament) : { teams: [], players: [] },
     tournament,
+    id ? auctionRequest().catch(() => null) : null,
   ]);
-  const player = players.find((entry) => entry.id === id);
+  const player = applyAuctionRoster(players, auction).find((entry) => entry.id === id);
   if (player) {
     const team = teams.find((entry) => entry.id === player.teamId);
     const dates = [...new Set(matches.map(({ date }) => date).filter(date => formatDate(date) !== 'TBD'))].sort();

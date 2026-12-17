@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow live PPL5 player bids, squad purchases and remaining team purses.">
+  <meta name="theme-color" content="#142c23">
+  <title>Player auction | PPL5</title>
+  <link rel="stylesheet" href="css/site.css?v=tournament-nav">
+  <link rel="stylesheet" href="css/auction.css?v=squad-cards">
+  <script type="module" src="js/auction.js?v=manual-roster"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PPL</span><span>Pratistha Premiere leaugue</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <details class="tournament-menu">
+          <summary>Tournament</summary>
+          <div class="tournament-links">
+            <a href="teams.html">Teams</a>
+            <a href="schedule.html">Schedule</a>
+            <a href="results.html">Results</a>
+            <a href="rules.html">Rules</a>
+          </div>
+        </details>
+        <a href="players.html">Players</a>
+        <a href="auction.html" aria-current="page">Auction</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="organisers.html">Organisers</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container" tabindex="-1">
+    <header class="page-intro auction-intro">
+      <h1>Player auction</h1>
+      <p id="auction-status" role="status">Connecting to the auction…</p>
+    </header>
+    <noscript><p class="notice">Enable JavaScript to follow the auction.</p></noscript>
+
+    <section id="auction-live" class="card auction-live" aria-labelledby="lot-heading" hidden>
+      <div>
+        <h2 id="lot-heading">Current player</h2>
+        <div id="auction-player"></div>
+      </div>
+      <div id="auction-leading" class="auction-leading" aria-live="polite"></div>
+    </section>
+
+    <section id="auction-teams-section" class="section" aria-labelledby="purses-heading" hidden>
+      <h2 id="purses-heading" class="section-heading">Teams</h2>
+      <p id="auction-squad-note" class="muted auction-squad-note"></p>
+      <div id="auction-teams" class="auction-teams"></div>
+    </section>
+
+    <section id="auction-history-section" class="section" aria-labelledby="history-heading" hidden>
+      <h2 id="history-heading" class="section-heading">Auction history</h2>
+      <div id="auction-history"></div>
+      <p id="auction-unsold" class="muted" hidden></p>
+    </section>
+
+    <details id="auction-organiser" class="card auction-organiser section" hidden>
+      <summary>Organiser access</summary>
+      <p id="auction-admin-message" role="status" hidden></p>
+      <form id="auction-login" class="auction-actions">
+        <label for="auction-password">Organiser password</label>
+        <input id="auction-password" type="password" name="password" autocomplete="current-password" required>
+        <button class="button button-outline" type="submit">Sign in</button>
+      </form>
+      <div id="auction-controls" hidden></div>
+      <details id="auction-manual-player" class="auction-manual-player" hidden>
+        <summary>Add player manually</summary>
+        <form id="auction-player-form">
+          <fieldset class="auction-player-fields">
+            <label for="auction-player-name">Public player name
+              <input id="auction-player-name" name="name" maxlength="100" required>
+            </label>
+            <label for="auction-player-availability">Availability (%)
+              <input id="auction-player-availability" name="availability" type="number" min="0" max="100" step="0.01" required>
+            </label>
+            <button class="button button-outline" type="submit">Add to auction pool</button>
+          </fieldset>
+        </form>
+      </details>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><a href="index.html">Pratistha Premiere leaugue</a><p>Fifth edition</p></div>
+  </footer>
+</body>
+</html>

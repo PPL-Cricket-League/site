@@ -1,1 +1,3 @@
 /data/players/*.csv
+/.auction/
+__pycache__/

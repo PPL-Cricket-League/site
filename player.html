@@ -6,8 +6,8 @@
   <meta name="description" content="View a player profile for Pratistha Premiere leaugue.">
   <meta name="theme-color" content="#142c23">
   <title>Player profile | Pratistha Premiere leaugue</title>
-  <link rel="stylesheet" href="css/site.css?v=availability-summary">
-  <script type="module" src="js/player.js?v=match-day-labels"></script>
+  <link rel="stylesheet" href="css/site.css?v=tournament-nav">
+  <script type="module" src="js/player.js?v=manual-roster"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -16,11 +16,17 @@
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PPL</span><span>Pratistha Premiere leaugue</span></a>
       <nav class="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
-        <a href="teams.html">Teams</a>
+        <details class="tournament-menu">
+          <summary>Tournament</summary>
+          <div class="tournament-links">
+            <a href="teams.html">Teams</a>
+            <a href="schedule.html">Schedule</a>
+            <a href="results.html">Results</a>
+            <a href="rules.html">Rules</a>
+          </div>
+        </details>
         <a href="players.html">Players</a>
-        <a href="schedule.html">Schedule</a>
-        <a href="results.html">Results</a>
-        <a href="rules.html">Rules</a>
+        <a href="auction.html">Auction</a>
         <a href="gallery.html">Gallery</a>
         <a href="organisers.html">Organisers</a>
       </nav>

@@ -1,0 +1,148 @@
+import io
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from wsgiref.util import setup_testing_defaults
+
+from .auction import create_app
+from .auction_state import next_bid
+
+
+class AuctionTest(unittest.TestCase):
+    def setUp(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.db = Path(directory) / "auction.sqlite3"
+        self.password = "auction-preview-test"
+        self.enterContext(patch.dict(os.environ, {"AUCTION_PASSWORD": self.password}))
+        self.catalog = {
+            "teams": [{"id": f"team-{index}", "name": f"Team {index}"} for index in range(1, 5)],
+            "assigned": [
+                {"id": f"captain-{index}", "name": f"Captain {index}", "teamId": f"team-{index}"}
+                for index in range(1, 5)
+            ],
+            "pool": [{"id": f"test-{index}", "name": f"Test player {index}"} for index in range(56)],
+            "startingPurse": 3_000_000,
+            "minimumSquad": 15,
+        }
+        self.enterContext(patch("server.auction.catalog", return_value=self.catalog))
+        self.app = create_app(self.db)
+        self.token = None
+
+    def request(self, route="", data=None, expected=200):
+        environ = {}
+        setup_testing_defaults(environ)
+        environ["PATH_INFO"] = "/api/auction" + route
+        if data is not None:
+            body = json.dumps(data).encode()
+            environ.update(REQUEST_METHOD="POST", CONTENT_TYPE="application/json", CONTENT_LENGTH=str(len(body)))
+            environ["wsgi.input"] = io.BytesIO(body)
+        if self.token:
+            environ["HTTP_AUTHORIZATION"] = f"Bearer {self.token}"
+        status = []
+        response = self.app(environ, lambda result, _headers: status.append(result))
+        self.assertEqual(int(status[0].split()[0]), expected, response)
+        return json.loads(b"".join(response))
+
+    def sign_in(self):
+        self.token = self.request("/login", {"password": self.password})["token"]
+
+    def action(self, action, target=None, expected=200, player=None):
+        revision = self.request()["revision"]
+        return self.request("/action", {"action": action, "target": target, "revision": revision, "player": player}, expected)
+
+    def test_open_requires_enough_players_and_organiser_access(self):
+        del self.catalog["pool"][-2:]
+        state = self.request()
+        self.assertEqual(state["poolShortfall"], 2)
+        self.assertEqual(state["teams"][0]["bidCap"], 2_870_000)
+        self.action("open", expected=401)
+        self.sign_in()
+        self.action("open", expected=422)
+        self.assertEqual(self.request()["revision"], 0)
+
+    def test_bid_sale_correction_unsold_and_reopening_a_lot(self):
+        self.sign_in()
+        self.action("open")
+        lot = self.action("nominate", "test-0")
+        self.request("/action", {"action": "bid", "target": "team-1", "revision": lot["revision"] - 1}, 409)
+        self.assertEqual(self.action("bid", "team-1")["active"]["leader"]["amount"], 10_000)
+        self.assertEqual(self.action("bid", "team-2")["active"]["leader"]["amount"], 30_000)
+        self.action("undo-bid")
+        self.action("unsold", expected=422)
+        result = self.action("sold")
+        self.assertEqual(result["sales"], [{"playerId": "test-0", "teamId": "team-1", "amount": 10_000}])
+        self.assertEqual(result["teams"][0]["purse"], 2_990_000)
+        self.assertEqual(result["teams"][0]["squadSize"], 2)
+
+        self.app = create_app(self.db)
+        self.assertEqual(self.request()["sales"], result["sales"])
+        result = self.action("undo-sale")
+        self.assertEqual(result["sales"], [])
+        self.assertEqual(result["teams"][0]["purse"], 3_000_000)
+        self.assertEqual(result["teams"][0]["squadSize"], 1)
+        self.assertIn("test-0", result["available"])
+
+        self.action("nominate", "test-0")
+        self.assertEqual(self.action("unsold")["unsold"], {"test-0": 1})
+        self.assertEqual(self.action("nominate", "test-0")["active"]["nextBid"], 10_000)
+
+    def test_pool_reserve_and_close(self):
+        self.sign_in()
+        self.action("open")
+        for index in range(56):
+            self.action("nominate", f"test-{index}")
+            if index == 14:
+                error = self.action("bid", "team-1", expected=422)["error"]
+                self.assertIn("too few", error)
+            self.action("bid", f"team-{index // 14 + 1}")
+            self.action("sold")
+        result = self.action("close")
+        self.assertEqual(result["phase"], "closed")
+        self.assertEqual(len(result["sales"]), 56)
+        self.assertTrue(all(team["squadSize"] == 15 for team in result["teams"]))
+
+    def test_purse_reserve(self):
+        self.catalog["startingPurse"] = 140_000
+        self.sign_in()
+        self.action("open")
+        self.action("nominate", "test-0")
+        self.action("bid", "team-1")
+        error = self.action("bid", "team-2", expected=422)["error"]
+        self.assertIn("purse", error)
+
+    def test_manual_player_pool_validation_and_sale(self):
+        self.catalog["pool"].pop()
+        manual = {"name": "  Arjun   Das ", "availabilityPercent": 75.5}
+        self.action("add-player", expected=401, player=manual)
+        self.sign_in()
+        self.action("add-player", expected=422, player={**manual, "availabilityPercent": 101})
+        self.action("add-player", expected=422, player={**manual, "name": "Captain 1"})
+        result = self.action("add-player", player=manual)
+        self.assertEqual(result["poolShortfall"], 0)
+        player_id = result["players"][-1]["id"]
+        self.assertEqual(result["players"][-1]["name"], "Arjun Das")
+        self.action("add-player", expected=422, player={**manual, "name": "ARJUN DAS"})
+        self.action("open")
+        self.action("nominate", player_id)
+        self.action("add-player", player={"name": "Jay Shah", "availabilityPercent": 0})
+        self.action("bid", "team-3")
+        sale = self.action("sold")
+        self.assertEqual(sale["sales"][0]["playerId"], player_id)
+        self.assertNotIn(player_id, sale["available"])
+        self.app = create_app(self.db)
+        players = {entry["id"]: entry for entry in self.request()["players"]}
+        self.assertEqual(players[player_id]["availabilityPercent"], 75.5)
+        self.assertTrue(players[player_id]["manualEntry"])
+
+    def test_increment_uses_current_bid(self):
+        for current, following in [(90_000, 110_000), (100_000, 120_000), (110_000, 140_000),
+                                   (220_000, 250_000), (500_000, 540_000), (510_000, 560_000)]:
+            with self.subTest(current=current):
+                self.assertEqual(next_bid({"bids": [{"amount": current}]}), following)
+
+
+if __name__ == "__main__":
+    unittest.main()

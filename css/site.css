@@ -62,8 +62,8 @@ a { color: inherit; text-underline-offset: .22em; }
   font-weight: 820;
   letter-spacing: .08em;
 }
-.site-nav { display: flex; flex-wrap: wrap; gap: .1rem; margin-top: .55rem; }
-.site-nav a {
+.site-nav { display: flex; flex-wrap: wrap; align-items: start; gap: .1rem; margin-top: .55rem; }
+.site-nav :is(a, summary) {
   display: grid;
   min-height: 2.75rem;
   place-items: center;
@@ -74,8 +74,41 @@ a { color: inherit; text-underline-offset: .22em; }
   font-weight: 640;
   text-decoration: none;
 }
-.site-nav a:hover { background: #2b4839; }
-.site-nav a[aria-current="page"] { color: var(--lime); background: #2b4839; }
+.site-nav :is(a, summary):hover { background: #2b4839; }
+.site-nav a[aria-current="page"],
+.tournament-menu:has(a[aria-current="page"]) summary,
+.tournament-menu[open] summary { color: var(--lime); background: #2b4839; }
+.tournament-menu { position: relative; }
+.tournament-menu summary {
+  display: flex;
+  justify-content: center;
+  gap: .42rem;
+  cursor: pointer;
+  list-style: none;
+}
+.tournament-menu summary::-webkit-details-marker { display: none; }
+.tournament-menu summary::after {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  margin-top: -.19rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.tournament-menu[open] summary::after { margin-top: .2rem; transform: rotate(225deg); }
+.tournament-links {
+  position: absolute;
+  z-index: 4;
+  inset: calc(100% + .3rem) auto auto 0;
+  min-width: max(100%, 9rem);
+  padding: .3rem;
+  border: 1px solid #50715f;
+  border-radius: .55rem;
+  background: var(--forest);
+  box-shadow: 0 .65rem 1.4rem #10251d40;
+}
+.tournament-links a { justify-items: start; padding-inline: .75rem; }
 .site-header :focus-visible, .hero :focus-visible { outline-color: var(--lime); }
 
 .page-intro { padding-block: clamp(2.3rem, 7vw, 5rem) clamp(1.4rem, 4vw, 2.8rem); }
@@ -459,7 +492,7 @@ a { color: inherit; text-underline-offset: .22em; }
   .header-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; }
   .brand { align-self: auto; }
   .site-nav { margin-top: 0; }
-  .site-nav a { padding-inline: .75rem; }
+  .site-nav :is(a, summary) { padding-inline: .75rem; }
   .hero {
     grid-template-areas: "copy visual";
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);

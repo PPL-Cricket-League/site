@@ -1,5 +1,6 @@
 import { element } from './site.js';
-import { loadRoster, playerPhoto, playerProfileUrl } from './roster.js';
+import { applyAuctionRoster, loadRoster, playerPhoto, playerProfileUrl } from './roster.js?v=manual-roster';
+import { auctionEndpoint, auctionRequest } from './auction-api.js';
 
 function playerCard(player) {
   const figure = element('figure', { className: 'player-card' });
@@ -35,14 +36,41 @@ function teamSection(headingId, name, players) {
   return section;
 }
 
-try {
-  const { teams, players } = await loadRoster();
+function renderTeams(teams, players) {
   const teamIds = new Set(teams.map(({ id }) => id));
   const sections = teams.map(({ id, name }) =>
     teamSection(`team-${id}`, name, players.filter((player) => player.teamId === id)));
   const unassigned = players.filter((player) => !teamIds.has(player.teamId));
   if (unassigned.length) sections.push(teamSection('unassigned-players', 'Players awaiting team assignment', unassigned));
   if (sections.length) document.getElementById('teams').replaceChildren(...sections);
+}
+
+async function followSales(teams, players) {
+  if (!(await auctionEndpoint().catch(() => null))) return;
+  const notice = document.getElementById('auction-roster-notice');
+  let lastRoster = '[[],[]]';
+  async function refresh() {
+    try {
+      const auction = await auctionRequest();
+      const current = JSON.stringify([auction.sales, auction.players.filter(({ manualEntry }) => manualEntry)]);
+      if (current !== lastRoster) {
+        renderTeams(teams, applyAuctionRoster(players, auction));
+        lastRoster = current;
+      }
+      notice.hidden = true;
+    } catch {
+      notice.hidden = false;
+    } finally {
+      window.setTimeout(refresh, 4000);
+    }
+  }
+  await refresh();
+}
+
+try {
+  const { teams, players } = await loadRoster();
+  renderTeams(teams, players);
+  void followSales(teams, players);
 } catch (error) {
   console.error(error);
   document.getElementById('data-notice').hidden = false;

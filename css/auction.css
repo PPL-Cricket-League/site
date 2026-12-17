@@ -1,0 +1,111 @@
+.auction-intro { padding-bottom: 1rem; }
+
+.auction-live {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  background: var(--forest);
+  color: #fffefa;
+}
+
+.auction-live[hidden], .auction-actions[hidden] { display: none; }
+.auction-live .text-link { color: var(--lime); }
+.auction-live h2 { color: inherit; font-size: 1rem; }
+.auction-player-name, .auction-price { font-size: clamp(1.4rem, 4vw, 2.15rem); font-weight: 760; }
+.auction-leading { border-top: 1px solid #50715f; padding-top: 1rem; }
+.auction-leading p + p { margin-top: .2rem; }
+
+.auction-teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.auction-squad-note { margin: -.35rem 0 1rem; max-width: 68ch; }
+.auction-team-card {
+  --team-ink: #17473b;
+  --team-tint: #e5f0e9;
+  --team-rule: #8eb8a2;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 .3rem .8rem #142c2310;
+}
+.auction-team-card:nth-child(2) { --team-ink: #59401a; --team-tint: #fcf0d8; --team-rule: #d7b56b; }
+.auction-team-card:nth-child(3) { --team-ink: #253e60; --team-tint: #e9eef8; --team-rule: #9ab5d4; }
+.auction-team-card:nth-child(4) { --team-ink: #54394f; --team-tint: #f5eaf1; --team-rule: #c6a0b8; }
+.auction-team-leading { outline: 2px solid var(--team-ink); outline-offset: -2px; }
+.auction-team-header {
+  padding: .9rem 1rem;
+  border-top: .28rem solid var(--team-rule);
+  color: var(--team-ink);
+  background: var(--team-tint);
+}
+.auction-team-header h3 { margin-bottom: .55rem; }
+.auction-team-purse, .auction-team-stats { margin: 0; }
+.auction-team-card dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4rem .7rem;
+}
+.auction-team-card dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 720;
+}
+.auction-team-purse dd { font-size: clamp(1.02rem, 2vw, 1.28rem); }
+.auction-team-card dt { display: flex; align-items: center; gap: .45rem; }
+.auction-team-stats { padding: .15rem .9rem .55rem; font-size: .9rem; }
+.auction-team-stats dt { color: var(--muted); }
+.auction-team-stats > div { padding-block: .45rem; }
+.auction-team-stats > div + div { border-top: 1px solid var(--line); }
+.auction-stat-icon {
+  display: inline-grid;
+  flex: 0 0 1.45rem;
+  height: 1.45rem;
+  place-items: center;
+  border-radius: .4rem;
+  color: var(--team-ink);
+  background: var(--team-tint);
+  font-size: .82rem;
+  font-weight: 760;
+  line-height: 1;
+}
+.auction-team-purse .auction-stat-icon { background: var(--surface); }
+.auction-final-squad { margin: 0 .9rem .9rem; padding-inline-start: 1.15rem; }
+
+.auction-organiser summary { cursor: pointer; font-weight: 700; }
+.auction-organiser form, .auction-organiser p, .auction-organiser .auction-actions { margin-top: .75rem; }
+.auction-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.auction-organiser .button { font: inherit; font-weight: 700; cursor: pointer; color: var(--forest); }
+.auction-organiser .button:disabled { opacity: .5; cursor: default; }
+.auction-organiser :is(input, select) {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: .5rem;
+  background: var(--surface);
+  color: var(--forest);
+  font: inherit;
+}
+.auction-manual-player { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+.auction-player-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.auction-player-fields label { display: grid; gap: .25rem; }
+.auction-player-fields input[type="number"] { width: 8rem; }
+#auction-unsold { margin-top: .75rem; }
+
+@media (min-width: 42rem) {
+  .auction-live { grid-template-columns: 1fr 1fr; }
+  .auction-leading { border-top: 0; border-left: 1px solid #50715f; padding: 0 0 0 1.5rem; }
+}

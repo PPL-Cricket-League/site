@@ -20,6 +20,16 @@ export async function loadRoster(tournament = loadTournament()) {
   return { teams, players: players.concat(legacyPlayers.filter((player) => !ids.has(player.id))) };
 }
 
+export function applyAuctionRoster(players, auction) {
+  const assignments = new Map((auction?.sales ?? []).map(({ playerId, teamId }) => [playerId, teamId]));
+  const existingIds = new Set(players.map(({ id }) => id));
+  const manual = (auction?.players ?? []).filter(({ id, manualEntry }) => manualEntry && !existingIds.has(id));
+  return players.concat(manual).map((player) => {
+    const teamId = assignments.get(player.id);
+    return teamId ? { ...player, teamId } : player;
+  });
+}
+
 export function playerProfileUrl(id) {
   return `player.html?${new URLSearchParams({ id })}`;
 }
