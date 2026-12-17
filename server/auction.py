@@ -4,33 +4,49 @@ import hmac
 import json
 import mimetypes
 import os
+import re
 import secrets
 import sqlite3
 import time
 from contextlib import closing
 from pathlib import Path
 from socketserver import ThreadingMixIn
+from urllib.parse import parse_qs
 from wsgiref.simple_server import WSGIServer, make_server
 
-from .auction_state import AuctionError, add_player, apply_action, public_state
-from .player_identity import registered_contacts
+from .auction_state import AuctionError, add_player, apply_action, auction_pool, public_state, set_player_contacts
+from .player_identity import contact_digest, contact_keys, registered_contacts, registered_player_contacts
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "/api/auction"
 SESSION_SECONDS = 12 * 60 * 60
 LOGIN_WINDOW = 5 * 60
 LOGIN_ATTEMPTS = 8
+VIEWER_LEASE_SECONDS = 45
+VIEWER_ID = re.compile(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}")
 INITIAL_STATE = '{"revision":0,"phase":"ready","active":null,"sales":[],"unsold":{}}'
 
 
 class RequestError(Exception):
-    def __init__(self, status, message):
+    def __init__(self, status, message, details=None):
         super().__init__(message)
         self.status = status
+        self.details = details or {}
+
+
+def auction_settings():
+    return json.loads((ROOT / "data/auction.json").read_text(encoding="utf-8"))
+
+
+def viewer_limit():
+    limit = auction_settings().get("viewerLimit", 50)
+    if type(limit) is not int or limit < 1:
+        raise ValueError("viewerLimit must be a positive integer.")
+    return limit
 
 
 def catalog():
-    settings = json.loads((ROOT / "data/auction.json").read_text(encoding="utf-8"))
+    settings = auction_settings()
     for key in ("startingPurse", "minimumSquad"):
         if type(settings.get(key)) is not int or settings[key] < 1:
             raise ValueError(f"{key} must be a positive integer.")
@@ -90,6 +106,7 @@ def connect(path):
             );
             CREATE TABLE IF NOT EXISTS sessions (digest TEXT PRIMARY KEY, expires INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT PRIMARY KEY, expires INTEGER NOT NULL, count INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS viewers (id TEXT PRIMARY KEY, expires REAL NOT NULL);
         """)
     except Exception:
         db.close()
@@ -119,6 +136,68 @@ def request_json(environ):
 
 def session_digest(token, password):
     return hmac.new(password.encode(), token.encode(), hashlib.sha256).hexdigest()
+
+
+def organiser_session(db, environ, password):
+    authorization = environ.get("HTTP_AUTHORIZATION", "")
+    if len(password) < 12 or not authorization.startswith("Bearer ") or len(authorization) != 50:
+        raise RequestError("401 Unauthorized", "Sign in as the organiser.")
+    digest = session_digest(authorization[7:], password)
+    session = db.execute("SELECT expires FROM sessions WHERE digest = ?", (digest,)).fetchone()
+    if not session or session[0] <= time.time():
+        raise RequestError("401 Unauthorized", "Your organiser session has expired. Sign in again.")
+    return digest
+
+
+def auction_player(state, player_catalog, player_id):
+    players = player_catalog["assigned"] + auction_pool(state, player_catalog)
+    player = next((player for player in players if player["id"] == player_id), None)
+    if player is None:
+        raise RequestError("404 Not Found", "Choose a player from the auction.")
+    return player
+
+
+def organiser_contacts(environ, db_path, password):
+    query = parse_qs(environ.get("QUERY_STRING", ""))
+    player_id = query.get("playerId", [""])[0]
+    with closing(connect(db_path)) as db:
+        organiser_session(db, environ, password)
+        state = state_from(db)
+    auction_player(state, auction_catalog(state), player_id)
+    saved = state.get("playerContactDetails", {}).get(player_id)
+    return saved if saved is not None else registered_player_contacts(ROOT).get(player_id, {})
+
+
+def watch_auction(environ, db_path, password, organiser_only=False):
+    viewer = environ.get("HTTP_X_AUCTION_VIEWER", "")
+    organiser = organiser_only or bool(environ.get("HTTP_AUTHORIZATION"))
+    with closing(connect(db_path)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        if organiser:
+            organiser_session(db, environ, password)
+        state = state_from(db)
+        if state["phase"] != "open":
+            return public_state(state, auction_catalog(state))
+        limit = viewer_limit()
+        now = time.time()
+        db.execute("DELETE FROM viewers WHERE expires <= ?", (now,))
+        if organiser and VIEWER_ID.fullmatch(viewer):
+            db.execute("DELETE FROM viewers WHERE id = ?", (viewer,))
+        count = db.execute("SELECT COUNT(*) FROM viewers").fetchone()[0]
+        if not organiser:
+            if not VIEWER_ID.fullmatch(viewer):
+                raise RequestError("400 Bad Request", "Open the Auction page to join as a spectator.")
+            seated = db.execute("SELECT 1 FROM viewers WHERE id = ?", (viewer,)).fetchone()
+            if not seated and count >= limit:
+                raise RequestError("429 Too Many Requests", "The auction has reached its live viewer limit.", {
+                    "code": "viewer_limit", "viewership": {"count": count, "limit": limit},
+                })
+            db.execute("""
+                INSERT INTO viewers VALUES (?, ?)
+                ON CONFLICT(id) DO UPDATE SET expires = excluded.expires
+            """, (viewer, now + VIEWER_LEASE_SECONDS))
+            count += int(not seated)
+    return dict(public_state(state, auction_catalog(state)), viewership={"count": count, "limit": limit})
 
 
 def login(environ, db_path, password, data):
@@ -151,15 +230,9 @@ def login(environ, db_path, password, data):
 
 
 def update(environ, db_path, password, route, data):
-    authorization = environ.get("HTTP_AUTHORIZATION", "")
-    if len(password) < 12 or not authorization.startswith("Bearer ") or len(authorization) != 50:
-        raise RequestError("401 Unauthorized", "Sign in as the organiser.")
-    digest = session_digest(authorization[7:], password)
     with closing(connect(db_path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
-        session = db.execute("SELECT expires FROM sessions WHERE digest = ?", (digest,)).fetchone()
-        if not session or session[0] <= time.time():
-            raise RequestError("401 Unauthorized", "Your organiser session has expired. Sign in again.")
+        digest = organiser_session(db, environ, password)
         if route == "/logout":
             db.execute("DELETE FROM sessions WHERE digest = ?", (digest,))
             return {}
@@ -172,16 +245,29 @@ def update(environ, db_path, password, route, data):
         if not isinstance(action, str) or (target is not None and not isinstance(target, str)):
             raise RequestError("400 Bad Request", "Invalid auction action.")
         player_catalog = auction_catalog(state)
-        if action == "add-player":
+        if action in ("add-player", "set-contacts"):
             details = data.get("player")
             if not isinstance(details, dict):
-                raise RequestError("400 Bad Request", "Enter the player's name and availability.")
-            add_player(state, details, registered_contacts(ROOT))
+                raise RequestError("400 Bad Request", "Enter the player's details.")
+            registered = registered_contacts(ROOT)
+            if action == "add-player":
+                add_player(state, details, registered)
+            else:
+                auction_player(state, player_catalog, target)
+                matches = registered_player_contacts(ROOT).get(target, {})
+                owned = {contact_digest(key) for key in contact_keys(matches.get("email"), matches.get("phone"))}
+                set_player_contacts(state, target, details, registered, owned)
         else:
             apply_action(state, player_catalog, action, target)
+        if state["phase"] == "closed":
+            db.execute("DELETE FROM viewers")
         state["revision"] += 1
         db.execute("INSERT OR REPLACE INTO auction VALUES (1, ?)", (json.dumps(state),))
-        return public_state(state, player_catalog)
+        body = public_state(state, player_catalog)
+        if state["phase"] == "open":
+            count = db.execute("SELECT COUNT(*) FROM viewers WHERE expires > ?", (time.time(),)).fetchone()[0]
+            body["viewership"] = {"count": count, "limit": viewer_limit()}
+        return body
 
 
 def respond(start_response, status, body, headers=(), content_type="application/json; charset=utf-8"):
@@ -209,7 +295,7 @@ def static_response(environ, start_response):
         if resolved.is_relative_to(ROOT) and resolved.is_file():
             if relative == "data/auction.json":
                 settings = json.loads(resolved.read_text(encoding="utf-8"))
-                settings["apiUrl"] = settings.get("apiUrl") or API
+                settings["apiUrl"] = API
                 return respond(start_response, "200 OK", settings)
             return respond(start_response, "200 OK", resolved.read_bytes(), content_type=(
                 mimetypes.guess_type(resolved)[0] or "application/octet-stream"
@@ -240,15 +326,20 @@ def create_app(db_path=None, serve_site=False):
         if method == "OPTIONS":
             return respond(start_response, "204 No Content", b"", [
                 *headers, ("Access-Control-Allow-Methods", "GET, POST, OPTIONS"),
-                ("Access-Control-Allow-Headers", "Authorization, Content-Type"),
+                ("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Auction-Viewer"),
+                ("Access-Control-Max-Age", "600"),
             ])
 
         route = path[len(API):]
         try:
-            if route == "" and method == "GET":
+            if route in ("", "/organiser") and method == "GET":
+                body = watch_auction(environ, db_path, password, organiser_only=route == "/organiser")
+            elif route == "/organiser/contacts" and method == "GET":
+                body = organiser_contacts(environ, db_path, password)
+            elif route == "/roster" and method == "GET":
                 with closing(connect(db_path)) as db:
                     state = state_from(db)
-                body = public_state(state, auction_catalog(state))
+                body = {"sales": state["sales"], "players": state.get("manualPlayers", [])}
             elif route == "/login" and method == "POST":
                 body = login(environ, db_path, password, request_json(environ))
             elif route in ("/action", "/logout") and method == "POST":
@@ -259,7 +350,7 @@ def create_app(db_path=None, serve_site=False):
         except AuctionError as error:
             return respond(start_response, "422 Unprocessable Entity", {"error": str(error)}, headers)
         except RequestError as error:
-            return respond(start_response, error.status, {"error": str(error)}, headers)
+            return respond(start_response, error.status, {"error": str(error), **error.details}, headers)
         except (OSError, ValueError, KeyError, sqlite3.Error) as error:
             print(f"Auction service error: {type(error).__name__}", file=environ["wsgi.errors"])
             return respond(start_response, "503 Service Unavailable", {"error": "Auction service is temporarily unavailable."}, headers)

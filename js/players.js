@@ -52,7 +52,7 @@ function renderSummary(players) {
   document.getElementById('players-summary').hidden = false;
 }
 
-function playerRow(player) {
+function playerRow(player, teamName) {
   const row = element('tr');
   const heading = element('th', { attrs: { scope: 'row' } });
   const identity = element('div', { className: 'directory-player' });
@@ -79,16 +79,24 @@ function playerRow(player) {
   heading.append(identity);
 
   const availability = formatAvailability(player.availabilityPercent);
-  row.append(heading, element('td', { text: availability ?? 'Not recorded', className: availability ? undefined : 'muted' }));
+  row.append(
+    heading,
+    element('td', { text: teamName ?? 'Unassigned', className: teamName ? undefined : 'muted' }),
+    element('td', { text: availability ?? 'Not recorded', className: availability ? undefined : 'muted' }),
+  );
   return row;
 }
 
 const message = document.getElementById('players-message');
 try {
-  const [roster, auction] = await Promise.all([loadRoster(), auctionRequest().catch(() => null)]);
+  const [roster, auction] = await Promise.all([loadRoster(), auctionRequest('/roster').catch(() => {
+    document.getElementById('players-auction-notice').hidden = false;
+    return null;
+  })]);
   const players = applyAuctionRoster(roster.players, auction);
+  const teamNames = new Map(roster.teams.map(({ id, name }) => [id, name]));
   if (players.length) {
-    document.getElementById('players-rows').replaceChildren(...players.map(playerRow));
+    document.getElementById('players-rows').replaceChildren(...players.map((player) => playerRow(player, teamNames.get(player.teamId))));
     document.getElementById('players-directory').hidden = false;
     message.hidden = true;
   } else {

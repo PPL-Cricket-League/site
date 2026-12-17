@@ -1,4 +1,4 @@
-import { auctionRequest } from './auction-api.js';
+import { auctionRequest, SPECTATOR_REFRESH_MS } from './auction-api.js?v=viewer-limit';
 import { availabilitySummary, formatAvailability } from './player-details.js?v=manual-roster';
 import { playerProfileUrl } from './roster.js?v=manual-roster';
 import { element } from './site.js';
@@ -8,7 +8,16 @@ const controls = get('auction-controls');
 const loginForm = get('auction-login');
 const manualPlayer = get('auction-manual-player');
 const manualForm = get('auction-player-form');
+const contactPanel = get('auction-selected-contact');
+const contactForm = get('auction-selected-contact-form');
+const contactMessage = get('auction-selected-contact-status');
+const contactEmail = get('auction-selected-email');
+const contactPhone = get('auction-selected-phone');
 const status = get('auction-status');
+const viewership = get('auction-viewership');
+const organiserPanel = get('auction-organiser');
+const organiserView = new URLSearchParams(window.location.search).get('view') === 'organiser'
+  || window.location.hash === '#auction-organiser';
 const format = new Intl.NumberFormat('en-IN');
 const points = (value) => `${format.format(value)} pts`;
 const phaseLabels = { ready: 'Auction has not opened', open: 'Auction is live', closed: 'Auction complete' };
@@ -18,6 +27,33 @@ let token;
 let busy = false;
 let chosenPlayer = '';
 let duplicateNames = new Set();
+let atCapacity = false;
+let pollTimer;
+let contactPlayer;
+let contactRequest = 0;
+
+function viewerSession() {
+  const id = crypto.randomUUID();
+  try {
+    const saved = sessionStorage.getItem('ppl5-auction-viewer');
+    if (saved) return saved;
+    sessionStorage.setItem('ppl5-auction-viewer', id);
+  } catch {
+    // A fresh identifier can still hold this tab's seat when storage is unavailable.
+  }
+  return id;
+}
+
+const viewer = organiserView ? undefined : viewerSession();
+
+if (organiserView) {
+  get('auction-title').textContent = 'Auction organiser';
+  const link = get('auction-view-link');
+  link.href = 'auction.html';
+  link.textContent = 'Spectator view';
+  organiserPanel.hidden = false;
+  organiserPanel.open = true;
+}
 
 function nameKey(name) {
   return name.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -29,6 +65,12 @@ function playerReference(player) {
 
 function setStatus(text) {
   if (status.textContent !== text) status.textContent = text;
+}
+
+function showViewership(audience) {
+  viewership.hidden = !audience;
+  const text = audience ? `${format.format(audience.count)} of ${format.format(audience.limit)} live spectator seats in use` : '';
+  if (viewership.textContent !== text) viewership.textContent = text;
 }
 
 function playerLink(player) {
@@ -45,6 +87,36 @@ function report(text) {
   const notice = get('auction-admin-message');
   notice.textContent = text;
   notice.hidden = !text;
+}
+
+async function showPlayerContacts(playerId) {
+  contactPanel.hidden = !token || !playerId;
+  if (contactPanel.hidden) {
+    contactPlayer = undefined;
+    contactRequest++;
+    contactForm.reset();
+    contactMessage.textContent = '';
+    return;
+  }
+  if (contactPlayer === playerId) return;
+  contactPlayer = playerId;
+  const request = ++contactRequest;
+  const session = token;
+  const fields = contactForm.querySelector('fieldset');
+  contactForm.reset();
+  contactMessage.textContent = 'Loading private contact details…';
+  fields.disabled = true;
+  try {
+    const details = await auctionRequest(`/organiser/contacts?${new URLSearchParams({ playerId })}`, { token: session });
+    if (request !== contactRequest || token !== session) return;
+    contactEmail.value = details.email ?? '';
+    contactPhone.value = details.phone ?? '';
+    contactMessage.textContent = details.email && details.phone ? '' : 'Enter the missing contact details to identify this player.';
+  } catch (error) {
+    if (request === contactRequest && token === session) contactMessage.textContent = error.message;
+  } finally {
+    if (request === contactRequest && token === session) fields.disabled = false;
+  }
 }
 
 function statRow(symbol, label, value) {
@@ -88,35 +160,45 @@ function teamCard(team, players, active, phase) {
   return card;
 }
 
+function outcomeBadge(sold) {
+  const badge = element('span', { className: 'auction-outcome' });
+  badge.append(element('span', {
+    text: sold ? '✓' : '–',
+    className: `auction-outcome-icon auction-outcome-${sold ? 'sold' : 'unsold'}`,
+    attrs: { 'aria-hidden': 'true' },
+  }), sold ? 'Sold' : 'Unsold');
+  return badge;
+}
+
 function renderHistory(players, names) {
   const history = get('auction-history');
-  const unsold = get('auction-unsold');
-  const passed = Object.keys(state.unsold).filter((id) => id !== state.active?.playerId);
-  unsold.hidden = passed.length === 0;
-  unsold.textContent = passed.length ? `Unsold players · ${passed.map((id) => {
-    const player = players.get(id);
-    return duplicateNames.has(nameKey(player.name)) ? `${player.name} (${playerReference(player)})` : player.name;
-  }).join(', ')}` : '';
-  if (!state.sales.length) {
-    history.replaceChildren(element('p', { className: 'empty-state', text: 'Confirmed sales will appear here.' }));
+  const unsold = Object.keys(state.unsold)
+    .filter((playerId) => playerId !== state.active?.playerId)
+    .map((playerId) => ({ playerId }));
+  const outcomes = state.sales.slice().reverse().concat(unsold);
+  if (!outcomes.length) {
+    history.replaceChildren(element('p', { className: 'empty-state', text: 'Sold and unsold players will appear here.' }));
     return;
   }
   const scroll = element('div', {
-    className: 'table-scroll', attrs: { tabindex: '0', role: 'region', 'aria-label': 'Confirmed player sales' },
+    className: 'table-scroll', attrs: { tabindex: '0', role: 'region', 'aria-label': 'Player auction outcomes' },
   });
   const table = element('table');
   const head = element('thead');
   const headings = element('tr');
-  for (const label of ['Player', 'Team', 'Sold for']) {
+  for (const label of ['Player', 'Status', 'Team', 'Sold for']) {
     headings.append(element('th', { text: label, attrs: { scope: 'col' } }));
   }
   head.append(headings);
   const body = element('tbody');
-  for (const sale of state.sales.slice().reverse()) {
+  for (const { playerId, teamId, amount } of outcomes) {
     const row = element('tr');
     const player = element('th', { attrs: { scope: 'row' } });
-    player.append(playerLink(players.get(sale.playerId)));
-    row.append(player, element('td', { text: names.get(sale.teamId) }), element('td', { text: points(sale.amount) }));
+    player.append(playerLink(players.get(playerId)));
+    const outcome = element('td');
+    outcome.append(outcomeBadge(Boolean(teamId)));
+    row.append(player, outcome, element('td', { text: names.get(teamId) ?? '—' }),
+      element('td', { text: teamId ? points(amount) : '—' }));
     body.append(row);
   }
   table.append(head, body);
@@ -172,6 +254,8 @@ function renderControls() {
   controls.hidden = !token;
   manualPlayer.hidden = !token || !state || state.phase === 'closed';
   manualForm.querySelector('fieldset').disabled = busy;
+  const contactId = state?.active?.playerId || (state?.available.includes(chosenPlayer) ? chosenPlayer : undefined);
+  void showPlayerContacts(state?.phase === 'open' ? contactId : undefined);
   if (!token || !state) return;
   const focused = document.activeElement?.id;
   const { active, phase } = state;
@@ -220,7 +304,10 @@ function renderControls() {
     }
     select.value = available.has(chosenPlayer) ? chosenPlayer : '';
     select.disabled = busy || !players.length;
-    select.addEventListener('change', () => { chosenPlayer = select.value; });
+    select.addEventListener('change', () => {
+      chosenPlayer = select.value;
+      void showPlayerContacts(chosenPlayer);
+    });
     const submit = element('button', { text: 'Start bidding', className: 'button button-outline', attrs: { type: 'submit' } });
     submit.disabled = busy || !players.length;
     form.append(element('label', { text: 'Next player', attrs: { for: select.id } }), select, submit);
@@ -249,8 +336,16 @@ function renderControls() {
   if (focused && controls.contains(get(focused))) get(focused).focus();
 }
 
-function accept(result) {
+function hideAuction() {
+  snapshot = undefined;
+  state = undefined;
+  for (const id of ['auction-live', 'auction-teams-section', 'auction-history-section']) get(id).hidden = true;
+}
+
+function accept({ viewership: audience, ...result }) {
   if (state && result.revision < state.revision) return;
+  atCapacity = false;
+  if (audience || result.phase !== 'open') showViewership(audience);
   setStatus(phaseLabels[result.phase]);
   const serialized = JSON.stringify(result);
   if (snapshot === serialized) return;
@@ -262,23 +357,44 @@ function accept(result) {
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   duplicateNames = new Set([...counts].filter(([, count]) => count > 1).map(([key]) => key));
-  get('auction-organiser').hidden = false;
   renderPublic();
   renderControls();
 }
 
 async function refresh() {
+  const currentToken = token;
+  if (organiserView && !currentToken) {
+    hideAuction();
+    showViewership();
+    setStatus('Sign in to manage the auction.');
+    return false;
+  }
   try {
-    const result = await auctionRequest();
+    const result = await auctionRequest(organiserView ? '/organiser' : '', { token: currentToken, viewer });
+    if (currentToken !== token) return false;
     if (!result) {
       setStatus('The live auction has not been published yet.');
       return false;
     }
     accept(result);
-  } catch {
-    setStatus(state
-      ? 'Live updates interrupted. Showing the last received auction state.'
-      : 'Unable to connect to the auction. Retrying…');
+  } catch (error) {
+    if (currentToken !== token) return false;
+    if (error.code === 'viewer_limit') {
+      atCapacity = true;
+      hideAuction();
+      showViewership(error.viewership);
+      setStatus('The live auction is full. We’ll check again in 30 seconds.');
+      renderControls();
+    } else if (error.status === 401 && currentToken) {
+      token = undefined;
+      renderControls();
+      report('Your organiser session has expired. Sign in again.');
+      return refresh();
+    } else {
+      setStatus(state
+        ? 'Live updates interrupted. Showing the last received auction state.'
+        : 'Unable to connect to the auction. Retrying…');
+    }
   }
   return true;
 }
@@ -296,7 +412,7 @@ async function act(action, target, player) {
   } catch (error) {
     if (error.status === 401) token = undefined;
     report(error.message);
-    if (error.status === 409 || !error.status) await refresh();
+    if (error.status === 401 || error.status === 409 || !error.status) await refresh();
   } finally {
     busy = false;
     renderControls();
@@ -306,6 +422,7 @@ async function act(action, target, player) {
 async function signOut() {
   if (busy || !token) return;
   busy = true;
+  window.clearTimeout(pollTimer);
   const previous = token;
   token = undefined;
   manualForm.reset();
@@ -318,6 +435,7 @@ async function signOut() {
     if (error.status !== 401) report('Signed out here. The server session will expire automatically.');
   } finally {
     busy = false;
+    await refresh();
   }
 }
 
@@ -330,8 +448,13 @@ loginForm.addEventListener('submit', async (event) => {
   field.value = '';
   report('');
   try {
-    ({ token } = await auctionRequest('/login', { data: { password } }));
-    await refresh();
+    const session = await auctionRequest('/login', { data: { password } });
+    if (!session) {
+      report('The organiser service has not been configured.');
+      return;
+    }
+    token = session.token;
+    await poll();
   } catch (error) {
     report(error.message);
   } finally {
@@ -353,8 +476,24 @@ manualForm.addEventListener('submit', async (event) => {
   }
 });
 
+contactForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const playerId = contactPlayer;
+  if (!playerId) return;
+  const saved = await act('set-contacts', playerId, { email: contactEmail.value.trim(), phone: contactPhone.value.trim() });
+  if (saved && contactPlayer === playerId) {
+    contactPlayer = undefined;
+    await showPlayerContacts(playerId);
+    if (contactPlayer === playerId) report('Player contacts saved.');
+  }
+});
+
 async function poll() {
-  if (await refresh()) window.setTimeout(poll, 2500);
+  window.clearTimeout(pollTimer);
+  if (await refresh()) {
+    const delay = token ? 2500 : atCapacity ? 2 * SPECTATOR_REFRESH_MS : SPECTATOR_REFRESH_MS;
+    pollTimer = window.setTimeout(poll, delay);
+  }
 }
 
 void poll();

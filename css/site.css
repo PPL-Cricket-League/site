@@ -372,6 +372,10 @@ a { color: inherit; text-underline-offset: .22em; }
 .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1rem; }
 .team-grid > .empty-state { grid-column: 1 / -1; }
 .team-section { border-top: .22rem solid var(--green); }
+.squad-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.squad-actions:has(button:not([hidden])) { margin-top: .9rem; }
+.squad-actions button { font-family: inherit; font-size: .95rem; cursor: pointer; }
+.squad-actions button:disabled { opacity: .6; cursor: wait; }
 .player-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
@@ -446,7 +450,7 @@ a { color: inherit; text-underline-offset: .22em; }
 }
 
 .players-table :where(th, td) { padding: .6rem clamp(.55rem, 2vw, 1rem); vertical-align: middle; }
-.players-table :where(th, td):nth-child(2) { width: 30%; text-align: right; font-variant-numeric: tabular-nums; }
+.players-table :where(th, td):last-child { width: 25%; text-align: right; font-variant-numeric: tabular-nums; }
 .players-table td { font-size: .9rem; }
 .directory-player { display: flex; align-items: center; gap: .65rem; overflow-wrap: anywhere; }
 .directory-player-id { display: block; font-size: .8rem; font-weight: 400; }

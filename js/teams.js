@@ -2,6 +2,10 @@ import { element } from './site.js';
 import { applyAuctionRoster, loadRoster, playerPhoto, playerProfileUrl } from './roster.js?v=manual-roster';
 import { auctionEndpoint, auctionRequest } from './auction-api.js';
 
+const refreshButton = document.getElementById('refresh-squads');
+const refreshStatus = document.getElementById('squad-refresh-status');
+const rosterNotice = document.getElementById('auction-roster-notice');
+
 function playerCard(player) {
   const figure = element('figure', { className: 'player-card' });
   const caption = element('figcaption');
@@ -26,6 +30,7 @@ function teamSection(headingId, name, players) {
     return section;
   }
 
+  section.append(element('p', { text: `${players.length} ${players.length === 1 ? 'player' : 'players'}`, className: 'muted' }));
   const list = element('ul', { className: 'player-grid', attrs: { role: 'list' } });
   for (const player of players) {
     const item = element('li');
@@ -45,32 +50,28 @@ function renderTeams(teams, players) {
   if (sections.length) document.getElementById('teams').replaceChildren(...sections);
 }
 
-async function followSales(teams, players) {
-  if (!(await auctionEndpoint().catch(() => null))) return;
-  const notice = document.getElementById('auction-roster-notice');
-  let lastRoster = '[[],[]]';
-  async function refresh() {
-    try {
-      const auction = await auctionRequest();
-      const current = JSON.stringify([auction.sales, auction.players.filter(({ manualEntry }) => manualEntry)]);
-      if (current !== lastRoster) {
-        renderTeams(teams, applyAuctionRoster(players, auction));
-        lastRoster = current;
-      }
-      notice.hidden = true;
-    } catch {
-      notice.hidden = false;
-    } finally {
-      window.setTimeout(refresh, 4000);
-    }
+async function refreshSquads(teams, players, announce = false) {
+  refreshButton.disabled = true;
+  refreshStatus.textContent = '';
+  try {
+    if (!(await auctionEndpoint())) return;
+    refreshButton.hidden = false;
+    const auction = await auctionRequest('/roster');
+    renderTeams(teams, applyAuctionRoster(players, auction));
+    rosterNotice.hidden = true;
+    if (announce) refreshStatus.textContent = 'Squads refreshed.';
+  } catch {
+    rosterNotice.hidden = false;
+  } finally {
+    refreshButton.disabled = false;
   }
-  await refresh();
 }
 
 try {
   const { teams, players } = await loadRoster();
   renderTeams(teams, players);
-  void followSales(teams, players);
+  refreshButton.addEventListener('click', () => void refreshSquads(teams, players, true));
+  void refreshSquads(teams, players);
 } catch (error) {
   console.error(error);
   document.getElementById('data-notice').hidden = false;

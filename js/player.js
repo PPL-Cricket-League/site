@@ -70,7 +70,9 @@ function renderPlayer(player, teamName, dates) {
   document.title = `${player.name} | Pratistha Premiere leaugue`;
   if (player.auctionOnly) {
     const summary = element('div', { className: 'card' });
-    summary.append(facts([['Player ID', player.id], ['Status', 'Registered for the auction']]));
+    const details = [['Player ID', player.id]];
+    details.push(teamName ? ['Team', teamName] : ['Status', 'Registered for the auction']);
+    summary.append(facts(details));
     content.replaceChildren(summary, matchAvailability(player, dates));
     message.hidden = true;
     return;
@@ -80,7 +82,7 @@ function renderPlayer(player, teamName, dates) {
   portrait.append(playerPhoto(player));
   const overview = element('div', { className: 'profile-overview' });
   const details = [
-    ['Team', teamName], ['Role', player.role, 'role'], ['Strengths', player.proficiency, 'proficiency'],
+    ['Team', teamName ?? 'Team to be announced'], ['Role', player.role, 'role'], ['Strengths', player.proficiency, 'proficiency'],
     ['Batting style', player.battingStyle], ['Bowling style', player.bowlingStyle],
   ];
   overview.append(facts(details.filter(([, value]) => value)));
@@ -108,13 +110,16 @@ try {
   const [{ teams, players }, { matches }, auction] = await Promise.all([
     id ? loadRoster(tournament) : { teams: [], players: [] },
     tournament,
-    id ? auctionRequest().catch(() => null) : null,
+    id ? auctionRequest('/roster').catch(() => {
+      document.getElementById('profile-auction-notice').hidden = false;
+      return null;
+    }) : null,
   ]);
   const player = applyAuctionRoster(players, auction).find((entry) => entry.id === id);
   if (player) {
     const team = teams.find((entry) => entry.id === player.teamId);
     const dates = [...new Set(matches.map(({ date }) => date).filter(date => formatDate(date) !== 'TBD'))].sort();
-    renderPlayer(player, team?.name ?? 'Team to be announced', dates);
+    renderPlayer(player, team?.name, dates);
   } else {
     message.textContent = 'Player profile not found. Choose a player from the Players page.';
   }

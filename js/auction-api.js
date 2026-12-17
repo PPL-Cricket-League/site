@@ -2,6 +2,8 @@ const configUrl = new URL('../data/auction.json', import.meta.url);
 const localHosts = ['localhost', '127.0.0.1', '[::1]'];
 let endpoint;
 
+export const SPECTATOR_REFRESH_MS = 15_000;
+
 export function auctionEndpoint() {
   endpoint ??= fetch(configUrl, { cache: 'no-cache' }).then(async (response) => {
     if (response.status === 404) return null;
@@ -20,11 +22,12 @@ export function auctionEndpoint() {
   return endpoint;
 }
 
-export async function auctionRequest(route = '', { token, data } = {}) {
+export async function auctionRequest(route = '', { token, data, viewer } = {}) {
   const url = await auctionEndpoint();
   if (!url) return null;
   const headers = {};
   if (token) headers.Authorization = `Bearer ${token}`;
+  if (viewer) headers['X-Auction-Viewer'] = viewer;
   if (data) headers['Content-Type'] = 'application/json';
   const response = await fetch(url + route, {
     method: data ? 'POST' : 'GET', headers, body: data && JSON.stringify(data),
@@ -34,6 +37,8 @@ export async function auctionRequest(route = '', { token, data } = {}) {
   if (!response.ok || !result) {
     const error = new Error(result?.error || 'The auction service is temporarily unavailable.');
     error.status = response.status;
+    error.code = result?.code;
+    error.viewership = result?.viewership;
     throw error;
   }
   return result;

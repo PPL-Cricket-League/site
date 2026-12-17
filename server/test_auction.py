@@ -2,9 +2,12 @@ import io
 import json
 import os
 import tempfile
+import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
+from uuid import uuid4
 from wsgiref.util import setup_testing_defaults
 
 from .auction import create_app
@@ -32,20 +35,28 @@ class AuctionTest(unittest.TestCase):
         self.app = create_app(self.db)
         self.token = None
 
-    def request(self, route="", data=None, expected=200):
+    def request(self, route="", data=None, expected=200, viewer=None):
         environ = {}
         setup_testing_defaults(environ)
-        environ["PATH_INFO"] = "/api/auction" + route
+        path, _, query = route.partition("?")
+        environ["PATH_INFO"] = "/api/auction" + path
+        environ["QUERY_STRING"] = query
         if data is not None:
             body = json.dumps(data).encode()
             environ.update(REQUEST_METHOD="POST", CONTENT_TYPE="application/json", CONTENT_LENGTH=str(len(body)))
             environ["wsgi.input"] = io.BytesIO(body)
         if self.token:
             environ["HTTP_AUTHORIZATION"] = f"Bearer {self.token}"
+        if viewer:
+            environ["HTTP_X_AUCTION_VIEWER"] = viewer
         status = []
         response = self.app(environ, lambda result, _headers: status.append(result))
-        self.assertEqual(int(status[0].split()[0]), expected, response)
-        return json.loads(b"".join(response))
+        status_code = int(status[0].split()[0])
+        result = json.loads(b"".join(response))
+        if expected is None:
+            return status_code, result
+        self.assertEqual(status_code, expected, response)
+        return result
 
     def sign_in(self):
         self.token = self.request("/login", {"password": self.password})["token"]
@@ -116,7 +127,10 @@ class AuctionTest(unittest.TestCase):
 
     def test_manual_player_pool_validation_and_sale(self):
         self.catalog["pool"].pop()
-        manual = {"name": "  Arjun   Das ", "availabilityPercent": 75.5, "email": "arjun@example.test"}
+        manual = {
+            "name": "  Arjun   Das ", "availabilityPercent": 75.5,
+            "email": "arjun@example.test", "phone": "+91 82345 67891",
+        }
         self.action("add-player", expected=401, player=manual)
         self.sign_in()
         self.action("add-player", expected=422, player={**manual, "availabilityPercent": 101})
@@ -128,7 +142,7 @@ class AuctionTest(unittest.TestCase):
         self.action("add-player", expected=422, player={**manual, "name": "Different Name", "email": "ARJUN@example.test"})
         self.action("open")
         self.action("nominate", player_id)
-        same_name = {"name": "Arjun Das", "availabilityPercent": 0, "phone": "08234567890"}
+        same_name = {"name": "Arjun Das", "availabilityPercent": 0, "email": "another@example.test", "phone": "08234567890"}
         self.action("add-player", player=same_name)
         self.action("add-player", expected=422, player={**same_name, "phone": "+91 82345 67890"})
         self.action("bid", "team-3")
@@ -148,14 +162,69 @@ class AuctionTest(unittest.TestCase):
         }):
             self.sign_in()
             self.action("add-player", expected=422, player={
-                "name": "Existing registration", "availabilityPercent": 75, "phone": "+91 82345 67890",
+                "name": "Existing registration", "availabilityPercent": 75,
+                "email": "other@example.test", "phone": "+91 82345 67890",
             })
+
+    def test_player_contacts_require_an_organiser_and_stay_private_after_sale(self):
+        player_id = "test-0"
+        route = f"/organiser/contacts?playerId={player_id}"
+        self.request(route, expected=401)
+        self.sign_in()
+        self.assertEqual(self.request(route), {})
+        details = {"email": "first@example.test", "phone": "+91 82345 67892"}
+        self.action("set-contacts", player_id, player=details)
+        self.assertEqual(self.request(route), {**details, "phone": "+918234567892"})
+        self.action("open")
+        self.action("nominate", player_id)
+        self.action("bid", "team-3")
+        sale = self.action("sold")
+        self.assertNotIn("first@example.test", json.dumps(sale))
+        self.assertNotIn("8234567892", json.dumps(self.request("/roster")))
+        self.token = None
+        self.request(route, expected=401)
 
     def test_increment_uses_current_bid(self):
         for current, following in [(90_000, 110_000), (100_000, 120_000), (110_000, 140_000),
                                    (220_000, 250_000), (500_000, 540_000), (510_000, 560_000)]:
             with self.subTest(current=current):
                 self.assertEqual(next_bid({"bids": [{"amount": current}]}), following)
+
+    def test_spectator_leases_expire_and_organiser_can_watch_at_capacity(self):
+        self.sign_in()
+        self.action("open")
+        admin_token, self.token = self.token, None
+        first, second = str(uuid4()), str(uuid4())
+        now = time.time()
+        with patch("server.auction.viewer_limit", return_value=1), patch("server.auction.time.time") as clock:
+            clock.return_value = now
+            self.request(expected=400)
+            self.assertEqual(self.request(viewer=first)["viewership"], {"count": 1, "limit": 1})
+            full = self.request(viewer=second, expected=429)
+            self.assertEqual(full["code"], "viewer_limit")
+            self.assertNotIn("active", full)
+            self.request("/organiser", expected=401, viewer=second)
+            self.assertEqual(set(self.request("/roster")), {"players", "sales"})
+            self.token = admin_token
+            self.assertEqual(self.request("/organiser")["viewership"], {"count": 1, "limit": 1})
+            self.assertEqual(self.action("nominate", "test-0")["active"]["playerId"], "test-0")
+            self.assertEqual(self.request("/organiser")["active"]["playerId"], "test-0")
+            self.token = None
+            clock.return_value += 30
+            self.assertEqual(self.request(viewer=first)["viewership"]["count"], 1)
+            clock.return_value += 16
+            self.request(viewer=second, expected=429)
+            clock.return_value += 30
+            self.assertEqual(self.request(viewer=second)["viewership"]["count"], 1)
+
+    def test_concurrent_spectators_cannot_exceed_limit(self):
+        self.sign_in()
+        self.action("open")
+        self.token = None
+        with patch("server.auction.viewer_limit", return_value=2), ThreadPoolExecutor(max_workers=6) as pool:
+            requests = [pool.submit(self.request, expected=None, viewer=str(uuid4())) for _ in range(6)]
+            statuses = sorted(request.result()[0] for request in requests)
+        self.assertEqual(statuses, [200, 200, 429, 429, 429, 429])
 
 
 if __name__ == "__main__":

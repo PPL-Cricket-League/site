@@ -16,7 +16,11 @@ Use the preview URL so the pages can request the tournament and player data over
 
 ## Live player auction
 
-**Auction** in the site navigation shows the current lot, team purses and confirmed results. The organiser signs in on the same page to run bidding. Confirmed sales and reversals also update the Teams page.
+**Auction** in the site navigation shows the current lot, team purses and confirmed results. Use **Organiser access** at the top of the Auction page or bookmark `auction.html?view=organiser` to sign in directly. The organiser page opens without requesting a spectator seat. Confirmed sales and reversals also update the Teams page.
+
+The public Auction page refreshes every 15 seconds. The Teams page loads confirmed assignments when opened or when you select **Refresh squads**. The organiser sees the result of each action as soon as the API confirms it.
+
+During live bidding, the auction page shows the number of active spectator sessions. Set `viewerLimit` in `data/auction.json` for the API host to change the default of 50. A seat expires after 45 seconds without a refresh. When the live feed is full, new spectators see a capacity message and retry every 30 seconds. Organiser sessions bypass the cap, and confirmed rosters and final auction history stay publicly available.
 
 For a local preview, run these commands from the repository root in PowerShell. Use a temporary password of at least 12 characters.
 
@@ -27,8 +31,18 @@ python -m server.auction --port 8000
 
 Open `http://127.0.0.1:8000/auction.html`. The preview stores auction data in `.auction/auction.sqlite3`. The normal static preview can show the rest of the site without the auction service.
 
+For a rehearsal, start the preview with a separate database. Choose a new filename to start over.
+
+~~~powershell
+$env:AUCTION_DB = Join-Path $PWD '.auction/trial.sqlite3'
+python -m server.auction --port 8011
+~~~
+
+Open `http://127.0.0.1:8011/auction.html`. Use the temporary organiser password and dummy contact details. Manual entries, bids, sales and corrections stay in the trial database. The Python preview connects to its own API even when the published website is configured to use an external API.
+
 - Set the starting purse and minimum squad size in `data/auction.json` before opening the auction. Existing team assignments count toward the minimum. Unassigned public players other than captains are eligible. The service saves a snapshot of the rules and player pool when the organiser opens the auction.
-- Use **Add player manually** to enter a public name, availability from 0 to 100 percent, and at least one private contact detail. The organiser can add players before opening the auction and during bidding. Matching emails or phone numbers are checked against earlier manual entries. To check form registrations too, set `AUCTION_REGISTRATION_CSV` to the latest private Form Responses export on the API host. The local preview can also use the single Form Responses 1 export in the Git-ignored `data/players/` folder. Auction displays mark same-name players and show their public IDs.
+- Use **Add player manually** to enter a public name, availability from 0 to 100 percent, and both email and WhatsApp details. The organiser can add players before opening the auction and during bidding. Matching emails or phone numbers are checked against earlier manual entries. Auction displays mark same-name players and show their public IDs.
+- The organiser can view and save private contacts for the selected player. Set `AUCTION_REGISTRATION_CSV` to the latest private Form Responses export on the API host, and optionally set `AUCTION_IDENTITY_CSV` to the private Player Identities export to match duplicate names by their saved IDs. The local preview can use these CSV exports from the Git-ignored `data/players/` folder.
 - Manually entered players join a team's roster when sold. The probable pool on each auction team card multiplies squad size by the average of reported availability and rounds to the nearest player.
 - For the public site, deploy the WSGI application `server.auction:application` behind HTTPS with access to the site's current `data/` files. Set `AUCTION_PASSWORD` through the host's secret settings and `AUCTION_DB` to a persistent writable SQLite path. Keep the database available after the auction so the website can display its history.
 - To leave the site on GitHub Pages, set `AUCTION_ALLOWED_ORIGINS` on the API host to the site's HTTPS origin and set `apiUrl` in `data/auction.json` to the API's full HTTPS address ending in `/api/auction`. If the same WSGI host also serves the site, set `AUCTION_SERVE_SITE=1` and use `/api/auction` for `apiUrl`.

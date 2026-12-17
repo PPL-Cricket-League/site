@@ -6,8 +6,8 @@
   <meta name="description" content="Browse the published player directory for Pratistha Premiere leaugue.">
   <meta name="theme-color" content="#142c23">
   <title>Players | Pratistha Premiere leaugue</title>
-  <link rel="stylesheet" href="css/site.css?v=tournament-nav">
-  <script type="module" src="js/players.js?v=manual-roster"></script>
+  <link rel="stylesheet" href="css/site.css?v=confirmed-teams">
+  <script type="module" src="js/players.js?v=confirmed-teams"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -60,11 +60,13 @@
     <section class="section" aria-labelledby="players-directory-heading">
       <h2 id="players-directory-heading" class="section-heading">Player directory</h2>
       <p id="players-message" class="empty-state" role="status">Loading players…</p>
+      <p id="players-auction-notice" class="notice" role="status" hidden>The latest auction assignments could not load. Refresh the page to try again.</p>
       <div id="players-directory" class="table-scroll" tabindex="0" role="region" aria-labelledby="players-directory-heading" hidden>
         <table class="players-table" aria-labelledby="players-directory-heading">
           <thead>
             <tr>
               <th scope="col">Player</th>
+              <th scope="col">Team</th>
               <th scope="col">Availability</th>
             </tr>
           </thead>

@@ -6,8 +6,8 @@
   <meta name="description" content="See the teams and player rosters for Pratistha Premiere leaugue.">
   <meta name="theme-color" content="#142c23">
   <title>Teams and players | Pratistha Premiere leaugue</title>
-  <link rel="stylesheet" href="css/site.css?v=tournament-nav">
-  <script type="module" src="js/teams.js?v=manual-roster"></script>
+  <link rel="stylesheet" href="css/site.css?v=squad-refresh">
+  <script type="module" src="js/teams.js?v=squad-refresh"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -38,9 +38,13 @@
       <p class="eyebrow">Fifth edition</p>
       <h1>Teams and players</h1>
       <p>Four teams take the field. Check the <a href="rules.html" class="text-link">tournament rules</a> for eligibility updates.</p>
+      <div class="squad-actions">
+        <button id="refresh-squads" class="button button-outline" type="button" hidden>Refresh squads</button>
+        <span id="squad-refresh-status" class="muted" role="status"></span>
+      </div>
     </header>
     <p class="notice" id="data-notice" role="status" hidden>The team list could not load. Refresh the page to try again.</p>
-    <p class="notice" id="auction-roster-notice" role="status" hidden>Live roster updates are temporarily unavailable.</p>
+    <p class="notice" id="auction-roster-notice" role="status" hidden>The latest auction roster could not load. Refresh the page to try again.</p>
     <div class="section team-grid" id="teams">
       <p class="empty-state">Team names and rosters will appear as they are announced.</p>
     </div>

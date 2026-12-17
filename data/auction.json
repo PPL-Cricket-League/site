@@ -1,5 +1,6 @@
 {
   "apiUrl": "",
   "startingPurse": 3000000,
-  "minimumSquad": 15
+  "minimumSquad": 15,
+  "viewerLimit": 50
 }

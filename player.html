@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#142c23">
   <title>Player profile | Pratistha Premiere leaugue</title>
   <link rel="stylesheet" href="css/site.css?v=tournament-nav">
-  <script type="module" src="js/player.js?v=manual-roster"></script>
+  <script type="module" src="js/player.js?v=confirmed-teams"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -39,6 +39,7 @@
       <h1 id="player-name">Player profile</h1>
     </header>
     <p id="profile-message" class="empty-state section" role="status">Loading player profile…</p>
+    <p id="profile-auction-notice" class="notice" role="status" hidden>The latest auction assignment could not load. Refresh the page to try again.</p>
     <div id="profile-content" class="section profile-content"></div>
     <noscript><p class="notice">Enable JavaScript to see player profiles.</p></noscript>
   </main>

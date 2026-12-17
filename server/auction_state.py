@@ -2,7 +2,7 @@ from collections import Counter
 from unicodedata import normalize
 from uuid import uuid4
 
-from .player_identity import contact_digest, contact_keys
+from .player_identity import contact_details, contact_digest, contact_keys
 
 OPENING_BID = 10_000
 
@@ -30,6 +30,20 @@ def available_players(state, catalog):
     return [player for player in auction_pool(state, catalog) if player["id"] not in sold]
 
 
+def set_player_contacts(state, player_id, details, registered, own_registered=()):
+    keys = contact_keys(details.get("email"), details.get("phone"))
+    if len(keys) != 2:
+        raise AuctionError("Enter a valid email and WhatsApp number. Use a country code for international numbers.")
+    digests = [contact_digest(key) for key in keys]
+    current = state.get("manualContacts", {})
+    if any((digest in registered and digest not in own_registered)
+           or (digest in current and current[digest] != player_id) for digest in digests):
+        raise AuctionError("A player already uses that email or WhatsApp number. Select their existing auction entry.")
+    state["manualContacts"] = {digest: owner for digest, owner in current.items() if owner != player_id}
+    state["manualContacts"].update(dict.fromkeys(digests, player_id))
+    state.setdefault("playerContactDetails", {})[player_id] = contact_details(keys)
+
+
 def add_player(state, details, registered):
     if state["phase"] not in ("ready", "open"):
         raise AuctionError("Reopen the auction before adding a player.")
@@ -40,16 +54,8 @@ def add_player(state, details, registered):
     availability = details.get("availabilityPercent")
     if type(availability) not in (int, float) or not 0 <= availability <= 100:
         raise AuctionError("Enter an availability percentage between 0 and 100.")
-    email, phone = details.get("email"), details.get("phone")
-    keys = contact_keys(email, phone)
-    if (not keys or (email and not any(key.startswith("email:") for key in keys))
-            or (phone and not any(key.startswith("phone:") for key in keys))):
-        raise AuctionError("Enter a valid email address or phone number. Use a country code for international numbers.")
-    digests = [contact_digest(key) for key in keys]
-    if any(digest in registered or digest in state.get("manualContacts", {}) for digest in digests):
-        raise AuctionError("A player already uses that email or phone number. Select their existing auction entry.")
     player_id = f"manual-{uuid4().hex}"
-    state.setdefault("manualContacts", {}).update(dict.fromkeys(digests, player_id))
+    set_player_contacts(state, player_id, details, registered)
     state.setdefault("manualPlayers", []).append({
         "id": player_id, "name": name, "availabilityPercent": availability, "manualEntry": True,
     })
