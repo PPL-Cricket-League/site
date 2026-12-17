@@ -1390,5 +1390,28 @@
     "role": "Bowler",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/cSdueT"
+  },
+  {
+    "id": "player-56",
+    "name": "Sumeet Singj Khuman",
+    "availabilityPercent": 42.86,
+    "availabilityByDate": {
+      "2027-01-16": "weekend-selected",
+      "2027-01-17": "weekend-selected",
+      "2027-01-23": "weekend-not-selected",
+      "2027-01-24": "weekend-not-selected",
+      "2027-01-30": "weekend-not-selected",
+      "2027-01-31": "weekend-not-selected",
+      "2027-02-06": "weekend-selected",
+      "2027-02-07": "weekend-selected",
+      "2027-02-13": "weekend-not-selected",
+      "2027-02-14": "weekend-not-selected",
+      "2027-02-20": "weekend-not-selected",
+      "2027-02-21": "weekend-not-selected",
+      "2027-02-27": "weekend-selected",
+      "2027-02-28": "weekend-selected"
+    },
+    "role": "Allrounder",
+    "proficiency": "Inning-accumulator"
   }
 ]
