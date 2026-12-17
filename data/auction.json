@@ -1,5 +1,5 @@
 {
-  "apiUrl": "",
+  "apiUrl": "https://choubisat.pythonanywhere.com/api/auction",
   "startingPurse": 3000000,
   "minimumSquad": 15,
   "viewerLimit": 50
