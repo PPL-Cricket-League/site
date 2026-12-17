@@ -19,11 +19,11 @@ function facts(entries) {
 }
 
 const availabilityLabels = new Map([
-  ['available', 'Available'],
-  ['unavailable', 'Unavailable'],
+  ['available', 'Yes'],
+  ['unavailable', 'No'],
   ['unsure', 'Unsure'],
-  ['weekend-selected', 'Weekend selected'],
-  ['weekend-not-selected', 'Weekend not selected'],
+  ['weekend-selected', 'Yes'],
+  ['weekend-not-selected', 'No'],
 ]);
 
 function matchAvailability(player, dates) {
@@ -54,7 +54,7 @@ function matchAvailability(player, dates) {
     const day = element('th', { attrs: { scope: 'row' } });
     day.append(element('time', { text: `${formatWeekday(date)}, ${formatDate(date)}`, attrs: { datetime: date } }));
     const label = availabilityLabels.get(player.availabilityByDate?.[date]);
-    row.append(day, element('td', { text: label ?? 'No public response', className: label ? undefined : 'muted' }));
+    row.append(day, element('td', { text: label ?? 'T.B.D', className: label ? undefined : 'muted' }));
     body.append(row);
   }
   table.append(head, body);
