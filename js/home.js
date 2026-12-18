@@ -23,10 +23,11 @@ function announceLink(maybeUrl) {
   return null;
 }
 
-function renderAnnouncements(announcements) {
+function renderAnnouncements(announcements, timeZone) {
   if (!announcements.length) return;
   const list = element('div', { className: 'notice-list' });
-  for (const { title, text, date, deadline, deadlineLabel, featured, link } of announcements) {
+  const zone = timeZone === 'Asia/Kolkata' ? 'IST' : timeZone;
+  for (const { title, text, date, time, venue, deadline, deadlineLabel, featured, link } of announcements) {
     const article = element('article', { className: featured ? 'card announcement-featured' : 'card' });
     article.append(element('h3', { text: title }));
     if (date && formatDate(date) !== 'TBD') {
@@ -36,6 +37,22 @@ function renderAnnouncements(announcements) {
         attrs: { datetime: date },
       }));
     }
+    const start = formatTime(time);
+    const details = element('dl', { className: 'announcement-event-details' });
+    for (const [label, value] of [
+      ['Planned start', start === 'TBD' ? null : element('time', {
+        text: [start, zone].filter(Boolean).join(' '), attrs: { datetime: time },
+      })],
+      ['Venue', venue],
+    ]) {
+      if (!value) continue;
+      const detail = element('div');
+      const description = element('dd');
+      description.append(value);
+      detail.append(element('dt', { text: label }), description);
+      details.append(detail);
+    }
+    if (details.childElementCount) article.append(details);
     if (text) article.append(element('p', { text }));
     if (deadline && formatDate(deadline) !== 'TBD') {
       const due = element('p', { text: `${deadlineLabel || 'By'} `, className: 'announcement-deadline' });
@@ -46,7 +63,7 @@ function renderAnnouncements(announcements) {
     }
     if (link?.label && link.url) {
       const href = announceLink(link.url);
-      if (href) article.append(element('a', { text: link.label, className: 'text-link', attrs: { href } }));
+      if (href) article.append(element('a', { text: link.label, className: featured ? 'button' : 'text-link', attrs: { href } }));
     }
     list.append(article);
   }
@@ -65,7 +82,7 @@ try {
   const { name, stage, announcements, matches } = tournament;
   document.getElementById('tournament-name').textContent = name;
   document.getElementById('tournament-stage').textContent = stage;
-  renderAnnouncements(announcements);
+  renderAnnouncements(announcements, tournament.timeZone);
 
   const next = nextMatch(matches, tournament.timeZone);
   if (next) {

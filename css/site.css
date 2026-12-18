@@ -307,7 +307,7 @@ a { color: inherit; text-underline-offset: .22em; }
 .summary-card h2 + p, .summary-card p + p { margin: 0; }
 .summary-card .text-link { margin-top: auto; padding-top: .35rem; }
 .summary-card .detail { font-size: .91rem; }
-.home-updates { display: grid; gap: 1.15rem; }
+.home-updates { display: grid; gap: 1.15rem; margin-top: clamp(1.2rem, 3vw, 2rem); }
 .notice-list { display: grid; gap: .75rem; }
 .notice-list .card > * + * { margin-top: .4rem; }
 .notice-list .text-link { display: inline-block; }
@@ -345,6 +345,24 @@ a { color: inherit; text-underline-offset: .22em; }
   font-size: clamp(1.08rem, 2.65vw, 1.5rem);
   line-height: 1.3;
 }
+.announcement-event-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 0;
+}
+.announcement-event-details > div {
+  flex: 1 1 7.5rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.announcement-featured .announcement-event-details > div {
+  border-color: #789588;
+  background: #ffffff0d;
+}
+.announcement-event-details dt { font-size: .83rem; }
+.announcement-event-details dd { margin: 0; font-size: 1.05rem; font-weight: 730; }
 .announcement-featured .announcement-deadline {
   display: block;
   padding: .8rem 0 0;
@@ -500,8 +518,12 @@ a { color: inherit; text-underline-offset: .22em; }
   .hero {
     grid-template-areas: "copy visual";
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    min-height: clamp(24rem, 45vw, 32rem);
+    min-height: clamp(23rem, 36vw, 27rem);
   }
-  .hero-copy { padding-inline-end: clamp(1rem, 2vw, 2rem); }
+  .hero-copy {
+    padding: clamp(1.6rem, 3.2vw, 3rem);
+    padding-inline-end: clamp(1rem, 2vw, 2rem);
+  }
+  .hero h1 { font-size: clamp(2.75rem, 4.8vw, 4.35rem); }
   .hero-visual::after { background: linear-gradient(90deg, #183428 0%, transparent 20%); }
 }

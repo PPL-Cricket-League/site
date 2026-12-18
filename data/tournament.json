@@ -15,8 +15,12 @@
       "title": "PPL5 Player Auction",
       "featured": true,
       "date": "2026-12-20",
-      "deadline": "2026-12-14",
-      "deadlineLabel": "Auction details and rules will be published here by"
+      "time": "14:00",
+      "venue": "Club Area",
+      "link": {
+        "label": "View the Auction page",
+        "url": "auction.html"
+      }
     },
     {
       "title": "Player registration",
