@@ -15,7 +15,7 @@
     {
       "id": "team-2",
       "name": "Rahul XI",
-      "squadSize": 15,
+      "squadSize": 16,
       "purse": 0
     },
     {
@@ -54,6 +54,12 @@
       "id": "player-08",
       "name": "Varun Varshney",
       "teamId": "team-3",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-58",
+      "name": "Anuj",
+      "teamId": "team-2",
       "availabilityPercent": 85.71
     },
     {
