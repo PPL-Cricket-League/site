@@ -1,4 +1,5 @@
 from collections import Counter
+from itertools import combinations
 from unicodedata import normalize
 from uuid import uuid4
 
@@ -80,12 +81,45 @@ def team_status(state, catalog):
     return teams
 
 
-def bid_problem(team, teams, available, amount):
+def release_candidates(state):
+    highest = Counter()
+    for sale in state["sales"]:
+        team_id = sale["teamId"]
+        highest[team_id] = max(highest[team_id], sale["amount"])
+    return [sale for sale in state["sales"] if sale["amount"] == highest[sale["teamId"]]]
+
+
+def release_restrictions(state):
+    restrictions = {}
+    for release in state.get("releases", []):
+        restrictions.setdefault(release["playerId"], set()).add(release["teamId"])
+    return restrictions
+
+
+def can_fill_squads(required, available, restrictions):
+    if sum(required.values()) > len(available):
+        return False
+    if not restrictions:
+        return True
+    needing_players = [team_id for team_id, count in required.items() if count]
+    # Every group of teams needs enough players eligible for at least one team in the group.
+    for size in range(1, len(needing_players) + 1):
+        for group in combinations(needing_players, size):
+            eligible = sum(not restrictions.get(player["id"], set()).issuperset(group) for player in available)
+            if eligible < sum(required[team_id] for team_id in group):
+                return False
+    return True
+
+
+def bid_problem(team, teams, available, amount, player_id, restrictions):
+    if team["id"] in restrictions.get(player_id, ()):
+        return "This team released this player and cannot bid for them again."
     if amount > team["bidCap"]:
         return "That bid would exceed the team's available purse after reserving points for required players."
-    required = sum(entry["requiredPurchases"] for entry in teams.values())
-    required -= int(team["requiredPurchases"] > 0)
-    if available - 1 < required:
+    required = {team_id: entry["requiredPurchases"] for team_id, entry in teams.items()}
+    required[team["id"]] = max(0, required[team["id"]] - 1)
+    remaining = [player for player in available if player["id"] != player_id]
+    if not can_fill_squads(required, remaining, restrictions):
         return "That purchase would leave too few available players for the other required places."
     return None
 
@@ -93,6 +127,7 @@ def bid_problem(team, teams, available, amount):
 def public_state(state, catalog):
     teams = team_status(state, catalog)
     available = available_players(state, catalog)
+    restrictions = release_restrictions(state)
     required = sum(team["requiredPurchases"] for team in teams.values())
     active = state["active"]
     current = None
@@ -103,7 +138,7 @@ def public_state(state, catalog):
             team_id: (
                 "This team is already leading."
                 if leader and leader["teamId"] == team_id
-                else bid_problem(team, teams, len(available), amount)
+                else bid_problem(team, teams, available, amount, active["playerId"], restrictions)
             )
             for team_id, team in teams.items()
         }
@@ -114,6 +149,8 @@ def public_state(state, catalog):
         "minimumSquad": catalog["minimumSquad"], "startingPurse": catalog["startingPurse"],
         "teams": list(teams.values()), "players": catalog["assigned"] + auction_pool(state, catalog),
         "sales": state["sales"],
+        "releases": state.get("releases", []),
+        "releaseCandidates": release_candidates(state) if state["phase"] == "open" and not active else [],
         "unsold": {player["id"]: state["unsold"][player["id"]] for player in available if player["id"] in state["unsold"]},
         "available": [player["id"] for player in available],
         "active": current, "poolShortfall": max(0, required - len(available)),
@@ -152,7 +189,7 @@ def apply_action(state, catalog, action, target):
         if active["bids"] and active["bids"][-1]["teamId"] == target:
             raise AuctionError("This team is already leading.")
         amount = next_bid(active)
-        problem = bid_problem(teams[target], teams, len(available), amount)
+        problem = bid_problem(teams[target], teams, available, amount, active["playerId"], release_restrictions(state))
         if problem:
             raise AuctionError(problem)
         active["bids"].append({"teamId": target, "amount": amount})
@@ -173,6 +210,21 @@ def apply_action(state, catalog, action, target):
                 raise AuctionError("Undo the bids before marking this player unsold.")
             state["unsold"][player_id] = state["unsold"].get(player_id, 0) + 1
         state["active"] = None
+    elif action == "release":
+        if active:
+            raise AuctionError("Finish the current lot before releasing a player.")
+        sale = next((entry for entry in release_candidates(state) if entry["playerId"] == target), None)
+        if sale is None:
+            raise AuctionError("Choose one of the team's highest-priced auction purchases.")
+        team_id = sale["teamId"]
+        restrictions = release_restrictions(state)
+        restrictions.setdefault(target, set()).add(team_id)
+        required = {key: team["requiredPurchases"] for key, team in teams.items()}
+        required[team_id] = max(0, catalog["minimumSquad"] - teams[team_id]["squadSize"] + 1)
+        if not can_fill_squads(required, [*available, {"id": target}], restrictions):
+            raise AuctionError("This release would leave too few eligible players to fill the minimum squads. Add another player before releasing.")
+        state["sales"].remove(sale)
+        state.setdefault("releases", []).append(sale)
     elif action == "undo-sale":
         if active or not state["sales"]:
             raise AuctionError("Finish the current lot before reversing the latest sale.")

@@ -159,13 +159,14 @@ function teamCard(team, players, active, phase) {
   return card;
 }
 
-function outcomeBadge(sold) {
+function outcomeBadge(status) {
+  const icon = { Sold: '✓', Unsold: '–', Released: '↩' }[status];
   const badge = element('span', { className: 'auction-outcome' });
   badge.append(element('span', {
-    text: sold ? '✓' : '–',
-    className: `auction-outcome-icon auction-outcome-${sold ? 'sold' : 'unsold'}`,
+    text: icon,
+    className: `auction-outcome-icon auction-outcome-${status.toLowerCase()}`,
     attrs: { 'aria-hidden': 'true' },
-  }), sold ? 'Sold' : 'Unsold');
+  }), status);
   return badge;
 }
 
@@ -173,8 +174,12 @@ function renderHistory(players, names) {
   const history = get('auction-history');
   const unsold = Object.keys(state.unsold)
     .filter((playerId) => playerId !== state.active?.playerId)
-    .map((playerId) => ({ playerId }));
-  const outcomes = state.sales.slice().reverse().concat(unsold);
+    .map((playerId) => ({ playerId, status: 'Unsold' }));
+  const outcomes = [
+    ...state.sales.slice().reverse().map((sale) => ({ ...sale, status: 'Sold' })),
+    ...(state.releases ?? []).slice().reverse().map((sale) => ({ ...sale, status: 'Released' })),
+    ...unsold,
+  ];
   if (!outcomes.length) {
     history.replaceChildren(element('p', { className: 'empty-state', text: 'Sold and unsold players will appear here.' }));
     return;
@@ -185,17 +190,17 @@ function renderHistory(players, names) {
   const table = element('table');
   const head = element('thead');
   const headings = element('tr');
-  for (const label of ['Player', 'Status', 'Team', 'Sold for']) {
+  for (const label of ['Player', 'Status', 'Team', 'Price / refund']) {
     headings.append(element('th', { text: label, attrs: { scope: 'col' } }));
   }
   head.append(headings);
   const body = element('tbody');
-  for (const { playerId, teamId, amount } of outcomes) {
+  for (const { playerId, teamId, amount, status } of outcomes) {
     const row = element('tr');
     const player = element('th', { attrs: { scope: 'row' } });
     player.append(playerLink(players.get(playerId)));
     const outcome = element('td');
-    outcome.append(outcomeBadge(Boolean(teamId)));
+    outcome.append(outcomeBadge(status));
     row.append(player, outcome, element('td', { text: names.get(teamId) ?? '—' }),
       element('td', { text: teamId ? points(amount) : '—' }));
     body.append(row);
@@ -324,6 +329,20 @@ function renderControls() {
         confirm: players.length ? `Close the auction with ${players.length} players still available?` : 'Close the auction?',
       }),
     );
+    if (state.releaseCandidates?.length) {
+      const names = new Map(state.teams.map(({ id, name }) => [id, name]));
+      const roster = new Map(state.players.map((player) => [player.id, player]));
+      const releaseControls = element('div', { className: 'auction-actions' });
+      for (const { playerId, teamId, amount } of state.releaseCandidates) {
+        const player = roster.get(playerId);
+        const team = names.get(teamId);
+        releaseControls.append(actionButton(`Release ${player.name} (${playerReference(player)}) · ${team}`, 'release', {
+          target: playerId,
+          confirm: `Release ${player.name} (${playerReference(player)}) from ${team} and refund ${points(amount)}? ${team} cannot bid for this player again.`,
+        }));
+      }
+      content.push(releaseControls);
+    }
   }
   if (!content.includes(actions)) content.push(actions);
   const signout = element('button', { text: 'Sign out', className: 'button button-outline', attrs: { type: 'button' } });

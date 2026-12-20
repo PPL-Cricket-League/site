@@ -101,6 +101,90 @@ class AuctionTest(unittest.TestCase):
         self.assertEqual(self.action("unsold")["unsold"], {"test-0": 1})
         self.assertEqual(self.action("nominate", "test-0")["active"]["nextBid"], 10_000)
 
+    def test_release_refunds_highest_purchase_and_blocks_previous_teams(self):
+        self.sign_in()
+        self.action("open")
+        self.action("nominate", "test-0")
+        self.action("bid", "team-1")
+        self.action("sold")
+        self.action("nominate", "test-2")
+        self.action("bid", "team-1")
+        tied = self.action("sold")
+        self.assertEqual([sale["playerId"] for sale in tied["releaseCandidates"]], ["test-0", "test-2"])
+        self.action("nominate", "test-1")
+        self.action("bid", "team-2")
+        self.action("bid", "team-1")
+        self.action("release", "test-0", expected=422)
+        self.action("sold")
+
+        self.assertEqual([sale["playerId"] for sale in self.request()["releaseCandidates"]], ["test-1"])
+        self.action("release", "test-0", expected=422)
+        released = self.action("release", "test-1")
+        self.assertEqual(released["releases"], [{"playerId": "test-1", "teamId": "team-1", "amount": 30_000}])
+        self.assertEqual(released["teams"][0]["purse"], 2_980_000)
+        self.assertEqual(released["teams"][0]["squadSize"], 3)
+        self.assertIn("test-1", released["available"])
+        self.assertEqual(self.request("/roster")["sales"], released["sales"])
+
+        lot = self.action("nominate", "test-1")
+        self.assertEqual(lot["active"]["nextBid"], 10_000)
+        self.assertIn("released", lot["active"]["bidBlocks"]["team-1"])
+        self.action("bid", "team-1", expected=422)
+        self.action("bid", "team-2")
+        self.action("sold")
+        self.action("release", "test-1")
+        lot = self.action("nominate", "test-1")
+        for team_id in ("team-1", "team-2"):
+            self.assertIn("released", lot["active"]["bidBlocks"][team_id])
+        self.action("bid", "team-3")
+        self.action("sold")
+        self.assertIn("test-1", self.action("undo-sale")["available"])
+        lot = self.action("nominate", "test-1")
+        self.assertIn("released", lot["active"]["bidBlocks"]["team-1"])
+
+    def test_release_and_bids_protect_minimum_squads(self):
+        self.catalog["minimumSquad"] = 2
+        del self.catalog["pool"][4:]
+        self.sign_in()
+        self.action("open")
+        for index in range(4):
+            self.action("nominate", f"test-{index}")
+            self.action("bid", f"team-{index + 1}")
+            self.action("sold")
+        self.action("release", "test-0", expected=422)
+        self.action("release", "test-1", expected=422)
+        state = self.action("add-player", player={
+            "name": "Extra player", "email": "extra@example.com", "phone": "+919876543210", "availabilityPercent": 100,
+        })
+        extra_id = state["available"][0]
+        self.action("release", "test-0")
+        lot = self.action("nominate", extra_id)
+        self.assertIn("too few available players", lot["active"]["bidBlocks"]["team-2"])
+        self.action("bid", "team-2", expected=422)
+        self.action("bid", "team-1")
+        self.action("sold")
+
+        self.action("release", "test-1")
+        self.action("nominate", "test-0")
+        self.action("bid", "team-2")
+        self.action("sold")
+
+    def test_restarting_app_preserves_existing_auction_and_session(self):
+        self.sign_in()
+        self.action("open")
+        self.action("nominate", "test-0")
+        self.action("bid", "team-1")
+        self.action("sold")
+        self.action("nominate", "test-1")
+        self.action("bid", "team-2")
+        previous = self.request("/organiser")
+
+        self.app = create_app(self.db)
+
+        self.assertEqual(self.request("/organiser"), previous)
+        self.assertEqual(self.action("sold")["sales"][-1], {"playerId": "test-1", "teamId": "team-2", "amount": 10_000})
+        self.assertEqual(self.action("release", "test-0")["teams"][0]["purse"], 3_000_000)
+
     def test_pool_reserve_and_close(self):
         self.sign_in()
         self.action("open")
