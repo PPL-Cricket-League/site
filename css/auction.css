@@ -134,6 +134,8 @@
 .auction-outcome-sold { background: #e4f3e8; color: #214b33; }
 .auction-outcome-unsold { background: #fff0d6; color: #674318; }
 .auction-outcome-released { background: #e7eefb; color: #293e63; }
+.auction-history-release > :is(th, td) { background: #f0f4fc; }
+.auction-reconciled { margin-top: 1.5rem; }
 
 @media (min-width: 42rem) {
   .auction-live { grid-template-columns: 1fr 1fr; }

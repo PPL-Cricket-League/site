@@ -172,22 +172,9 @@ function outcomeBadge(status) {
   return badge;
 }
 
-function renderHistory(players, names) {
-  const history = get('auction-history');
-  const unsold = Object.keys(state.unsold)
-    .filter((playerId) => playerId !== state.active?.playerId)
-    .map((playerId) => ({ playerId, status: 'Unsold' }));
-  const outcomes = [
-    ...state.sales.slice().reverse().map((sale) => ({ ...sale, status: 'Sold' })),
-    ...(state.releases ?? []).slice().reverse().map((sale) => ({ ...sale, status: 'Released' })),
-    ...unsold,
-  ];
-  if (!outcomes.length) {
-    history.replaceChildren(element('p', { className: 'empty-state', text: 'Sold and unsold players will appear here.' }));
-    return;
-  }
+function historyTable(outcomes, players, names, label) {
   const scroll = element('div', {
-    className: 'table-scroll', attrs: { tabindex: '0', role: 'region', 'aria-label': 'Player auction outcomes' },
+    className: 'table-scroll', attrs: { tabindex: '0', role: 'region', 'aria-label': label },
   });
   const table = element('table');
   const head = element('thead');
@@ -198,7 +185,7 @@ function renderHistory(players, names) {
   head.append(headings);
   const body = element('tbody');
   for (const { playerId, teamId, amount, status } of outcomes) {
-    const row = element('tr');
+    const row = element('tr', { className: status === 'Released' ? 'auction-history-release' : undefined });
     const player = element('th', { attrs: { scope: 'row' } });
     player.append(playerLink(players.get(playerId)));
     const outcome = element('td');
@@ -209,7 +196,48 @@ function renderHistory(players, names) {
   }
   table.append(head, body);
   scroll.append(table);
-  history.replaceChildren(scroll);
+  return scroll;
+}
+
+function renderHistory(players, names) {
+  const history = get('auction-history');
+  const lastRecorded = state.sales.findIndex(({ playerId }) => playerId === state.history?.lastRecordedSaleId);
+  const split = lastRecorded === -1 ? state.sales.length : lastRecorded + 1;
+  const sales = state.sales.map((sale) => ({ ...sale, status: 'Sold' }));
+  const recorded = sales.slice(0, split);
+  const recordedIds = new Set(recorded.map(({ playerId }) => playerId));
+  const releases = (state.releases ?? []).map((release) => ({ ...release, status: 'Released' }));
+  const unsold = Object.keys(state.unsold)
+    .filter((playerId) => playerId !== state.active?.playerId)
+    .map((playerId) => ({ playerId, status: 'Unsold' }));
+  const outcomes = [
+    ...recorded.flatMap((sale) => [...releases.filter((release) => release.beforeSalePlayerId === sale.playerId), sale]).reverse(),
+    ...releases.filter(({ beforeSalePlayerId }) => !recordedIds.has(beforeSalePlayerId)).reverse(),
+    ...unsold,
+  ];
+  if (!outcomes.length) {
+    history.replaceChildren(element('p', { className: 'empty-state', text: 'Sold and unsold players will appear here.' }));
+    return;
+  }
+  const reconciled = sales.slice(split).sort((first, second) =>
+    second.amount - first.amount || players.get(first.playerId).name.localeCompare(players.get(second.playerId).name));
+  const recordedTable = historyTable(outcomes, players, names, 'Recorded auction events');
+  if (!reconciled.length) {
+    history.replaceChildren(recordedTable);
+    return;
+  }
+  const reconciledSection = element('section', { className: 'auction-reconciled', attrs: { 'aria-labelledby': 'reconciled-heading' } });
+  reconciledSection.append(
+    element('h3', { text: 'Reconciled sales', attrs: { id: 'reconciled-heading' } }),
+    element('p', { className: 'muted', text: 'Added after the auction. Shown highest price first because the sale order was not recorded.' }),
+    historyTable(reconciled, players, names, 'Reconciled auction sales'),
+  );
+  history.replaceChildren(
+    element('h3', { text: 'Recorded auction events' }),
+    element('p', { className: 'muted', text: 'Shown in reverse auction order where known.' }),
+    recordedTable,
+    reconciledSection,
+  );
 }
 
 function renderPublic() {

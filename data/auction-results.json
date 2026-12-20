@@ -1,6 +1,9 @@
 {
   "revision": 579,
   "phase": "closed",
+  "history": {
+    "lastRecordedSaleId": "player-24"
+  },
   "minimumSquad": 15,
   "active": null,
   "unsold": {},
@@ -652,7 +655,8 @@
     {
       "playerId": "player-13",
       "teamId": "team-3",
-      "amount": 760000
+      "amount": 760000,
+      "beforeSalePlayerId": "player-24"
     }
   ]
 }
