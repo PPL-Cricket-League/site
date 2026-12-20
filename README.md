@@ -16,6 +16,19 @@ Use the preview URL so the pages can request the tournament and player data over
 
 ## Live player auction
 
+### Publish final results without the auction server
+
+After closing the auction, run the exporter from the PythonAnywhere checkout. It reads the database and writes only the public auction fields used by the site.
+
+```bash
+cd ~/ppl5
+python3 -B -m scripts.export_auction_results --db ~/ppl-auction-private/auction.sqlite3 > ~/auction-results.json
+```
+
+Download the resulting JSON and add it as `data/auction-results.json`. In `data/auction.json`, set `"resultsUrl": "./auction-results.json"`. Publish the frontend changes, JSON export and configuration together. Auction, Teams, Players, and individual profiles will read the static results. Verify the published squads, sales, and manually added player profiles before disabling the PythonAnywhere web app. Keep the SQLite backup privately if you need to reopen or audit the auction.
+
+### Run the live auction
+
 **Auction** in the site navigation shows the current lot, team purses and confirmed results. Use **Organiser access** at the top of the Auction page or bookmark `auction.html?view=organiser` to sign in directly. The organiser page opens without requesting a spectator seat. Confirmed sales and reversals also update the Teams page.
 
 The public Auction page refreshes every 45 seconds. The Teams page loads confirmed assignments when opened or when you select **Refresh squads**. The organiser sees the result of each action as soon as the API confirms it.

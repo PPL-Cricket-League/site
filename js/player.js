@@ -1,7 +1,7 @@
 import { element, formatDate, formatWeekday, loadTournament } from './site.js';
 import { cricketBadge, formatAvailability } from './player-details.js';
 import { applyAuctionRoster, cricHeroesLink, loadRoster, playerPhoto } from './roster.js?v=manual-roster';
-import { auctionRequest } from './auction-api.js';
+import { auctionRequest } from './auction-api.js?v=final-results';
 
 const title = document.getElementById('player-name');
 const message = document.getElementById('profile-message');
@@ -65,13 +65,17 @@ function matchAvailability(player, dates) {
   return section;
 }
 
-function renderPlayer(player, teamName, dates) {
+function renderPlayer(player, teamName, dates, saleAmount) {
   title.textContent = player.name;
   document.title = `${player.name} | Pratistha Premiere leaugue`;
+  const teamDetails = teamName ? [['Team', teamName]] : [];
+  if (Number.isInteger(saleAmount) && saleAmount > 0) {
+    teamDetails.push(['Auction value', `${saleAmount.toLocaleString('en-IN')} pts`]);
+  }
   if (player.auctionOnly) {
     const summary = element('div', { className: 'card' });
-    const details = [['Player ID', player.id]];
-    details.push(teamName ? ['Team', teamName] : ['Status', 'Registered for the auction']);
+    const details = [['Player ID', player.id], ...teamDetails];
+    if (!teamName) details.push(['Status', 'Registered for the auction']);
     summary.append(facts(details));
     content.replaceChildren(summary, matchAvailability(player, dates));
     message.hidden = true;
@@ -82,9 +86,11 @@ function renderPlayer(player, teamName, dates) {
   portrait.append(playerPhoto(player));
   const overview = element('div', { className: 'profile-overview' });
   const details = [
-    ['Team', teamName ?? 'Team to be announced'], ['Role', player.role, 'role'], ['Strengths', player.proficiency, 'proficiency'],
+    ...teamDetails,
+    ['Role', player.role, 'role'], ['Strengths', player.proficiency, 'proficiency'],
     ['Batting style', player.battingStyle], ['Bowling style', player.bowlingStyle],
   ];
+  if (!teamName) details.unshift(['Team', 'Team to be announced']);
   overview.append(facts(details.filter(([, value]) => value)));
   const href = cricHeroesLink(player.cricHeroesUrl);
   if (href) overview.append(element('a', { text: 'View CricHeroes profile', className: 'text-link', attrs: { href } }));
@@ -118,8 +124,9 @@ try {
   const player = applyAuctionRoster(players, auction).find((entry) => entry.id === id);
   if (player) {
     const team = teams.find((entry) => entry.id === player.teamId);
+    const sale = auction?.sales?.find(({ playerId }) => playerId === player.id);
     const dates = [...new Set(matches.map(({ date }) => date).filter(date => formatDate(date) !== 'TBD'))].sort();
-    renderPlayer(player, team?.name, dates);
+    renderPlayer(player, team?.name, dates, sale?.amount);
   } else {
     message.textContent = 'Player profile not found. Choose a player from the Players page.';
   }

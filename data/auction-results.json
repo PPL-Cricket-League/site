@@ -1,0 +1,652 @@
+{
+  "revision": 579,
+  "phase": "closed",
+  "minimumSquad": 15,
+  "active": null,
+  "unsold": {},
+  "available": [],
+  "teams": [
+    {
+      "id": "team-1",
+      "name": "Shailendra XI",
+      "squadSize": 16,
+      "purse": 70000
+    },
+    {
+      "id": "team-2",
+      "name": "Rahul XI",
+      "squadSize": 15,
+      "purse": 0
+    },
+    {
+      "id": "team-3",
+      "name": "Varun XI",
+      "squadSize": 16,
+      "purse": 0
+    },
+    {
+      "id": "team-4",
+      "name": "Ajay XI",
+      "squadSize": 15,
+      "purse": 10000
+    }
+  ],
+  "players": [
+    {
+      "id": "player-05",
+      "name": "Ajay rawat",
+      "teamId": "team-4",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-captain-team-2",
+      "name": "Rahul chaudhary",
+      "teamId": "team-2",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-captain-team-3",
+      "name": "Shailendra Arya",
+      "teamId": "team-1",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-08",
+      "name": "Varun Varshney",
+      "teamId": "team-3",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-01",
+      "name": "Amit Kumar",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-02",
+      "name": "Karan khosla",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-03",
+      "name": "Sumeet Verma",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-04",
+      "name": "Akhil Garg",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-06",
+      "name": "Vivek Tripathi",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-07",
+      "name": "Vipul Jain",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-09",
+      "name": "Prashant Srivastava",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-10",
+      "name": "Neelesh Gupta",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-11",
+      "name": "Nishant bansal",
+      "availabilityPercent": 42.86
+    },
+    {
+      "id": "player-12",
+      "name": "Abhinav Sharma",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-13",
+      "name": "Ankit Kamboj",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-14",
+      "name": "Ramesh Singh",
+      "availabilityPercent": 71.43
+    },
+    {
+      "id": "player-15",
+      "name": "Rahul Sharma",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-16",
+      "name": "Vishal Chaudhary",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-17",
+      "name": "Indranil Das Roy",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-18",
+      "name": "Nitin Singh",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-19",
+      "name": "Sidharth Gupta",
+      "availabilityPercent": 42.86
+    },
+    {
+      "id": "player-20",
+      "name": "Nikku Nishant",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-21",
+      "name": "Kuber Adhikari",
+      "availabilityPercent": 71.43
+    },
+    {
+      "id": "player-22",
+      "name": "Vicky chauhan",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-23",
+      "name": "Vijay Vardhan Shastri",
+      "availabilityPercent": 57.14
+    },
+    {
+      "id": "player-24",
+      "name": "Vishal Saxena",
+      "availabilityPercent": 71.43
+    },
+    {
+      "id": "player-25",
+      "name": "Nikhil Bhatia",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-26",
+      "name": "Pankaj Gupta",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-27",
+      "name": "Pawan Naryal",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-28",
+      "name": "Rahul Verma",
+      "availabilityPercent": 57.14
+    },
+    {
+      "id": "player-29",
+      "name": "Raman Kinger",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-30",
+      "name": "Puneet Singh",
+      "availabilityPercent": 14.29
+    },
+    {
+      "id": "player-31",
+      "name": "Lokesh tiwari",
+      "availabilityPercent": 57.14
+    },
+    {
+      "id": "player-32",
+      "name": "Chandan Singh Bangari",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-33",
+      "name": "Kamal Nijhara",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-34",
+      "name": "Tushar Choubisa",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-35",
+      "name": "Yashwant Raaj Sahai",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-36",
+      "name": "Vineet Malik",
+      "availabilityPercent": 57.14
+    },
+    {
+      "id": "player-37",
+      "name": "Jitender Vareniya",
+      "availabilityPercent": 71.43
+    },
+    {
+      "id": "player-38",
+      "name": "Dr Ranjan kumar",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-39",
+      "name": "Rajiv Yadav",
+      "availabilityPercent": 71.43
+    },
+    {
+      "id": "player-40",
+      "name": "Abhishek Nahal",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-41",
+      "name": "Prem Tiwari",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-42",
+      "name": "Vijay Pratap singh",
+      "availabilityPercent": 71.43
+    },
+    {
+      "id": "player-43",
+      "name": "Jayakrishnan Jayachandran",
+      "availabilityPercent": 71.43
+    },
+    {
+      "id": "player-44",
+      "name": "Kanhaiya Jha",
+      "availabilityPercent": 50
+    },
+    {
+      "id": "player-45",
+      "name": "Budhesh Chopra",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-46",
+      "name": "Himanshu Tripathi",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-47",
+      "name": "Saurav Sinha",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-48",
+      "name": "Vipin",
+      "availabilityPercent": 71.43
+    },
+    {
+      "id": "player-49",
+      "name": "Rahul Mangal",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-50",
+      "name": "Ajay Singh Pal",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-51",
+      "name": "rahul ranbir",
+      "availabilityPercent": 100
+    },
+    {
+      "id": "player-52",
+      "name": "Sachin Bajaj",
+      "availabilityPercent": 14.29
+    },
+    {
+      "id": "player-53",
+      "name": "Shiva kinker Mishra",
+      "availabilityPercent": 14.29
+    },
+    {
+      "id": "player-54",
+      "name": "RAHUL SATYA",
+      "availabilityPercent": 85.71
+    },
+    {
+      "id": "player-55",
+      "name": "Ankit aggarwal",
+      "availabilityPercent": 28.57
+    },
+    {
+      "id": "player-56",
+      "name": "Sumeet Singj Khuman",
+      "availabilityPercent": 42.86
+    },
+    {
+      "id": "player-57",
+      "name": "Amit kumar",
+      "availabilityPercent": 42.86
+    },
+    {
+      "id": "manual-60dd5cdb59a844568c41ce00a90fa017",
+      "name": "Honey",
+      "availabilityPercent": 100,
+      "manualEntry": true
+    },
+    {
+      "id": "manual-b5bf0244c8904693b197927a1df38304",
+      "name": "Hitendra Ahlawat",
+      "availabilityPercent": 100,
+      "manualEntry": true
+    },
+    {
+      "id": "manual-dd982ebd21d8494fb2e9af2b867d4525",
+      "name": "Sandeep Tiwari",
+      "availabilityPercent": 100,
+      "manualEntry": true
+    }
+  ],
+  "sales": [
+    {
+      "playerId": "player-11",
+      "teamId": "team-2",
+      "amount": 390000
+    },
+    {
+      "playerId": "player-14",
+      "teamId": "team-2",
+      "amount": 350000
+    },
+    {
+      "playerId": "player-38",
+      "teamId": "team-3",
+      "amount": 200000
+    },
+    {
+      "playerId": "player-47",
+      "teamId": "team-1",
+      "amount": 140000
+    },
+    {
+      "playerId": "player-23",
+      "teamId": "team-3",
+      "amount": 200000
+    },
+    {
+      "playerId": "player-19",
+      "teamId": "team-3",
+      "amount": 350000
+    },
+    {
+      "playerId": "player-50",
+      "teamId": "team-2",
+      "amount": 140000
+    },
+    {
+      "playerId": "player-27",
+      "teamId": "team-3",
+      "amount": 170000
+    },
+    {
+      "playerId": "player-54",
+      "teamId": "team-3",
+      "amount": 30000
+    },
+    {
+      "playerId": "player-52",
+      "teamId": "team-2",
+      "amount": 110000
+    },
+    {
+      "playerId": "player-31",
+      "teamId": "team-4",
+      "amount": 430000
+    },
+    {
+      "playerId": "player-41",
+      "teamId": "team-4",
+      "amount": 230000
+    },
+    {
+      "playerId": "player-01",
+      "teamId": "team-1",
+      "amount": 860000
+    },
+    {
+      "playerId": "player-35",
+      "teamId": "team-1",
+      "amount": 270000
+    },
+    {
+      "playerId": "player-43",
+      "teamId": "team-2",
+      "amount": 230000
+    },
+    {
+      "playerId": "player-15",
+      "teamId": "team-4",
+      "amount": 660000
+    },
+    {
+      "playerId": "player-44",
+      "teamId": "team-3",
+      "amount": 310000
+    },
+    {
+      "playerId": "player-36",
+      "teamId": "team-3",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-03",
+      "teamId": "team-2",
+      "amount": 430000
+    },
+    {
+      "playerId": "player-26",
+      "teamId": "team-4",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-30",
+      "teamId": "team-1",
+      "amount": 140000
+    },
+    {
+      "playerId": "player-33",
+      "teamId": "team-2",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-48",
+      "teamId": "team-3",
+      "amount": 10000
+    },
+    {
+      "playerId": "manual-60dd5cdb59a844568c41ce00a90fa017",
+      "teamId": "team-2",
+      "amount": 860000
+    },
+    {
+      "playerId": "player-57",
+      "teamId": "team-2",
+      "amount": 110000
+    },
+    {
+      "playerId": "player-42",
+      "teamId": "team-1",
+      "amount": 270000
+    },
+    {
+      "playerId": "player-37",
+      "teamId": "team-1",
+      "amount": 350000
+    },
+    {
+      "playerId": "player-04",
+      "teamId": "team-1",
+      "amount": 270000
+    },
+    {
+      "playerId": "player-10",
+      "teamId": "team-3",
+      "amount": 710000
+    },
+    {
+      "playerId": "player-39",
+      "teamId": "team-4",
+      "amount": 170000
+    },
+    {
+      "playerId": "player-56",
+      "teamId": "team-2",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-29",
+      "teamId": "team-4",
+      "amount": 170000
+    },
+    {
+      "playerId": "player-49",
+      "teamId": "team-3",
+      "amount": 30000
+    },
+    {
+      "playerId": "player-32",
+      "teamId": "team-1",
+      "amount": 350000
+    },
+    {
+      "playerId": "player-40",
+      "teamId": "team-3",
+      "amount": 90000
+    },
+    {
+      "playerId": "manual-b5bf0244c8904693b197927a1df38304",
+      "teamId": "team-4",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-25",
+      "teamId": "team-4",
+      "amount": 350000
+    },
+    {
+      "playerId": "player-17",
+      "teamId": "team-4",
+      "amount": 230000
+    },
+    {
+      "playerId": "player-16",
+      "teamId": "team-1",
+      "amount": 140000
+    },
+    {
+      "playerId": "player-07",
+      "teamId": "team-2",
+      "amount": 170000
+    },
+    {
+      "playerId": "player-22",
+      "teamId": "team-4",
+      "amount": 170000
+    },
+    {
+      "playerId": "player-18",
+      "teamId": "team-2",
+      "amount": 170000
+    },
+    {
+      "playerId": "player-24",
+      "teamId": "team-3",
+      "amount": 440000
+    },
+    {
+      "playerId": "player-53",
+      "teamId": "team-2",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-46",
+      "teamId": "team-2",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-02",
+      "teamId": "team-1",
+      "amount": 50000
+    },
+    {
+      "playerId": "player-06",
+      "teamId": "team-1",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-12",
+      "teamId": "team-1",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-28",
+      "teamId": "team-1",
+      "amount": 50000
+    },
+    {
+      "playerId": "player-20",
+      "teamId": "team-1",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-51",
+      "teamId": "team-1",
+      "amount": 10000
+    },
+    {
+      "playerId": "player-45",
+      "teamId": "team-3",
+      "amount": 110000
+    },
+    {
+      "playerId": "player-21",
+      "teamId": "team-3",
+      "amount": 240000
+    },
+    {
+      "playerId": "manual-dd982ebd21d8494fb2e9af2b867d4525",
+      "teamId": "team-3",
+      "amount": 100000
+    },
+    {
+      "playerId": "player-09",
+      "teamId": "team-4",
+      "amount": 150000
+    },
+    {
+      "playerId": "player-34",
+      "teamId": "team-4",
+      "amount": 170000
+    },
+    {
+      "playerId": "player-13",
+      "teamId": "team-4",
+      "amount": 140000
+    },
+    {
+      "playerId": "player-55",
+      "teamId": "team-4",
+      "amount": 100000
+    }
+  ],
+  "releases": [
+    {
+      "playerId": "player-13",
+      "teamId": "team-3",
+      "amount": 760000
+    }
+  ]
+}

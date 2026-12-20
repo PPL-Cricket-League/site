@@ -296,6 +296,7 @@ def static_response(environ, start_response):
             if relative == "data/auction.json":
                 settings = json.loads(resolved.read_text(encoding="utf-8"))
                 settings["apiUrl"] = API
+                settings.pop("resultsUrl", None)
                 return respond(start_response, "200 OK", settings)
             return respond(start_response, "200 OK", resolved.read_bytes(), content_type=(
                 mimetypes.guess_type(resolved)[0] or "application/octet-stream"

@@ -1,28 +1,57 @@
 const configUrl = new URL('../data/auction.json', import.meta.url);
 const localHosts = ['localhost', '127.0.0.1', '[::1]'];
-let endpoint;
+let config;
 
 export const SPECTATOR_REFRESH_MS = 45_000;
 
-export function auctionEndpoint() {
-  endpoint ??= fetch(configUrl, { cache: 'no-cache' }).then(async (response) => {
-    if (response.status === 404) return null;
+function auctionConfig() {
+  config ??= fetch(configUrl, { cache: 'no-cache' }).then(async (response) => {
+    if (response.status === 404) return {};
     if (!response.ok) throw new Error('Auction configuration is temporarily unavailable.');
-    const { apiUrl } = await response.json();
-    if (!apiUrl) return null;
-    const url = new URL(apiUrl, configUrl);
-    if ((url.protocol !== 'https:' && !localHosts.includes(url.hostname)) || url.username || url.password) {
-      throw new Error('The auction service requires an HTTPS address.');
-    }
-    return url.href.replace(/\/$/, '');
+    return response.json();
   }).catch((error) => {
-    endpoint = undefined;
+    config = undefined;
     throw error;
   });
-  return endpoint;
+  return config;
+}
+
+export async function auctionResultsUrl() {
+  const { resultsUrl } = await auctionConfig();
+  if (!resultsUrl) return null;
+  const url = new URL(resultsUrl, configUrl);
+  if (url.origin !== configUrl.origin || url.username || url.password) {
+    throw new Error('Final auction results must be hosted on this site.');
+  }
+  return url;
+}
+
+async function auctionEndpoint() {
+  const { apiUrl } = await auctionConfig();
+  if (!apiUrl) return null;
+  const url = new URL(apiUrl, configUrl);
+  if ((url.protocol !== 'https:' && !localHosts.includes(url.hostname)) || url.username || url.password) {
+    throw new Error('The auction service requires an HTTPS address.');
+  }
+  return url.href.replace(/\/$/, '');
+}
+
+export async function hasAuctionSource() {
+  return Boolean(await auctionResultsUrl() || await auctionEndpoint());
 }
 
 export async function auctionRequest(route = '', { token, data, viewer } = {}) {
+  const results = await auctionResultsUrl();
+  if (results) {
+    if (data || token || (route !== '' && route !== '/roster')) return null;
+    const response = await fetch(results, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error('Final auction results are temporarily unavailable.');
+    const archive = await response.json();
+    if (archive.phase !== 'closed' || !Array.isArray(archive.sales) || !Array.isArray(archive.players)) {
+      throw new Error('The final auction results file is invalid.');
+    }
+    return archive;
+  }
   const url = await auctionEndpoint();
   if (!url) return null;
   const headers = {};

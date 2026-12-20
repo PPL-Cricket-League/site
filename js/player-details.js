@@ -42,6 +42,18 @@ export function cricketDetail(kind, value) {
   return known || [label];
 }
 
+export function cricketBreakdown(players, kind) {
+  const counts = new Map();
+  for (const player of players) {
+    const [label] = cricketDetail(kind, player[kind]);
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  const ranked = [...counts].filter(([label]) => label)
+    .sort(([first, firstCount], [second, secondCount]) => secondCount - firstCount || first.localeCompare(second));
+  if (counts.has('') || !ranked.length) ranked.push(['', counts.get('') ?? 0]);
+  return ranked;
+}
+
 export function cricketBadge(kind, value) {
   const [label, drawing] = cricketDetail(kind, value);
   const badge = element('span', { className: 'cricket-badge' });

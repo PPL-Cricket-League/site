@@ -1,7 +1,7 @@
 import { element } from './site.js';
-import { availabilitySummary, cricketBadge, cricketDetail, formatAvailability } from './player-details.js?v=manual-roster';
+import { availabilitySummary, cricketBadge, cricketBreakdown, cricketDetail, formatAvailability } from './player-details.js?v=squad-summary';
 import { applyAuctionRoster, loadRoster, playerPhoto, playerProfileUrl } from './roster.js?v=manual-roster';
-import { auctionRequest } from './auction-api.js';
+import { auctionRequest } from './auction-api.js?v=final-results';
 
 function participantMetric(label, value) {
   const metric = element('div', { className: 'participant-metric' });
@@ -26,17 +26,8 @@ function categoryRow(label, total, count) {
 }
 
 function renderBreakdown(players, kind, tableId, missingLabel) {
-  const counts = new Map();
-  for (const player of players) {
-    const [label] = cricketDetail(kind, player[kind]);
-    counts.set(label, (counts.get(label) ?? 0) + 1);
-  }
-  const ranked = [...counts].filter(([label]) => label)
-    .sort(([first, firstCount], [second, secondCount]) => secondCount - firstCount || first.localeCompare(second));
-  const rows = ranked.map(([label, count]) => categoryRow(cricketBadge(kind, label), players.length, count));
-  if (counts.has('') || !rows.length) {
-    rows.push(categoryRow(missingLabel, players.length, counts.get('') ?? 0));
-  }
+  const rows = cricketBreakdown(players, kind).map(([label, count]) =>
+    categoryRow(label ? cricketBadge(kind, label) : missingLabel, players.length, count));
   document.getElementById(tableId).replaceChildren(...rows);
 }
 

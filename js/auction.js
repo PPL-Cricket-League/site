@@ -1,4 +1,4 @@
-import { auctionRequest, SPECTATOR_REFRESH_MS } from './auction-api.js?v=45s-spectators';
+import { auctionRequest, auctionResultsUrl, SPECTATOR_REFRESH_MS } from './auction-api.js?v=final-results';
 import { availabilitySummary, formatAvailability } from './player-details.js?v=manual-roster';
 import { playerProfileUrl } from './roster.js?v=manual-roster';
 import { element } from './site.js';
@@ -16,8 +16,9 @@ const contactPhone = get('auction-selected-phone');
 const status = get('auction-status');
 const viewership = get('auction-viewership');
 const organiserPanel = get('auction-organiser');
-const organiserView = new URLSearchParams(window.location.search).get('view') === 'organiser'
-  || window.location.hash === '#auction-organiser';
+const archiveUrl = await auctionResultsUrl().catch(() => null);
+const organiserView = !archiveUrl && (new URLSearchParams(window.location.search).get('view') === 'organiser'
+  || window.location.hash === '#auction-organiser');
 const format = new Intl.NumberFormat('en-IN');
 const points = (value) => `${format.format(value)} pts`;
 const phaseLabels = { ready: 'Auction has not opened', open: 'Auction is live', closed: 'Auction complete' };
@@ -43,7 +44,8 @@ function viewerSession() {
   return id;
 }
 
-const viewer = organiserView ? undefined : viewerSession();
+const viewer = organiserView || archiveUrl ? undefined : viewerSession();
+if (archiveUrl) get('auction-view-link').hidden = true;
 
 if (organiserView) {
   get('auction-title').textContent = 'Auction organiser';
@@ -407,12 +409,12 @@ async function refresh() {
       report('Your organiser session has expired. Sign in again.');
       return refresh();
     } else {
-      setStatus(state
+      setStatus(archiveUrl ? 'Unable to load the final auction results.' : state
         ? 'Live updates interrupted. Showing the last received auction state.'
         : 'Unable to connect to the auction. Retrying…');
     }
   }
-  return true;
+  return !archiveUrl;
 }
 
 async function act(action, target, player) {
