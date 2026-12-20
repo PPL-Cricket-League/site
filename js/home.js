@@ -88,7 +88,8 @@ try {
   if (next) {
     const reporting = next.reportingTime && `Report ${formatTime(next.reportingTime)}`;
     const start = next.time && `Start ${[formatTime(next.time), tournament.timeZone].filter(Boolean).join(' ')}`;
-    const details = [next.status === 'tentative' ? 'Tentative' : null, formatDate(next.date), reporting, start, next.venue].filter(Boolean);
+    const status = next.status === 'tentative' ? next.statusNote || 'Tentative' : null;
+    const details = [status, formatDate(next.date), reporting, start, next.venue].filter(Boolean);
     renderMatch('next-match', 'next-match-detail', matchTitle(tournament.teams, next), details.join(' · '));
   } else if (matches.some(({ date }) => date)) {
     document.getElementById('next-match').textContent = 'No upcoming match is listed.';

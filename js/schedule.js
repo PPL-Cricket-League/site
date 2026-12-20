@@ -54,6 +54,9 @@ function fixtureRow({ match, number, mapUrl, alternateGround }, teams) {
   }
 
   status.append(element("span", { className: `status status-${match.status}`, text: statusLabel(match.status) }));
+  if (match.status === "tentative" && match.statusNote) {
+    status.append(element("span", { className: "fixture-note", text: match.statusNote }));
+  }
   if (match.result?.summary) {
     status.append(element("p", { className: "fixture-result", text: match.result.summary }));
   }
