@@ -1,0 +1,27 @@
+.site-nav a[aria-current="location"] { color: var(--lime); background: #2b4839; }
+
+.story-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 48rem;
+}
+.story-preview-art {
+  width: 100%;
+  max-width: 8rem;
+  height: auto;
+}
+
+.story { max-width: 48rem; margin-inline: auto; }
+.story .page-intro h1 { font-size: clamp(2rem, 5.6vw, 4rem); }
+.story-back { display: inline-block; margin-bottom: .8rem; }
+.story-copy { display: grid; gap: 1.5rem; max-width: 42rem; }
+.story-copy section { padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.story-copy p { margin-top: .65rem; }
+.story-dialogue { color: var(--green); font-size: 1.08rem; font-weight: 700; }
+.story-links { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; }
+
+@media (min-width: 32rem) {
+  .story-preview { grid-template-columns: 8rem minmax(0, 1fr); }
+}
