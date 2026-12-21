@@ -1,5 +1,5 @@
 import { element, formatDate, formatWeekday, loadTournament } from './site.js';
-import { cricketBadge, formatAvailability } from './player-details.js';
+import { cricketBadge, cricHeroesBadgeList, formatAvailability } from './player-details.js?v=cricheroes-badges';
 import { applyAuctionRoster, cricHeroesLink, loadRoster, playerPhoto } from './roster.js?v=manual-roster';
 import { auctionRequest } from './auction-api.js?v=final-results';
 
@@ -65,6 +65,13 @@ function matchAvailability(player, dates) {
   return section;
 }
 
+function appendCricHeroes(container, player) {
+  const href = cricHeroesLink(player.cricHeroesUrl);
+  if (href) container.append(element('a', { text: 'View CricHeroes profile', className: 'text-link', attrs: { href } }));
+  const badges = cricHeroesBadgeList(player);
+  if (badges) container.append(badges);
+}
+
 function renderPlayer(player, teamName, dates, saleAmount) {
   title.textContent = player.name;
   document.title = `${player.name} | Pratistha Premiere leaugue`;
@@ -77,6 +84,7 @@ function renderPlayer(player, teamName, dates, saleAmount) {
     const details = [['Player ID', player.id], ...teamDetails];
     if (!teamName) details.push(['Status', 'Registered for the auction']);
     summary.append(facts(details));
+    appendCricHeroes(summary, player);
     content.replaceChildren(summary, matchAvailability(player, dates));
     message.hidden = true;
     return;
@@ -92,8 +100,7 @@ function renderPlayer(player, teamName, dates, saleAmount) {
   ];
   if (!teamName) details.unshift(['Team', 'Team to be announced']);
   overview.append(facts(details.filter(([, value]) => value)));
-  const href = cricHeroesLink(player.cricHeroesUrl);
-  if (href) overview.append(element('a', { text: 'View CricHeroes profile', className: 'text-link', attrs: { href } }));
+  appendCricHeroes(overview, player);
   summary.append(portrait, overview);
 
   const stats = element('section', { className: 'card profile-stats' });

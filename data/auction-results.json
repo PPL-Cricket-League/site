@@ -337,24 +337,29 @@
     },
     {
       "id": "player-57",
-      "name": "Amit kumar",
+      "name": "Amit Jindal",
       "availabilityPercent": 42.86
     },
     {
       "id": "manual-60dd5cdb59a844568c41ce00a90fa017",
       "name": "Honey",
+      "cricHeroesUrl": "https://cricheroes.com/player-profile/1111509/honey/stats",
+      "cricHeroesBadges": ["Hard Hitter", "Wildcard"],
       "availabilityPercent": 100,
       "manualEntry": true
     },
     {
       "id": "manual-b5bf0244c8904693b197927a1df38304",
       "name": "Hitendra Ahlawat",
+      "cricHeroesUrl": "https://cricheroes.com/player-profile/42597814/hitender-ahlawat3/stats",
       "availabilityPercent": 100,
       "manualEntry": true
     },
     {
       "id": "manual-dd982ebd21d8494fb2e9af2b867d4525",
       "name": "Sandeep Tiwari",
+      "cricHeroesUrl": "https://cricheroes.com/player-profile/35471863/sandeep-tiwari/stats",
+      "cricHeroesBadges": ["Steady Batter"],
       "availabilityPercent": 100,
       "manualEntry": true
     }

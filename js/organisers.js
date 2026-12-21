@@ -1,5 +1,5 @@
 import { element, loadTournament } from './site.js?v=20261208-2';
-import { loadOrganiserProfiles } from './organiser-list.js?v=public-contacts';
+import { loadOrganiserProfiles } from './organiser-list.js?v=manual-organisers';
 import { cricHeroesLink, playerPhoto, playerProfileUrl } from './roster.js?v=organiser-profiles';
 
 function contactLinks(contact) {

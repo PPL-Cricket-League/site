@@ -1,5 +1,5 @@
 import { completedMatches, element, formatDate, formatTime, loadTournament, matchTitle, tournamentClock } from './site.js?v=20261208-2';
-import { renderOrganisers } from './organiser-list.js';
+import { renderOrganisers } from './organiser-list.js?v=manual-organisers';
 
 const announcementDateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'UTC' });
 
@@ -23,50 +23,61 @@ function announceLink(maybeUrl) {
   return null;
 }
 
-function renderAnnouncements(announcements, timeZone) {
-  if (!announcements.length) return;
-  const list = element('div', { className: 'notice-list' });
+function announcementCard(announcement, timeZone, heading = 'h3') {
+  const { title, text, date, time, venue, deadline, deadlineLabel, featured, link } = announcement;
   const zone = timeZone === 'Asia/Kolkata' ? 'IST' : timeZone;
-  for (const { title, text, date, time, venue, deadline, deadlineLabel, featured, link } of announcements) {
-    const article = element('article', { className: featured ? 'card announcement-featured' : 'card' });
-    article.append(element('h3', { text: title }));
-    if (date && formatDate(date) !== 'TBD') {
-      article.append(element('time', {
-        text: featured ? announcementDateFormat.format(new Date(date)) : formatDate(date),
-        className: featured ? 'announcement-event-date' : 'muted',
-        attrs: { datetime: date },
-      }));
-    }
-    const start = formatTime(time);
-    const details = element('dl', { className: 'announcement-event-details' });
-    for (const [label, value] of [
-      ['Planned start', start === 'TBD' ? null : element('time', {
-        text: [start, zone].filter(Boolean).join(' '), attrs: { datetime: time },
-      })],
-      ['Venue', venue],
-    ]) {
-      if (!value) continue;
-      const detail = element('div');
-      const description = element('dd');
-      description.append(value);
-      detail.append(element('dt', { text: label }), description);
-      details.append(detail);
-    }
-    if (details.childElementCount) article.append(details);
-    if (text) article.append(element('p', { text }));
-    if (deadline && formatDate(deadline) !== 'TBD') {
-      const due = element('p', { text: `${deadlineLabel || 'By'} `, className: 'announcement-deadline' });
-      due.append(element('time', {
-        text: announcementDateFormat.format(new Date(deadline)), attrs: { datetime: deadline },
-      }));
-      article.append(due);
-    }
-    if (link?.label && link.url) {
-      const href = announceLink(link.url);
-      if (href) article.append(element('a', { text: link.label, className: featured ? 'button' : 'text-link', attrs: { href } }));
-    }
-    list.append(article);
+  const article = element('article', { className: featured ? 'card announcement-featured' : 'card' });
+  article.append(element(heading, { text: title }));
+  if (date && formatDate(date) !== 'TBD') {
+    article.append(element('time', {
+      text: featured ? announcementDateFormat.format(new Date(date)) : formatDate(date),
+      className: featured ? 'announcement-event-date' : 'muted',
+      attrs: { datetime: date },
+    }));
   }
+  const start = formatTime(time);
+  const details = element('dl', { className: 'announcement-event-details' });
+  for (const [label, value] of [
+    ['Planned start', start === 'TBD' ? null : element('time', {
+      text: [start, zone].filter(Boolean).join(' '), attrs: { datetime: time },
+    })],
+    ['Venue', venue],
+  ]) {
+    if (!value) continue;
+    const detail = element('div');
+    const description = element('dd');
+    description.append(value);
+    detail.append(element('dt', { text: label }), description);
+    details.append(detail);
+  }
+  if (details.childElementCount) article.append(details);
+  if (text) article.append(element('p', { text }));
+  if (deadline && formatDate(deadline) !== 'TBD') {
+    const due = element('p', { text: `${deadlineLabel || 'By'} `, className: 'announcement-deadline' });
+    due.append(element('time', {
+      text: announcementDateFormat.format(new Date(deadline)), attrs: { datetime: deadline },
+    }));
+    article.append(due);
+  }
+  const href = link?.label && link.url && announceLink(link.url);
+  if (href) article.append(element('a', { text: link.label, className: featured ? 'button' : 'text-link', attrs: { href } }));
+  return article;
+}
+
+function renderAnnouncements(announcements, timeZone) {
+  const featured = announcements.find(announcement => announcement.featured);
+  if (featured) {
+    const spotlight = document.getElementById('featured-announcement');
+    spotlight.replaceChildren(announcementCard(featured, timeZone, 'h2'));
+    spotlight.hidden = false;
+  }
+  const remaining = announcements.filter(announcement => announcement !== featured);
+  if (!remaining.length) {
+    document.getElementById('home-announcements').hidden = true;
+    return;
+  }
+  const list = element('div', { className: 'notice-list' });
+  list.append(...remaining.map(announcement => announcementCard(announcement, timeZone)));
   document.getElementById('announcements').replaceChildren(list);
 }
 
@@ -79,18 +90,26 @@ function renderMatch(titleId, detailId, title, detail) {
 
 try {
   const tournament = await loadTournament();
-  const { name, stage, announcements, matches } = tournament;
+  const { name, announcements, matches } = tournament;
   document.getElementById('tournament-name').textContent = name;
-  document.getElementById('tournament-stage').textContent = stage;
   renderAnnouncements(announcements, tournament.timeZone);
 
   const next = nextMatch(matches, tournament.timeZone);
   if (next) {
+    const zone = tournament.timeZone === 'Asia/Kolkata' ? 'IST' : tournament.timeZone;
     const reporting = next.reportingTime && `Report ${formatTime(next.reportingTime)}`;
-    const start = next.time && `Start ${[formatTime(next.time), tournament.timeZone].filter(Boolean).join(' ')}`;
+    const start = next.time && `Start ${[formatTime(next.time), zone].filter(Boolean).join(' ')}`;
     const status = next.status === 'tentative' ? next.statusNote || 'Tentative' : null;
-    const details = [status, formatDate(next.date), reporting, start, next.venue].filter(Boolean);
+    const date = document.getElementById('next-match-date');
+    date.dateTime = next.date;
+    date.textContent = announcementDateFormat.format(new Date(next.date));
+    date.hidden = false;
+    const note = document.getElementById('next-match-status');
+    note.textContent = status || '';
+    note.hidden = !status;
+    const details = [start, reporting, next.venue].filter(Boolean);
     renderMatch('next-match', 'next-match-detail', matchTitle(tournament.teams, next), details.join(' · '));
+    if (next.id) document.getElementById('next-match-link').href = `schedule.html#${encodeURIComponent(next.id)}`;
   } else if (matches.some(({ date }) => date)) {
     document.getElementById('next-match').textContent = 'No upcoming match is listed.';
   }

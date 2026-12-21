@@ -1,5 +1,5 @@
 import { element } from './site.js';
-import { availabilitySummary, cricketBadge, cricketBreakdown, cricketDetail, formatAvailability } from './player-details.js?v=squad-summary';
+import { availabilitySummary, cricketBadge, cricketBreakdown, cricketDetail, cricHeroesBadgeList, formatAvailability } from './player-details.js?v=cricheroes-badges';
 import { applyAuctionRoster, loadRoster, playerPhoto, playerProfileUrl } from './roster.js?v=manual-roster';
 import { auctionRequest } from './auction-api.js?v=final-results';
 
@@ -66,6 +66,8 @@ function playerRow(player, teamName) {
     if (cricketDetail(kind, player[kind])[0]) badges.append(cricketBadge(kind, player[kind]));
   }
   if (badges.childElementCount) details.append(badges);
+  const profileBadges = cricHeroesBadgeList(player);
+  if (profileBadges) details.append(profileBadges);
   identity.append(photo, details);
   heading.append(identity);
 

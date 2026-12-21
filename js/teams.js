@@ -1,11 +1,14 @@
 import { element } from './site.js';
-import { cricketBadge, cricketBreakdown } from './player-details.js?v=squad-summary';
+import { cricketBadge, cricketBreakdown, cricketDetail, cricHeroesBadges, cricHeroesBadgeList } from './player-details.js?v=cricheroes-badges';
 import { applyAuctionRoster, loadRoster, playerPhoto, playerProfileUrl } from './roster.js?v=manual-roster';
 import { auctionRequest, hasAuctionSource } from './auction-api.js?v=final-results';
 
 const refreshButton = document.getElementById('refresh-squads');
 const refreshStatus = document.getElementById('squad-refresh-status');
 const rosterNotice = document.getElementById('auction-roster-notice');
+const squadTitle = document.getElementById('squad-title');
+const teamId = squadTitle ? new URLSearchParams(window.location.search).get('id') : null;
+const teamContent = document.getElementById('teams');
 
 function playerCard(player) {
   const figure = element('figure', { className: 'player-card' });
@@ -19,6 +22,13 @@ function playerCard(player) {
   } else {
     caption.textContent = player.name;
   }
+  if (cricketDetail('role', player.role)[0]) {
+    const role = element('div', { className: 'player-cricket-details' });
+    role.append(cricketBadge('role', player.role));
+    caption.append(role);
+  }
+  const badges = cricHeroesBadgeList(player);
+  if (badges) caption.append(badges);
   figure.append(playerPhoto(player, 'lazy'), caption);
   return figure;
 }
@@ -37,19 +47,63 @@ function squadBreakdown(players, kind, title) {
   return group;
 }
 
-function teamSection(headingId, name, players, showSummary = true) {
-  const section = element('section', { className: 'card team-section', attrs: { 'aria-labelledby': headingId } });
-  section.append(element('h2', { text: name, attrs: { id: headingId } }));
-  if (!players.length) {
-    section.append(element('p', { text: 'Roster to be announced.', className: 'muted' }));
-    return section;
+function squadProfileBadges(players) {
+  const group = element('div', { className: 'squad-breakdown squad-profile-badges' });
+  const counts = new Map();
+  let covered = 0;
+  for (const player of players) {
+    const labels = cricHeroesBadges(player);
+    if (labels.length) covered++;
+    for (const label of labels) counts.set(label, (counts.get(label) ?? 0) + 1);
   }
+  group.append(
+    element('h3', { text: 'CricHeroes badges' }),
+    element('p', { className: 'muted squad-badge-coverage', text: `Verified for ${covered} of ${players.length} players` }),
+  );
+  if (!covered) return group;
+  const list = element('ul', { className: 'cricheroes-badges', attrs: { role: 'list' } });
+  const ranked = [...counts].sort(([first, firstCount], [second, secondCount]) => secondCount - firstCount || first.localeCompare(second));
+  for (const [label, count] of ranked) {
+    list.append(element('li', { className: 'cricheroes-badge', text: `${label} · ${count}` }));
+  }
+  group.append(list);
+  return group;
+}
 
-  section.append(element('p', { text: `${players.length} ${players.length === 1 ? 'player' : 'players'}`, className: 'muted' }));
-  if (showSummary) {
+function squadSize(players) {
+  return `${players.length} ${players.length === 1 ? 'player' : 'players'}`;
+}
+
+function teamSection(team, players) {
+  const headingId = `summary-${team.id}`;
+  const section = element('section', { className: 'card team-section', attrs: { 'aria-labelledby': headingId } });
+  section.append(element('h2', { text: team.name, attrs: { id: headingId } }));
+  if (players.length) {
     const summary = element('div', { className: 'squad-summary' });
-    summary.append(squadBreakdown(players, 'role', 'Roles'), squadBreakdown(players, 'proficiency', 'Cricket strengths'));
-    section.append(summary);
+    summary.append(squadBreakdown(players, 'role', 'Roles'), squadBreakdown(players, 'proficiency', 'Cricket strengths'), squadProfileBadges(players));
+    section.append(element('p', { text: squadSize(players), className: 'muted' }), summary);
+  } else {
+    section.append(element('p', { text: 'Roster to be announced.', className: 'muted' }));
+  }
+  section.append(element('a', {
+    text: 'View squad', className: 'text-link team-squad-link',
+    attrs: { href: `team.html?${new URLSearchParams({ id: team.id })}`, 'aria-label': `View ${team.name} squad` },
+  }));
+  return section;
+}
+
+function renderSquad(team, players) {
+  if (!team) {
+    squadTitle.textContent = 'Squad not found';
+    teamContent.replaceChildren(element('p', { className: 'empty-state', text: 'Choose a squad from the Teams page.' }));
+    return;
+  }
+  squadTitle.textContent = team.name;
+  document.title = `${team.name} | Pratistha Premiere League`;
+  document.getElementById('squad-size').textContent = squadSize(players);
+  if (!players.length) {
+    teamContent.replaceChildren(element('p', { className: 'empty-state', text: 'Roster to be announced.' }));
+    return;
   }
   const list = element('ul', { className: 'player-grid', attrs: { role: 'list' } });
   for (const player of players) {
@@ -57,31 +111,31 @@ function teamSection(headingId, name, players, showSummary = true) {
     item.append(playerCard(player));
     list.append(item);
   }
-  section.append(list);
-  return section;
+  teamContent.replaceChildren(list);
 }
 
 function renderTeams(teams, players) {
-  const teamIds = new Set(teams.map(({ id }) => id));
-  const sections = teams.map(({ id, name }) =>
-    teamSection(`team-${id}`, name, players.filter((player) => player.teamId === id)));
-  const unassigned = players.filter((player) => !teamIds.has(player.teamId));
-  if (unassigned.length) sections.push(teamSection('unassigned-players', 'Players awaiting team assignment', unassigned, false));
-  if (sections.length) document.getElementById('teams').replaceChildren(...sections);
+  if (squadTitle) {
+    renderSquad(teams.find(({ id }) => id === teamId), players.filter((player) => player.teamId === teamId));
+  } else if (teams.length) {
+    teamContent.replaceChildren(...teams.map((team) => teamSection(team, players.filter((player) => player.teamId === team.id))));
+  }
 }
 
 async function refreshSquads(teams, players, announce = false) {
   refreshButton.disabled = true;
   refreshStatus.textContent = '';
   try {
-    if (!(await hasAuctionSource())) return;
+    if (!(await hasAuctionSource())) return false;
     refreshButton.hidden = false;
     const auction = await auctionRequest('/roster');
     renderTeams(teams, applyAuctionRoster(players, auction));
     rosterNotice.hidden = true;
     if (announce) refreshStatus.textContent = 'Squads refreshed.';
+    return true;
   } catch {
     rosterNotice.hidden = false;
+    return false;
   } finally {
     refreshButton.disabled = false;
   }
@@ -89,9 +143,12 @@ async function refreshSquads(teams, players, announce = false) {
 
 try {
   const { teams, players } = await loadRoster();
-  renderTeams(teams, players);
-  refreshButton.addEventListener('click', () => void refreshSquads(teams, players, true));
-  void refreshSquads(teams, players);
+  if (squadTitle && !teams.some(({ id }) => id === teamId)) {
+    renderSquad(null, []);
+  } else {
+    refreshButton.addEventListener('click', () => void refreshSquads(teams, players, true));
+    if (!(await refreshSquads(teams, players))) renderTeams(teams, players);
+  }
 } catch (error) {
   console.error(error);
   document.getElementById('data-notice').hidden = false;

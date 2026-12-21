@@ -286,7 +286,7 @@ def static_response(environ, start_response):
     public = (
         (len(parts) == 1 and relative.endswith(".html"))
         or (len(parts) == 2 and parts[0] in {"css", "js"} and relative.endswith((".css", ".js")))
-        or relative in {"data/auction.json", "data/players.json", "data/tournament.json"}
+        or relative in {"favicon.ico", "data/auction.json", "data/players.json", "data/tournament.json"}
         or (parts[0] == "images" and relative.lower().endswith((".png", ".jpeg", ".jpg", ".webp", ".gif")))
     )
     path = ROOT / relative

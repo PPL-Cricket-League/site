@@ -9,7 +9,8 @@
     "bowlingStyle": null,
     "image": null,
     "alt": null,
-    "cricHeroesUrl": null,
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/23346641/ajay-rawat/stats",
+    "cricHeroesBadges": ["Destroyer", "Wildcard"],
     "stats": {
       "matches": null,
       "runs": null,
@@ -44,6 +45,7 @@
     "image": null,
     "alt": null,
     "cricHeroesUrl": "https://chshare.link/player/kYAFYk",
+    "cricHeroesBadges": ["Classicist", "Wildcard"],
     "stats": {
       "matches": null,
       "runs": null,
@@ -78,7 +80,8 @@
     "bowlingStyle": null,
     "image": null,
     "alt": null,
-    "cricHeroesUrl": null,
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/25418028/shailendra-arya/stats",
+    "cricHeroesBadges": ["Destroyer", "Wildcard"],
     "stats": {
       "matches": null,
       "runs": null,
@@ -95,7 +98,8 @@
     "bowlingStyle": null,
     "image": null,
     "alt": null,
-    "cricHeroesUrl": null,
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/4839548/varun-varshney/stats",
+    "cricHeroesBadges": ["Destroyer", "Wildcard"],
     "stats": {
       "matches": null,
       "runs": null,
@@ -125,6 +129,7 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/r8XWNj",
+    "cricHeroesBadges": ["Accumulator", "Economist"],
     "availabilityPercent": 100,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -149,6 +154,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/r2ILeD",
+    "cricHeroesBadges": ["Accumulator"],
     "availabilityPercent": 85.71,
     "image": "images/players/player-02.jpg",
     "alt": "Portrait of Karan khosla",
@@ -175,6 +181,7 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/cZ2XPA",
+    "cricHeroesBadges": ["Hard Hitter", "Wildcard"],
     "availabilityPercent": 100,
     "image": "images/players/player-03.jpg",
     "alt": "Portrait of Sumeet Verma",
@@ -201,6 +208,7 @@
     "role": "Wicket-Keeper",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/chnazD",
+    "cricHeroesBadges": ["Accumulator"],
     "availabilityPercent": 100,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -222,6 +230,8 @@
   {
     "id": "player-06",
     "name": "Vivek Tripathi",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/35397152/vivek-tripathi/stats",
+    "cricHeroesBadges": ["Accumulator"],
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 100,
@@ -272,6 +282,7 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/gGNV2v",
+    "cricHeroesBadges": ["Accumulator", "Wildcard"],
     "availabilityPercent": 100,
     "image": "images/players/player-09.jpg",
     "alt": "Portrait of Prashant Srivastava",
@@ -298,6 +309,7 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/tfxjuq",
+    "cricHeroesBadges": ["Hard Hitter"],
     "availabilityPercent": 100,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -319,6 +331,8 @@
   {
     "id": "player-11",
     "name": "Nishant bansal",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/1249325/nishant-bansal/stats",
+    "cricHeroesBadges": ["Accumulator", "Economist"],
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "availabilityPercent": 42.86,
@@ -345,6 +359,7 @@
     "role": "Bowler",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/l7KCzJ",
+    "cricHeroesBadges": ["Classicist", "Aspirant"],
     "availabilityPercent": 100,
     "image": "images/players/player-12.jpg",
     "alt": "Portrait of Abhinav Sharma",
@@ -371,6 +386,7 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/lH0jGt",
+    "cricHeroesBadges": ["Hard Hitter", "Aspirant"],
     "availabilityPercent": 100,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -392,6 +408,8 @@
   {
     "id": "player-14",
     "name": "Ramesh Singh",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/5454200/ramesh-singh/stats",
+    "cricHeroesBadges": ["Accumulator", "Aspirant"],
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "image": "images/players/player-14.jpg",
@@ -420,6 +438,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/orKXiD",
+    "cricHeroesBadges": ["Hard Hitter", "Wildcard"],
     "image": "images/players/player-15.jpg",
     "alt": "Portrait of Rahul Sharma",
     "availabilityPercent": 85.71,
@@ -446,6 +465,7 @@
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839527/vishal-chaudhary/stats",
+    "cricHeroesBadges": ["Accumulator"],
     "availabilityPercent": 100,
     "image": "images/players/player-16.jpg",
     "alt": "Portrait of Vishal Chaudhary",
@@ -472,6 +492,7 @@
     "role": "Team-player",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/gX5FmG",
+    "cricHeroesBadges": ["Hard Hitter", "Wildcard"],
     "availabilityPercent": 100,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -496,6 +517,7 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/mw1nm2",
+    "cricHeroesBadges": ["Hard Hitter", "Spearhead"],
     "availabilityPercent": 100,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -520,6 +542,7 @@
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/fKgPcm",
+    "cricHeroesBadges": ["Accumulator"],
     "availabilityPercent": 42.86,
     "availabilityByDate": {
       "2027-01-16": "weekend-not-selected",
@@ -567,6 +590,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/dEzHb8",
+    "cricHeroesBadges": ["Destroyer", "Economist"],
     "availabilityPercent": 71.43,
     "image": "images/players/player-21.jpg",
     "alt": "Portrait of Kuber Adhikari",
@@ -590,6 +614,8 @@
   {
     "id": "player-22",
     "name": "Vicky chauhan",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/39256801/vicky-chauhan/stats",
+    "cricHeroesBadges": ["Hard Hitter"],
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "availabilityPercent": 100,
@@ -613,6 +639,8 @@
   {
     "id": "player-23",
     "name": "Vijay Vardhan Shastri",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/29856411/vijay-shastri/stats",
+    "cricHeroesBadges": ["Accumulator", "Aspirant"],
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 57.14,
@@ -639,6 +667,7 @@
     "role": "Allrounder",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/fO9pAl",
+    "cricHeroesBadges": ["Hard Hitter", "Economist"],
     "availabilityPercent": 71.43,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -663,6 +692,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/h6nMp1",
+    "cricHeroesBadges": ["Destroyer", "Wildcard"],
     "availabilityPercent": 100,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -710,6 +740,7 @@
     "role": "Wicket-Keeper",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839528/pawan-naryal/matches",
+    "cricHeroesBadges": ["Classicist"],
     "availabilityPercent": 100,
     "image": "images/players/player-27.jpg",
     "alt": "Portrait of Pawan Naryal",
@@ -759,6 +790,7 @@
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/qg43y9",
+    "cricHeroesBadges": ["Hard Hitter"],
     "availabilityPercent": 85.71,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -783,6 +815,7 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://chshare.link/player/cg79yi",
+    "cricHeroesBadges": ["Classicist", "Aspirant"],
     "availabilityPercent": 71.43,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -807,6 +840,7 @@
     "role": "Team-player",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/gf8bwR",
+    "cricHeroesBadges": ["Hard Hitter", "Aspirant"],
     "availabilityPercent": 57.14,
     "availabilityByDate": {
       "2027-01-16": "weekend-not-selected",
@@ -831,6 +865,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/bTYq7U",
+    "cricHeroesBadges": ["Hard Hitter"],
     "availabilityPercent": 100,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -852,6 +887,7 @@
   {
     "id": "player-33",
     "name": "Kamal Nijhara",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/29346225/kamal-nijhara/stats",
     "role": "Team-player",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 100,
@@ -878,6 +914,7 @@
     "role": "Allrounder",
     "proficiency": "Opening-bowler",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/4839674/tushar-choubisa",
+    "cricHeroesBadges": ["Classicist", "Wildcard"],
     "image": "images/players/player-34.jpg",
     "alt": "Portrait of Tushar Choubisa",
     "availabilityPercent": 85.71,
@@ -904,6 +941,7 @@
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://chshare.link/player/sIJG1l",
+    "cricHeroesBadges": ["Hard Hitter"],
     "image": "images/players/player-35.jpg",
     "alt": "Portrait of Yashwant Raaj Sahai",
     "availabilityPercent": 85.71,
@@ -930,6 +968,7 @@
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "cricHeroesUrl": "https://chshare.link/player/dEg39x",
+    "cricHeroesBadges": ["Hard Hitter"],
     "availabilityPercent": 57.14,
     "availabilityByDate": {
       "2027-01-16": "weekend-not-selected",
@@ -954,6 +993,7 @@
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/1423008/jitender-vareniya/matches",
+    "cricHeroesBadges": ["Accumulator", "Aspirant"],
     "availabilityPercent": 71.43,
     "availabilityByDate": {
       "2027-01-16": "weekend-not-selected",
@@ -993,11 +1033,14 @@
       "2027-02-27": "weekend-selected",
       "2027-02-28": "weekend-selected"
     },
-    "cricHeroesUrl": "https://chshare.link/player/koOJbn"
+    "cricHeroesUrl": "https://chshare.link/player/koOJbn",
+    "cricHeroesBadges": ["Accumulator", "Wildcard"]
   },
   {
     "id": "player-39",
     "name": "Rajiv Yadav",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/29202181/rajiv-yadav/stats",
+    "cricHeroesBadges": ["Accumulator"],
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 71.43,
@@ -1021,6 +1064,8 @@
   {
     "id": "player-40",
     "name": "Abhishek Nahal",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/1249342/abhishek-nahal/stats",
+    "cricHeroesBadges": ["Accumulator", "Aspirant"],
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "availabilityPercent": 85.71,
@@ -1063,11 +1108,14 @@
       "2027-02-27": "weekend-selected",
       "2027-02-28": "weekend-selected"
     },
-    "cricHeroesUrl": "https://chshare.link/player/2ZKVf9"
+    "cricHeroesUrl": "https://chshare.link/player/2ZKVf9",
+    "cricHeroesBadges": ["Steady Batter", "Aspirant"]
   },
   {
     "id": "player-42",
     "name": "Vijay Pratap singh",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/3455086/vijay-pratap/stats",
+    "cricHeroesBadges": ["Accumulator", "Aspirant"],
     "role": "Allrounder",
     "proficiency": "Powerplay-destroyer",
     "availabilityPercent": 71.43,
@@ -1134,7 +1182,8 @@
       "2027-02-27": "unavailable",
       "2027-02-28": "weekend-selected"
     },
-    "cricHeroesUrl": "https://chshare.link/player/7wjmP6"
+    "cricHeroesUrl": "https://chshare.link/player/7wjmP6",
+    "cricHeroesBadges": ["Classicist", "Economist"]
   },
   {
     "id": "player-45",
@@ -1158,11 +1207,13 @@
       "2027-02-27": "weekend-selected",
       "2027-02-28": "weekend-selected"
     },
-    "cricHeroesUrl": "https://chshare.link/player/ooPPXK"
+    "cricHeroesUrl": "https://chshare.link/player/ooPPXK",
+    "cricHeroesBadges": ["Accumulator", "Wildcard"]
   },
   {
     "id": "player-46",
     "name": "Himanshu Tripathi",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/28185521/himanshu-tripathi/stats",
     "role": "Batsman",
     "proficiency": "Powerplay-destroyer",
     "availabilityPercent": 100,
@@ -1233,6 +1284,7 @@
   {
     "id": "player-49",
     "name": "Rahul Mangal",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/29212759/rahul-mangal-pp/stats",
     "role": "Allrounder",
     "availabilityPercent": 100,
     "availabilityByDate": {
@@ -1255,6 +1307,8 @@
   {
     "id": "player-50",
     "name": "Ajay Singh Pal",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/1249361/ajay-singh-pal/stats",
+    "cricHeroesBadges": ["Classicist"],
     "role": "Batsman",
     "proficiency": "Inning-accumulator",
     "availabilityPercent": 100,
@@ -1303,6 +1357,7 @@
     "name": "Sachin Bajaj",
     "role": "Team-player",
     "cricHeroesUrl": "https://cricheroes.com/player-profile/1249384/sachin-bajaj/matches",
+    "cricHeroesBadges": ["Accumulator", "Wildcard"],
     "availabilityPercent": 14.29,
     "availabilityByDate": {
       "2027-01-16": "weekend-not-selected",
@@ -1324,6 +1379,7 @@
   {
     "id": "player-53",
     "name": "Shiva kinker Mishra",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/5697011/s-k-mishra/stats",
     "availabilityPercent": 14.29,
     "availabilityByDate": {
       "2027-01-16": "weekend-not-selected",
@@ -1395,6 +1451,8 @@
   {
     "id": "player-56",
     "name": "Sumeet Singj Khuman",
+    "cricHeroesUrl": "https://cricheroes.com/player-profile/1288139/sumeet-singh-khuman/stats",
+    "cricHeroesBadges": ["Classicist", "Aspirant"],
     "availabilityPercent": 42.86,
     "availabilityByDate": {
       "2027-01-16": "weekend-selected",
@@ -1417,7 +1475,7 @@
   },
   {
     "id": "player-57",
-    "name": "Amit kumar",
+    "name": "Amit Jindal",
     "availabilityPercent": 42.86,
     "availabilityByDate": {
       "2027-01-16": "weekend-not-selected",

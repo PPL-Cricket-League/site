@@ -1,5 +1,6 @@
 import { element } from './site.js?v=20261208-2';
-import { loadRoster, playerProfileUrl } from './roster.js?v=organiser-profiles';
+import { applyAuctionRoster, loadRoster, playerProfileUrl } from './roster.js?v=organiser-profiles';
+import { auctionRequest } from './auction-api.js?v=final-results';
 
 function nameKey(value) {
   return value.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -8,9 +9,19 @@ function nameKey(value) {
 export async function loadOrganiserProfiles(tournament) {
   const { players } = await loadRoster(tournament).catch(() => ({ players: [] }));
   const publicPlayers = players.filter(player => player.id && !player.auctionOnly);
-  return (tournament.organisers ?? []).map(organiser => {
-    const { name, playerId, publicContact } = typeof organiser === 'string' ? { name: organiser } : organiser;
-    if (playerId) return { name, publicContact, player: publicPlayers.find(player => player.id === playerId) };
+  const byId = new Map(publicPlayers.map(player => [player.id, player]));
+  const organisers = (tournament.organisers ?? []).map(organiser =>
+    typeof organiser === 'string' ? { name: organiser } : organiser);
+
+  if (organisers.some(({ playerId }) => playerId && !byId.has(playerId))) {
+    const auction = await auctionRequest('/roster').catch(() => null);
+    for (const player of applyAuctionRoster([], auction)) {
+      if (player.id && !player.auctionOnly && !byId.has(player.id)) byId.set(player.id, player);
+    }
+  }
+
+  return organisers.map(({ name, playerId, publicContact }) => {
+    if (playerId) return { name, publicContact, player: byId.get(playerId) };
 
     const matches = publicPlayers.filter(player => nameKey(player.name) === nameKey(name));
     return { name, publicContact, player: matches.length === 1 ? matches[0] : undefined };

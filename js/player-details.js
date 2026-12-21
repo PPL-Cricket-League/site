@@ -54,6 +54,22 @@ export function cricketBreakdown(players, kind) {
   return ranked;
 }
 
+export function cricHeroesBadges(player) {
+  if (!Array.isArray(player.cricHeroesBadges)) return [];
+  const labels = player.cricHeroesBadges
+    .filter((value) => typeof value === 'string')
+    .map((value) => value.trim()).filter(Boolean);
+  return [...new Set(labels)];
+}
+
+export function cricHeroesBadgeList(player) {
+  const labels = cricHeroesBadges(player);
+  if (!labels.length) return null;
+  const list = element('ul', { className: 'cricheroes-badges', attrs: { 'aria-label': 'CricHeroes badges', role: 'list' } });
+  list.append(...labels.map((text) => element('li', { className: 'cricheroes-badge', text })));
+  return list;
+}
+
 export function cricketBadge(kind, value) {
   const [label, drawing] = cricketDetail(kind, value);
   const badge = element('span', { className: 'cricket-badge' });

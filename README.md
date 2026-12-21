@@ -69,11 +69,11 @@ Open `http://127.0.0.1:8011/auction.html`. Use the temporary organiser password 
 2. Replace existing values or copy an entry from below. Keep double quotes around text and put a comma between entries. Use `null` for an unknown date, time, venue, or net run rate. Keep team and match IDs stable when changing names.
 3. In the browser, choose **Commit changes** and enter a short description. Commit to `main` if you have direct access, or commit to a new branch and merge the pull request. Once GitHub Pages is enabled, updates to `main` republish the site.
 
-### Stage, organisers and announcements
+### Organisers and announcements
 
-Edit `stage` to update Home and `organisers` to change the display names. Keep the organiser list alphabetical by first name. Add entries under `announcements` in the order you want them shown. Links and dates are optional. Use the format `YYYY-MM-DD` for dates, and use `deadline` to highlight the date something is due.
+Edit `organisers` to change the display names. Keep the organiser list alphabetical by first name. Add entries under `announcements` in the order you want them shown. Links and dates are optional. Use the format `YYYY-MM-DD` for dates, and use `deadline` to highlight the date something is due.
 
-Set `"featured": true` to give an announcement more prominence. Use `date` for the event and `deadline` with an optional `deadlineLabel` for a separate date, such as when the rules will be published.
+Set `"featured": true` to give an announcement more prominence. The first featured announcement appears beside the next match on Home. Use `date` for the event and `deadline` with an optional `deadlineLabel` for a separate date, such as when the rules will be published.
 
 To link an organiser to an existing public profile, use an entry like `{ "name": "Organiser name", "playerId": "player-11" }`. A plain name links automatically when a unique approved player with that display name has been imported. Home and Organisers only use public player profiles.
 

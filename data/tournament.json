@@ -1,9 +1,9 @@
 {
-  "name": "Pratistha Premiere leaugue",
+  "name": "Pratistha Premiere League",
   "edition": 5,
   "stage": "Tournament preparation",
   "organisers": [
-    "Hitender Ahlawat",
+    { "name": "Hitender Ahlawat", "playerId": "manual-b5bf0244c8904693b197927a1df38304" },
  { "name": "Nishant Bansal", "playerId": "player-11", "publicContact": { "email": "nishantenterprises1403@gmail.com", "whatsapp": "+919717880607" } },
     { "name": "Pawan Naryal", "playerId": "player-27", "publicContact": { "email": "naryal.pawan@gmail.com", "whatsapp": "+919971060648" } },
     { "name": "Ramesh Singh", "publicContact": { "email": "ibkramesh@gmail.com", "whatsapp": "+919873416688" } },
