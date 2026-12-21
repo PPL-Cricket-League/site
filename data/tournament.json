@@ -12,23 +12,26 @@
   "sponsorContact": null,
   "announcements": [
     {
-      "title": "PPL5 Player Auction",
+      "title": "PPL5 Auction Recap",
       "featured": true,
-      "date": "2026-12-20",
-      "time": "14:00",
-      "venue": "Club Area",
+      "text": "Four captains, 30 lakh virtual points each, and four finalised squads. Read how auction day played out.",
       "link": {
-        "label": "View the Auction page",
-        "url": "auction.html"
+        "label": "Read the auction story",
+        "url": "ppl5-auction-story.html"
       }
     },
     {
-      "title": "Player registration",
-      "text": "All Players must register for the tournament by 19th December 2026.",
+      "title": "PPL5 Player Auction completed",
+      "date": "2026-12-20",
+      "text": "Bidding is closed and all four squads are finalised.",
       "link": {
-        "label": "Register for PPL5",
-        "url": "https://forms.gle/fmRkyuhgXRZMa4qDA"
+        "label": "View the final squads",
+        "url": "teams.html"
       }
+    },
+    {
+      "title": "Player registration closed",
+      "text": "Registration for PPL5 closed on 19 December 2026."
     }
   ],
   "timeZone": "Asia/Kolkata",
