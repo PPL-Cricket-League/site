@@ -320,6 +320,19 @@ a { color: inherit; text-underline-offset: .22em; }
 .hero .button-outline { border-color: #aec0b2; color: #fffefa; background: #142c239e; }
 .hero .button-outline:hover { border-color: #dcebdd; background: #31513e; }
 
+.tournament-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem clamp(.65rem, 3vw, 2rem);
+  margin: .7rem 0 0;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+  font-size: .9rem;
+}
+.tournament-facts strong { color: var(--green); font-size: 1.1em; }
+
 .home-lead { display: grid; gap: .85rem; margin-top: 1rem; }
 .next-match-card {
   display: flex;
@@ -428,6 +441,15 @@ a { color: inherit; text-underline-offset: .22em; }
 .organiser-portrait img { object-fit: cover; }
 .organiser-portrait .image-placeholder { font-size: .72rem; line-height: 1.1; }
 .organiser-contact { overflow-wrap: anywhere; }
+
+.sponsor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+}
+.sponsor-actions, .sponsor-options, .sponsor-note { margin-top: 1rem; }
+.sponsor-note { max-width: 76ch; color: var(--muted); font-size: .94rem; }
 
 .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1rem; }
 .team-grid > .empty-state { grid-column: 1 / -1; }

@@ -74,7 +74,7 @@ function appendCricHeroes(container, player) {
 
 function renderPlayer(player, teamName, dates, saleAmount) {
   title.textContent = player.name;
-  document.title = `${player.name} | Pratistha Premiere leaugue`;
+  document.title = `${player.name} | Pratishtha Premier League`;
   const teamDetails = teamName ? [['Team', teamName]] : [];
   if (Number.isInteger(saleAmount) && saleAmount > 0) {
     teamDetails.push(['Auction value', `${saleAmount.toLocaleString('en-IN')} pts`]);

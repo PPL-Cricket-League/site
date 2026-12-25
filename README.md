@@ -1,4 +1,4 @@
-# Pratistha Premiere leaugue
+# Pratishtha Premier League
 
 The fifth-edition site runs on a static host with plain HTML, CSS and JavaScript. It uses `data/tournament.json` for tournament updates and `data/players.json` for player profiles. Home shows the organising committee. The schedule lists 14 fixtures with dates, times, venues, and statuses.
 
@@ -166,7 +166,7 @@ Open the image in Squoosh. Choose WebP and preview the result at full size. Use 
 ## Publish with GitHub Pages
 
 1. Create a public GitHub repository under the chosen account or organisation, or use an existing one with the appropriate permissions. GitHub Free supports Pages for public repositories. Review what is included before pushing. Public repositories and pages are available to anyone. [Create a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
-2. Push the site to `main`, with `index.html` and `.nojekyll` at the repository root. Include the HTML, `css/`, `js/`, `data/`, and `images/` files. If uploading through the browser, preserve the directory structure and confirm `.nojekyll` appears in the repository. [Create a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+2. Push the site to `main`, with `index.html` and `.nojekyll` at the repository root. Include the HTML, `css/`, `js/`, `data/`, `images/`, and `sponsorship/` files. If uploading through the browser, preserve the directory structure and confirm `.nojekyll` appears in the repository. [Create a Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 3. In **Settings → Pages**, select **Deploy from a branch**. Choose `main` and `/(root)`, then select **Save**. [Configure a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 4. Wait for the Pages deployment to succeed. Open **Visit site** from Pages settings. Check all eight main pages while signed out, including the 14 fixtures, points table, Rules links, and any shared media. If players have been added, open a profile from the Players directory. Later commits to `main` publish through the same workflow. [View the published site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#viewing-your-published-site)
 

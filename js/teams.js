@@ -112,7 +112,7 @@ function renderSquad(team, players) {
     return;
   }
   squadTitle.textContent = team.name;
-  document.title = `${team.name} | Pratistha Premiere League`;
+  document.title = `${team.name} | Pratishtha Premier League`;
   document.getElementById('squad-size').textContent = squadSize(players);
   const image = teamImage(team, 'eager');
   teamContent.replaceChildren();
