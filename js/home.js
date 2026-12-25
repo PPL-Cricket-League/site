@@ -1,5 +1,6 @@
 import { completedMatches, element, formatDate, formatTime, loadTournament, matchTitle, tournamentClock } from './site.js?v=20261208-2';
 import { renderOrganisers } from './organiser-list.js?v=manual-organisers';
+import { matchupLabel } from './team-labels.js';
 
 const announcementDateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'UTC' });
 
@@ -82,7 +83,7 @@ function renderAnnouncements(announcements, timeZone) {
 }
 
 function renderMatch(titleId, detailId, title, detail) {
-  document.getElementById(titleId).textContent = title;
+  document.getElementById(titleId).replaceChildren(title);
   const detailElement = document.getElementById(detailId);
   detailElement.textContent = detail;
   detailElement.hidden = !detail;
@@ -108,7 +109,7 @@ try {
     note.textContent = status || '';
     note.hidden = !status;
     const details = [start, reporting, next.venue].filter(Boolean);
-    renderMatch('next-match', 'next-match-detail', matchTitle(tournament.teams, next), details.join(' · '));
+    renderMatch('next-match', 'next-match-detail', matchupLabel(tournament.teams, next), details.join(' · '));
     if (next.id) document.getElementById('next-match-link').href = `schedule.html#${encodeURIComponent(next.id)}`;
   } else if (matches.some(({ date }) => date)) {
     document.getElementById('next-match').textContent = 'No upcoming match is listed.';
