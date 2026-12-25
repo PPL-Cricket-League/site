@@ -29,10 +29,11 @@
 .story-team-heading h2 { font-size: inherit; }
 .story-captain {
   color: var(--muted);
-  font-size: calc(1em - .125rem);
+  font-size: calc(1em - .125rem - 2pt);
   font-weight: 500;
   text-align: right;
 }
+.story-captain svg { color: var(--green); }
 .story-dialogue { color: var(--green); font-size: 1.08rem; font-weight: 700; }
 .story-links { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; }
 
