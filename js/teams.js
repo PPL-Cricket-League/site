@@ -1,4 +1,4 @@
-import { element } from './site.js';
+import { element, safeLocalImage } from './site.js';
 import { cricketBadge, cricketBreakdown, cricketDetail, cricHeroesBadges, cricHeroesBadgeList } from './player-details.js?v=cricheroes-badges';
 import { applyAuctionRoster, loadRoster, playerPhoto, playerProfileUrl } from './roster.js?v=manual-roster';
 import { auctionRequest, hasAuctionSource } from './auction-api.js?v=final-results';
@@ -74,10 +74,23 @@ function squadSize(players) {
   return `${players.length} ${players.length === 1 ? 'player' : 'players'}`;
 }
 
+function teamImage(team, loading) {
+  const src = safeLocalImage(team.image);
+  if (!src) return null;
+  const image = element('img', {
+    className: 'team-image',
+    attrs: { src, alt: `${team.name} team image`, loading, decoding: 'async' },
+  });
+  image.addEventListener('error', () => image.remove(), { once: true });
+  return image;
+}
+
 function teamSection(team, players) {
   const headingId = `summary-${team.id}`;
   const section = element('section', { className: 'card team-section', attrs: { 'aria-labelledby': headingId } });
   section.append(element('h2', { text: team.name, attrs: { id: headingId } }));
+  const image = teamImage(team, 'lazy');
+  if (image) section.append(image);
   if (players.length) {
     const summary = element('div', { className: 'squad-summary' });
     summary.append(squadBreakdown(players, 'role', 'Roles'), squadBreakdown(players, 'proficiency', 'Cricket strengths'), squadProfileBadges(players));
@@ -101,8 +114,11 @@ function renderSquad(team, players) {
   squadTitle.textContent = team.name;
   document.title = `${team.name} | Pratistha Premiere League`;
   document.getElementById('squad-size').textContent = squadSize(players);
+  const image = teamImage(team, 'eager');
+  teamContent.replaceChildren();
+  if (image) teamContent.append(image);
   if (!players.length) {
-    teamContent.replaceChildren(element('p', { className: 'empty-state', text: 'Roster to be announced.' }));
+    teamContent.append(element('p', { className: 'empty-state', text: 'Roster to be announced.' }));
     return;
   }
   const list = element('ul', { className: 'player-grid', attrs: { role: 'list' } });
@@ -111,7 +127,7 @@ function renderSquad(team, players) {
     item.append(playerCard(player));
     list.append(item);
   }
-  teamContent.replaceChildren(list);
+  teamContent.append(list);
 }
 
 function renderTeams(teams, players) {

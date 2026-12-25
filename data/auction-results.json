@@ -11,25 +11,25 @@
   "teams": [
     {
       "id": "team-1",
-      "name": "Shailendra XI",
+      "name": "PP Smashers",
       "squadSize": 16,
       "purse": 70000
     },
     {
       "id": "team-2",
-      "name": "Rahul XI",
+      "name": "Pratishtha Strikers",
       "squadSize": 16,
       "purse": 0
     },
     {
       "id": "team-3",
-      "name": "Varun XI",
+      "name": "PP Martand XI",
       "squadSize": 16,
       "purse": 0
     },
     {
       "id": "team-4",
-      "name": "Ajay XI",
+      "name": "Rocket_Boyz",
       "squadSize": 15,
       "purse": 10000
     }

@@ -421,6 +421,15 @@ a { color: inherit; text-underline-offset: .22em; }
   align-items: stretch;
   border-top: .22rem solid var(--green);
 }
+.team-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-block: .6rem .85rem;
+  border-radius: .65rem;
+  background: var(--soft-green);
+}
+.squad-page .team-image { width: min(100%, 28rem); }
 .team-squad-link { align-self: flex-start; margin-top: auto; padding-top: .85rem; }
 .squad-summary {
   display: grid;

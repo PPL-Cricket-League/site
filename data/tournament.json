@@ -21,6 +21,14 @@
       }
     },
     {
+      "title": "Official PPL5 team names announced",
+      "text": "Meet PP Smashers, Pratishtha Strikers, PP Martand XI, and Rocket_Boyz.",
+      "link": {
+        "label": "See the team images and squads",
+        "url": "teams.html"
+      }
+    },
+    {
       "title": "PPL5 Player Auction completed",
       "date": "2026-12-20",
       "text": "Bidding is closed and all four squads are finalised.",
@@ -38,10 +46,10 @@
   "mainVenue": "HowZzatt Sports Cricket Ground -2",
   "venueMapUrl": "https://www.google.com/maps/place/HowZzatt+Sports+Cricket+Ground+-2/@28.5784122,77.4230421,769m/data=!3m2!1e3!4b1!4m6!3m5!1s0x390cef0045458d9b:0x5a4fcb5424031557!8m2!3d28.5784122!4d77.4230421!16s%2Fg%2F11n9ycmxgr?entry=ttu",
   "teams": [
-    { "id": "team-1", "name": "Shailendra XI" },
-    { "id": "team-2", "name": "Rahul XI" },
-    { "id": "team-3", "name": "Varun XI" },
-    { "id": "team-4", "name": "Ajay XI" }
+    { "id": "team-1", "name": "PP Smashers", "image": "images/PP_Smashers.jpeg" },
+    { "id": "team-2", "name": "Pratishtha Strikers", "image": "images/Pratishtha_Strikers.jpeg" },
+    { "id": "team-3", "name": "PP Martand XI", "image": "images/PP_Martand_XI.jpeg" },
+    { "id": "team-4", "name": "Rocket_Boyz", "image": "images/Rocket_Boyz.jpeg" }
   ],
   "matches": [
     {
