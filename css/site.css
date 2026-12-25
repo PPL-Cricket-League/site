@@ -188,6 +188,22 @@ a { color: inherit; text-underline-offset: .22em; }
 .table-scroll tbody tr:last-child :where(th, td) { border-bottom: 0; }
 .table-scroll caption { padding: .85rem 1rem; text-align: left; font-weight: 720; }
 
+.team-label {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: .4rem;
+  vertical-align: middle;
+}
+.team-icon {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+  border-radius: .25rem;
+  background: var(--soft-green);
+}
+
 .schedule-time-zone { margin-bottom: .85rem; font-size: .9rem; }
 .schedule-venue-notice {
   display: flex;

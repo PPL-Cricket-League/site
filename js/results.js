@@ -1,4 +1,5 @@
 import { completedMatches, element, formatDate, loadTournament, matchTitle, safeLocalImage } from "./site.js";
+import { matchupLabel, teamLabel } from "./team-labels.js";
 
 const standingsContent = document.querySelector("#standings-content");
 const resultsContent = document.querySelector("#results-content");
@@ -19,7 +20,6 @@ function standingsTable(standings, teams) {
   const head = element("thead");
   const headerRow = element("tr");
   const body = element("tbody");
-  const teamNames = new Map(teams.map(({ id, name }) => [id, name]));
 
   for (const label of ["Team", ...columns.map(([label]) => label)]) {
     headerRow.append(element("th", { text: label, attrs: { scope: "col" } }));
@@ -27,7 +27,9 @@ function standingsTable(standings, teams) {
 
   for (const entry of standings) {
     const row = element("tr");
-    row.append(element("th", { text: teamNames.get(entry.teamId) || "TBD", attrs: { scope: "row" } }));
+    const team = element("th", { attrs: { scope: "row" } });
+    team.append(teamLabel(teams, entry));
+    row.append(team);
     for (const [, field] of columns) {
       const value = entry[field];
       row.append(element("td", { text: value == null ? "—" : String(value) }));
@@ -61,9 +63,10 @@ function scorecardLink(scorecard, title) {
 }
 
 function resultCard(match, teams) {
-  const title = matchTitle(teams, match);
   const card = element("li", { className: "card" });
   const details = element("p", { className: "muted", text: match.round });
+  const title = element("h3");
+  title.append(matchupLabel(teams, match));
 
   if (match.date) {
     details.append(" · ", element("time", {
@@ -72,10 +75,10 @@ function resultCard(match, teams) {
     }));
   }
 
-  card.append(details, element("h3", { text: title }), element("p", { text: match.result.summary }));
+  card.append(details, title, element("p", { text: match.result.summary }));
 
   if (match.result.scorecard) {
-    const scorecard = scorecardLink(match.result.scorecard, title);
+    const scorecard = scorecardLink(match.result.scorecard, matchTitle(teams, match));
     if (scorecard) card.append(scorecard);
   }
   return card;

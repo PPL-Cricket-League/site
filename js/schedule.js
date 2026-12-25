@@ -1,4 +1,5 @@
-import { element, formatDate, formatTime, formatWeekday, loadTournament, matchTitle, statusLabel } from "./site.js?v=fixture-status";
+import { element, formatDate, formatTime, formatWeekday, loadTournament, statusLabel } from "./site.js?v=fixture-status";
+import { matchupLabel } from "./team-labels.js";
 
 const scheduleContent = document.querySelector("#schedule-content");
 const googleMapsUrl = /^https:\/\/(?:www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)/;
@@ -40,7 +41,7 @@ function fixtureRow({ match, number, mapUrl, alternateGround }, teams) {
 
   const matchLabel = match.round === "League" ? `Match ${number}` : `Match ${number} · ${match.round}`;
   matchup.append(
-    element("span", { text: matchTitle(teams, match) }),
+    matchupLabel(teams, match),
     element("span", { className: "fixture-note", text: matchLabel }),
   );
 
