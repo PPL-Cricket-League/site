@@ -467,7 +467,20 @@ a { color: inherit; text-underline-offset: .22em; }
   border-radius: .65rem;
   background: var(--soft-green);
 }
-.squad-page .team-image { width: min(100%, 28rem); }
+.squad-layout { display: grid; align-items: start; gap: 1.25rem; }
+.squad-intro { display: grid; gap: .75rem; width: min(100%, 22rem); justify-self: center; }
+.squad-intro .team-image { margin: 0; }
+@media (min-width: 48rem) {
+  .squad-layout:has(.squad-intro) {
+    grid-template-columns: clamp(16rem, 30%, 22rem) minmax(0, 1fr);
+  }
+}
+.team-statement {
+  border-top: .22rem solid var(--green);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 680;
+  line-height: 1.4;
+}
 .team-squad-link { align-self: flex-start; margin-top: auto; padding-top: .85rem; }
 .squad-summary {
   display: grid;
@@ -507,6 +520,7 @@ a { color: inherit; text-underline-offset: .22em; }
   padding: 0;
   list-style: none;
 }
+.squad-layout .player-grid { margin: 0; }
 .player-card { overflow: hidden; border: 1px solid var(--line); border-radius: .65rem; }
 .player-card img, .image-placeholder {
   width: 100%;

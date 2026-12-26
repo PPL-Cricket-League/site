@@ -115,10 +115,16 @@ function renderSquad(team, players) {
   document.title = `${team.name} | Pratishtha Premier League`;
   document.getElementById('squad-size').textContent = squadSize(players);
   const image = teamImage(team, 'eager');
-  teamContent.replaceChildren();
-  if (image) teamContent.append(image);
+  const layout = element('div', { className: 'squad-layout' });
+  if (image || team.statement) {
+    const intro = element('div', { className: 'squad-intro' });
+    if (image) intro.append(image);
+    if (team.statement) intro.append(element('p', { className: 'card team-statement', text: team.statement }));
+    layout.append(intro);
+  }
   if (!players.length) {
-    teamContent.append(element('p', { className: 'empty-state', text: 'Roster to be announced.' }));
+    layout.append(element('p', { className: 'empty-state', text: 'Roster to be announced.' }));
+    teamContent.replaceChildren(layout);
     return;
   }
   const list = element('ul', { className: 'player-grid', attrs: { role: 'list' } });
@@ -127,7 +133,8 @@ function renderSquad(team, players) {
     item.append(playerCard(player));
     list.append(item);
   }
-  teamContent.append(list);
+  layout.append(list);
+  teamContent.replaceChildren(layout);
 }
 
 function renderTeams(teams, players) {
