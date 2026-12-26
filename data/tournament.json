@@ -22,7 +22,7 @@
     },
     {
       "title": "Official PPL5 team names announced",
-      "text": "Meet PP Smashers, Pratishtha Strikers, PP Martand XI, and Rocket_Boyz.",
+      "text": "Meet PP Smashers, Pratishtha Strikers, PP Martand XI, and Rocket Boyz.",
       "link": {
         "label": "See the team images and squads",
         "url": "teams.html"
@@ -49,7 +49,7 @@
     { "id": "team-1", "name": "PP Smashers", "image": "images/PP_Smashers.jpeg" },
     { "id": "team-2", "name": "Pratishtha Strikers", "image": "images/Pratishtha_Strikers.jpeg" },
     { "id": "team-3", "name": "PP Martand XI", "image": "images/PP_Martand_XI.jpeg" },
-    { "id": "team-4", "name": "Rocket_Boyz", "image": "images/Rocket_Boyz.jpeg" }
+    { "id": "team-4", "name": "Rocket Boyz", "image": "images/Rocket_Boyz.jpeg" }
   ],
   "matches": [
     {
